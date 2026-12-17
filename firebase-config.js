@@ -7,3 +7,5 @@ window.JL_FIREBASE = {
  appId: "1:1053721511005:web:f6f4b08180067f2cf539b4",
  measurementId: "G-X6K0275V9W"
 }
+
+window.JL_APP_CHECK_SITE_KEY = ''
