@@ -4,7 +4,11 @@
 </style>
 <header><span>JapanLife Tools</span><select id="lang" style="max-width:48%" aria-label="Language"><optgroup label="Inglês e japonês"><option data-code="en" value="en">🌐 English</option><option data-code="ja" value="ja">🌐 日本語</option></optgroup><optgroup label="Idiomas dos trabalhadores"><option data-code="vi" value="vi">🌐 Tiếng Việt</option><option data-code="zh" value="zh">🌐 简体中文</option><option data-code="fil" value="fil">🌐 Filipino (Tagalog)</option><option data-code="ne" value="ne">🌐 नेपाली</option><option data-code="id" value="id">🌐 Bahasa Indonesia</option><option data-code="my" value="my">🌐 မြန်မာ</option><option data-code="pt-BR" value="pt-BR" selected>🌐 Português (Brasil)</option></optgroup></select></header>
 <nav><b>Economias</b><a href="calc-pt-BR.html">Cálculos</a><a href="kalender-pt-BR.html">Calendário</a></nav>
-<div id="status" role="status"></div>
+<details id="accountPanel" data-words="[&quot;Visitante&quot;, &quot;Conta&quot;, &quot;Entrar com Google&quot;, &quot;Login ainda indisponível. Use o modo visitante.&quot;, &quot;Conectando…&quot;, &quot;Economias salvas na conta&quot;, &quot;Falha de conexão ou dados alterados. Gravação não confirmada.&quot;, &quot;Sair&quot;, &quot;Copiar as economias locais do visitante para esta conta?&quot;, &quot;Conta nova. Edite os exemplos e salve.&quot;, &quot;Copiar economias&quot;, &quot;Lembrar neste dispositivo pessoal&quot;, &quot;Ao entrar, o Firebase armazena o plano, os gastos mensais e os depósitos. Calendário e histórico ficam no navegador. Atualize para ver mudanças.&quot;, &quot;Atualizar&quot;]" style="padding:12px 16px"><summary>Conta · <span id="accountState" style="font-weight:400">Visitante</span></summary>
+ <p><small>Ao entrar, o Firebase armazena o plano, os gastos mensais e os depósitos. Calendário e histórico ficam no navegador. Atualize para ver mudanças.</small></p><p id="accountNote" role="status"></p>
+ <p id="rememberBox"><label><input id="rememberAccount" type="checkbox"> Lembrar neste dispositivo pessoal</label></p>
+ <div class="row"><button class="main" id="loginGoogle" disabled>Entrar com Google</button><button hidden id="copyGuest">Copiar economias</button><button hidden id="logoutGoogle">Sair</button><button hidden id="reloadAccount" onclick="location.reload()">Atualizar</button></div></details>
+ <main id="workspace" hidden><div id="status" role="status"></div>
 <article><svg viewBox="0 0 230 143" aria-hidden="true"><circle cx="152" cy="55" r="32" fill="#ffbe7b"/><path d="M0 127L107 41L230 113V140H0" fill="#387773"/><path d="M64 76L107 41L153 68L118 60L108 72L96 62Z" fill="#e5f2e7"/><path d="M0 95Q90 142 230 76V144H0" fill="#113f42"/></svg>
 <small id="mode"></small><h1 id="total"></h1><div class="row"><span id="goal"></span><b id="percent"></b></div><progress id="bar" max="100" aria-label="Progress"></progress><div id="estimate"></div></article>
 <section><div class="row"><h2 id="task"></h2><b id="badge"></b></div><p id="when"></p><p id="warn" aria-live="polite"></p><div class="row"><button class="main" id="done"></button><button id="later">Lembrar amanhã</button></div>
@@ -18,8 +22,8 @@
 <p><small>Datas inexistentes passam para o fim do mês. O saldo inicial exclui depósitos registrados. Ao desativar, apague também os alarmes importados.</small></p>
 <button class="main">Salvar plano</button></form></details>
 <details><summary>Revisar gastos</summary><form id="expenses"><label>Gastos do mês (¥)<input id="spent" type="number" required min="0" max="999999999"></label><button>Atualizar</button></form><p id="budget"></p><small>Preenchimento manual, separado da escala.</small></details>
-<footer>Salvo só neste navegador. Nenhum dinheiro é transferido.<br>JapanLife Tools · 3.9.0 · <a href="privasi-en.html">Privacidade (EN)</a></footer>
-<script>
+</main><footer><span id="localNote">Salvo só neste navegador. Nenhum dinheiro é transferido.</span><br>JapanLife Tools · 4.0.0-beta · <a href="privasi-en.html">Privacidade (EN)</a></footer>
+<script src="firebase-config.js"></script><script src="account.js"></script><script>
 const API=window.JL_PUSH||'',L='pt-BR',idx=1,T=s=>s.split('|')[idx],$=id=>document.getElementById(id),key='jl-plan-37',home=l=>'index'+(l==='en'?'':'-'+l)+'.html'
 $('lang').value=L
 $('lang').onchange=()=>{const dest=home($('lang').value);try{localStorage.setItem('jl-page',dest)}catch{} location.href=dest}
@@ -66,10 +70,10 @@ function render(fill=false){
  $('warn').textContent=alerts.join(' · ');$('budget').textContent=delta<0?T('Lewat batas |Acima do limite |Vượt hạn mức ')+money(-delta):T('Sisa |Restam |Còn ')+money(delta)+' · '+money(Math.floor(delta/count))+T('/hari|/dia|/ngày')
  $('schedule').textContent=days.slice().sort((a,b)=>state[a]-state[b]).map(k=>at(k).getUTCDate()+' '+T(names[k]).replace(/^Tanggal /,'')).join(' · ')
  $('ics').disabled=!state.active
- $('remote').hidden=!API
+ $('remote').hidden=!API||!!window.saveMember
  $('push').textContent=state.link?T('Matikan push|Desativar push|Tắt push'):T('Aktifkan push|Ativar push|Bật push')
 }
-function persist(){try{localStorage.setItem(key,JSON.stringify(state));message('Tersimpan di browser.|Salvo no navegador.|Đã lưu trên trình duyệt.')}catch{message('Gagal menyimpan. Data sementara.|Sem armazenamento. Dados temporários.|Không lưu được. Chỉ dùng tạm.')}render();if(state.link)sync()}
+function persist(){if(window.saveMember){render();window.saveMember();return}try{localStorage.setItem(key,JSON.stringify(state));message('Tersimpan di browser.|Salvo no navegador.|Đã lưu trên trình duyệt.')}catch{message('Gagal menyimpan. Data sementara.|Sem armazenamento. Dados temporários.|Không lưu được. Chỉ dùng tạm.')}render();if(state.link)sync()}
 function fresh(){if(current===month(clock()))return true;render(true);return false}
 $('edit').onclick=()=>{$('plan').open=true;$('plan').scrollIntoView({block:'center'})}
 $('prefs').onsubmit=e=>{e.preventDefault();for(const k in names)state[k]=+$(k).value;state.time=$('time').value;state.active=$('active').checked;state.demo=false;delete state.snooze;$('plan').open=false;persist();window.scrollTo(0,0)}
@@ -122,7 +126,9 @@ $('push').onclick=async()=>{
  }
  }catch{fail()}finally{$('push').disabled=false}
 }
-render(true)
-if(API&&state.link&&!redirecting)sync()
+if(!redirecting){
+ if(typeof connectAccount==='function')connectAccount()
+ else{$('workspace').hidden=false;render(true)}
+}
 setInterval(()=>{if(fresh())render()},30000)
 </script></html>

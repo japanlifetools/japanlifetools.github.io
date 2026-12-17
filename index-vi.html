@@ -4,7 +4,11 @@
 </style>
 <header><span>JapanLife Tools</span><select id="lang" style="max-width:48%" aria-label="Language"><optgroup label="Anh & Nhật"><option data-code="en" value="en">🌐 English</option><option data-code="ja" value="ja">🌐 日本語</option></optgroup><optgroup label="Ngôn ngữ người lao động"><option data-code="vi" value="vi" selected>🌐 Tiếng Việt</option><option data-code="zh" value="zh">🌐 简体中文</option><option data-code="fil" value="fil">🌐 Filipino (Tagalog)</option><option data-code="ne" value="ne">🌐 नेपाली</option><option data-code="id" value="id">🌐 Bahasa Indonesia</option><option data-code="my" value="my">🌐 မြန်မာ</option><option data-code="pt-BR" value="pt-BR">🌐 Português (Brasil)</option></optgroup></select></header>
 <nav><b>Tiết kiệm</b><a href="calc-vi.html">Máy tính</a><a href="kalender-vi.html">Lịch</a></nav>
-<div id="status" role="status"></div>
+<details id="accountPanel" data-words="[&quot;Khách&quot;, &quot;Tài khoản&quot;, &quot;Đăng nhập bằng Google&quot;, &quot;Chưa bật đăng nhập. Có thể dùng chế độ khách.&quot;, &quot;Đang kết nối…&quot;, &quot;Đã lưu vào tài khoản&quot;, &quot;Lỗi kết nối hoặc dữ liệu đã thay đổi. Chưa xác nhận lưu.&quot;, &quot;Đăng xuất&quot;, &quot;Sao chép tiết kiệm của khách vào tài khoản này?&quot;, &quot;Tài khoản mới. Sửa số mẫu rồi lưu.&quot;, &quot;Sao chép tiết kiệm&quot;, &quot;Ghi nhớ trên thiết bị riêng&quot;, &quot;Sau khi đăng nhập, Firebase lưu kế hoạch, chi tiêu và tiền gửi hàng tháng. Lịch và lịch sử tính toán ở trình duyệt. Tải lại để xem thay đổi.&quot;, &quot;Tải lại&quot;]" style="padding:12px 16px"><summary>Tài khoản · <span id="accountState" style="font-weight:400">Khách</span></summary>
+ <p><small>Sau khi đăng nhập, Firebase lưu kế hoạch, chi tiêu và tiền gửi hàng tháng. Lịch và lịch sử tính toán ở trình duyệt. Tải lại để xem thay đổi.</small></p><p id="accountNote" role="status"></p>
+ <p id="rememberBox"><label><input id="rememberAccount" type="checkbox"> Ghi nhớ trên thiết bị riêng</label></p>
+ <div class="row"><button class="main" id="loginGoogle" disabled>Đăng nhập bằng Google</button><button hidden id="copyGuest">Sao chép tiết kiệm</button><button hidden id="logoutGoogle">Đăng xuất</button><button hidden id="reloadAccount" onclick="location.reload()">Tải lại</button></div></details>
+ <main id="workspace" hidden><div id="status" role="status"></div>
 <article><svg viewBox="0 0 230 143" aria-hidden="true"><circle cx="152" cy="55" r="32" fill="#ffbe7b"/><path d="M0 127L107 41L230 113V140H0" fill="#387773"/><path d="M64 76L107 41L153 68L118 60L108 72L96 62Z" fill="#e5f2e7"/><path d="M0 95Q90 142 230 76V144H0" fill="#113f42"/></svg>
 <small id="mode"></small><h1 id="total"></h1><div class="row"><span id="goal"></span><b id="percent"></b></div><progress id="bar" max="100" aria-label="Progress"></progress><div id="estimate"></div></article>
 <section><div class="row"><h2 id="task"></h2><b id="badge"></b></div><p id="when"></p><p id="warn" aria-live="polite"></p><div class="row"><button class="main" id="done"></button><button id="later">Nhắc ngày mai</button></div>
@@ -18,8 +22,8 @@
 <p><small>Ngày không có sẽ chuyển về cuối tháng. Số dư đầu kỳ không gồm tiền đã ghi. Khi tắt hãy xóa cả lịch đã nhập.</small></p>
 <button class="main">Lưu kế hoạch</button></form></details>
 <details><summary>Kiểm tra chi tiêu</summary><form id="expenses"><label>Đã chi tháng này (¥)<input id="spent" type="number" required min="0" max="999999999"></label><button>Cập nhật</button></form><p id="budget"></p><small>Nhập thủ công, tách biệt với lịch làm việc.</small></details>
-<footer>Chỉ lưu trên trình duyệt này. Không chuyển tiền.<br>JapanLife Tools · 3.9.0 · <a href="privasi-vi.html">Riêng tư</a></footer>
-<script>
+</main><footer><span id="localNote">Chỉ lưu trên trình duyệt này. Không chuyển tiền.</span><br>JapanLife Tools · 4.0.0-beta · <a href="privasi-vi.html">Riêng tư</a></footer>
+<script src="firebase-config.js"></script><script src="account.js"></script><script>
 const API=window.JL_PUSH||'',L='vi',idx=['id','en','vi'].indexOf(L),T=s=>s.split('|')[idx],$=id=>document.getElementById(id),key='jl-plan-37',home=l=>'index'+(l==='en'?'':'-'+l)+'.html'
 $('lang').value=L
 $('lang').onchange=()=>{const dest=home($('lang').value);try{localStorage.setItem('jl-page',dest)}catch{} location.href=dest}
@@ -66,10 +70,10 @@ function render(fill=false){
  $('warn').textContent=alerts.join(' · ');$('budget').textContent=delta<0?T('Lewat batas |Over budget |Vượt hạn mức ')+money(-delta):T('Sisa |Left |Còn ')+money(delta)+' · '+money(Math.floor(delta/count))+T('/hari|/day|/ngày')
  $('schedule').textContent=days.slice().sort((a,b)=>state[a]-state[b]).map(k=>at(k).getUTCDate()+' '+T(names[k]).replace(/^Tanggal /,'')).join(' · ')
  $('ics').disabled=!state.active
- $('remote').hidden=!API
+ $('remote').hidden=!API||!!window.saveMember
  $('push').textContent=state.link?T('Matikan push|Disable push|Tắt push'):T('Aktifkan push|Enable push|Bật push')
 }
-function persist(){try{localStorage.setItem(key,JSON.stringify(state));message('Tersimpan di browser.|Saved in browser.|Đã lưu trên trình duyệt.')}catch{message('Gagal menyimpan. Data sementara.|Storage unavailable. Temporary only.|Không lưu được. Chỉ dùng tạm.')}render();if(state.link)sync()}
+function persist(){if(window.saveMember){render();window.saveMember();return}try{localStorage.setItem(key,JSON.stringify(state));message('Tersimpan di browser.|Saved in browser.|Đã lưu trên trình duyệt.')}catch{message('Gagal menyimpan. Data sementara.|Storage unavailable. Temporary only.|Không lưu được. Chỉ dùng tạm.')}render();if(state.link)sync()}
 function fresh(){if(current===month(clock()))return true;render(true);return false}
 $('edit').onclick=()=>{$('plan').open=true;$('plan').scrollIntoView({block:'center'})}
 $('prefs').onsubmit=e=>{e.preventDefault();for(const k in names)state[k]=+$(k).value;state.time=$('time').value;state.active=$('active').checked;state.demo=false;delete state.snooze;$('plan').open=false;persist();window.scrollTo(0,0)}
@@ -122,7 +126,9 @@ $('push').onclick=async()=>{
  }
  }catch{fail()}finally{$('push').disabled=false}
 }
-render(true)
-if(API&&state.link&&!redirecting)sync()
+if(!redirecting){
+ if(typeof connectAccount==='function')connectAccount()
+ else{$('workspace').hidden=false;render(true)}
+}
 setInterval(()=>{if(fresh())render()},30000)
 </script></html>

@@ -4,7 +4,11 @@
 </style>
 <header><span>JapanLife Tools</span><select id="lang" style="max-width:48%" aria-label="Language"><optgroup label="အင်္ဂလိပ်နှင့် ဂျပန်"><option data-code="en" value="en">🌐 English</option><option data-code="ja" value="ja">🌐 日本語</option></optgroup><optgroup label="အလုပ်သမားဘာသာများ"><option data-code="vi" value="vi">🌐 Tiếng Việt</option><option data-code="zh" value="zh">🌐 简体中文</option><option data-code="fil" value="fil">🌐 Filipino (Tagalog)</option><option data-code="ne" value="ne">🌐 नेपाली</option><option data-code="id" value="id">🌐 Bahasa Indonesia</option><option data-code="my" value="my" selected>🌐 မြန်မာ</option><option data-code="pt-BR" value="pt-BR">🌐 Português (Brasil)</option></optgroup></select></header>
 <nav><b>စုငွေ</b><a href="calc-my.html">တွက်စက်</a><a href="kalender-my.html">ပြက္ခဒိန်</a></nav>
-<div id="status" role="status"></div>
+<details id="accountPanel" data-words="[&quot;ဧည့်သည်&quot;, &quot;အကောင့်&quot;, &quot;Google ဖြင့် ဝင်ရန်&quot;, &quot;အကောင့်ဝင်ခြင်း မဖွင့်ရသေးပါ။ ဧည့်သည်အဖြစ်သုံးပါ။&quot;, &quot;ချိတ်ဆက်နေသည်…&quot;, &quot;အကောင့်တွင် သိမ်းပြီး&quot;, &quot;ချိတ်ဆက်မှုမအောင်မြင် သို့မဟုတ် ဒေတာပြောင်းထားသည်။ သိမ်းမှုမသေချာပါ။&quot;, &quot;ထွက်ရန်&quot;, &quot;ဧည့်သည်စုငွေကို ဤအကောင့်သို့ ကူးမလား။&quot;, &quot;အကောင့်အသစ်။ နမူနာပြင်ပြီး သိမ်းပါ။&quot;, &quot;စုငွေကူးရန်&quot;, &quot;ကိုယ်ပိုင်စက်တွင် မှတ်ထားရန်&quot;, &quot;ဝင်ပြီးလျှင် အစီအစဉ်၊ စရိတ်နှင့် စုငွေကို Firebase တွင် သိမ်းသည်။ ပြက္ခဒိန်နှင့် တွက်ချက်မှုကို ဘရောက်ဇာတွင် သိမ်းသည်။ ပြန်ဖွင့်၍ အပြောင်းအလဲကြည့်ပါ။&quot;, &quot;ပြန်ဖွင့်ရန်&quot;]" style="padding:12px 16px"><summary>အကောင့် · <span id="accountState" style="font-weight:400">ဧည့်သည်</span></summary>
+ <p><small>ဝင်ပြီးလျှင် အစီအစဉ်၊ စရိတ်နှင့် စုငွေကို Firebase တွင် သိမ်းသည်။ ပြက္ခဒိန်နှင့် တွက်ချက်မှုကို ဘရောက်ဇာတွင် သိမ်းသည်။ ပြန်ဖွင့်၍ အပြောင်းအလဲကြည့်ပါ။</small></p><p id="accountNote" role="status"></p>
+ <p id="rememberBox"><label><input id="rememberAccount" type="checkbox"> ကိုယ်ပိုင်စက်တွင် မှတ်ထားရန်</label></p>
+ <div class="row"><button class="main" id="loginGoogle" disabled>Google ဖြင့် ဝင်ရန်</button><button hidden id="copyGuest">စုငွေကူးရန်</button><button hidden id="logoutGoogle">ထွက်ရန်</button><button hidden id="reloadAccount" onclick="location.reload()">ပြန်ဖွင့်ရန်</button></div></details>
+ <main id="workspace" hidden><div id="status" role="status"></div>
 <article><svg viewBox="0 0 230 143" aria-hidden="true"><circle cx="152" cy="55" r="32" fill="#ffbe7b"/><path d="M0 127L107 41L230 113V140H0" fill="#387773"/><path d="M64 76L107 41L153 68L118 60L108 72L96 62Z" fill="#e5f2e7"/><path d="M0 95Q90 142 230 76V144H0" fill="#113f42"/></svg>
 <small id="mode"></small><h1 id="total"></h1><div class="row"><span id="goal"></span><b id="percent"></b></div><progress id="bar" max="100" aria-label="Progress"></progress><div id="estimate"></div></article>
 <section><div class="row"><h2 id="task"></h2><b id="badge"></b></div><p id="when"></p><p id="warn" aria-live="polite"></p><div class="row"><button class="main" id="done"></button><button id="later">မနက်ဖြန် သတိပေးပါ</button></div>
@@ -18,8 +22,8 @@
 <p><small>ရက်မရှိလျှင် လကုန်ရက်ကို သုံးမည်။ မှတ်ပြီးသောစုငွေကို အစလက်ကျန်တွင် ထပ်မထည့်ပါနှင့်။ ပိတ်လျှင် ပြက္ခဒိန်နှိုးစက်များလည်း ဖျက်ပါ။</small></p>
 <button class="main">အစီအစဉ်သိမ်းရန်</button></form></details>
 <details><summary>အသုံးစရိတ်စစ်ရန်</summary><form id="expenses"><label>ယခုလအသုံးစရိတ် (¥)<input id="spent" type="number" required min="0" max="999999999"></label><button>ပြင်ဆင်ရန်</button></form><p id="budget"></p><small>အလုပ်ပြက္ခဒိန်နှင့် သီးခြား ကိုယ်တိုင်ဖြည့်ပါ။</small></details>
-<footer>ဤဘရောက်ဇာတွင်သာ သိမ်းသည်။ ငွေလွှဲခြင်း မရှိပါ။<br>JapanLife Tools · 3.9.0 · <a href="privasi-en.html">ကိုယ်ရေးလုံခြုံမှု (EN)</a></footer>
-<script>
+</main><footer><span id="localNote">ဤဘရောက်ဇာတွင်သာ သိမ်းသည်။ ငွေလွှဲခြင်း မရှိပါ။</span><br>JapanLife Tools · 4.0.0-beta · <a href="privasi-en.html">ကိုယ်ရေးလုံခြုံမှု (EN)</a></footer>
+<script src="firebase-config.js"></script><script src="account.js"></script><script>
 const API=window.JL_PUSH||'',L='my',idx=1,T=s=>s.split('|')[idx],$=id=>document.getElementById(id),key='jl-plan-37',home=l=>'index'+(l==='en'?'':'-'+l)+'.html'
 $('lang').value=L
 $('lang').onchange=()=>{const dest=home($('lang').value);try{localStorage.setItem('jl-page',dest)}catch{} location.href=dest}
@@ -66,10 +70,10 @@ function render(fill=false){
  $('warn').textContent=alerts.join(' · ');$('budget').textContent=delta<0?T('Lewat batas |ဘတ်ဂျက်ကျော်ငွေ |Vượt hạn mức ')+money(-delta):T('Sisa |ကျန်ငွေ |Còn ')+money(delta)+' · '+money(Math.floor(delta/count))+T('/hari|/ရက်|/ngày')
  $('schedule').textContent=days.slice().sort((a,b)=>state[a]-state[b]).map(k=>at(k).getUTCDate()+' '+T(names[k]).replace(/^Tanggal /,'')).join(' · ')
  $('ics').disabled=!state.active
- $('remote').hidden=!API
+ $('remote').hidden=!API||!!window.saveMember
  $('push').textContent=state.link?T('Matikan push|Push ပိတ်ရန်|Tắt push'):T('Aktifkan push|Push ဖွင့်ရန်|Bật push')
 }
-function persist(){try{localStorage.setItem(key,JSON.stringify(state));message('Tersimpan di browser.|ဘရောက်ဇာတွင် သိမ်းပြီးပါပြီ။|Đã lưu trên trình duyệt.')}catch{message('Gagal menyimpan. Data sementara.|သိမ်းမရပါ။ ယာယီသာဖြစ်သည်။|Không lưu được. Chỉ dùng tạm.')}render();if(state.link)sync()}
+function persist(){if(window.saveMember){render();window.saveMember();return}try{localStorage.setItem(key,JSON.stringify(state));message('Tersimpan di browser.|ဘရောက်ဇာတွင် သိမ်းပြီးပါပြီ။|Đã lưu trên trình duyệt.')}catch{message('Gagal menyimpan. Data sementara.|သိမ်းမရပါ။ ယာယီသာဖြစ်သည်။|Không lưu được. Chỉ dùng tạm.')}render();if(state.link)sync()}
 function fresh(){if(current===month(clock()))return true;render(true);return false}
 $('edit').onclick=()=>{$('plan').open=true;$('plan').scrollIntoView({block:'center'})}
 $('prefs').onsubmit=e=>{e.preventDefault();for(const k in names)state[k]=+$(k).value;state.time=$('time').value;state.active=$('active').checked;state.demo=false;delete state.snooze;$('plan').open=false;persist();window.scrollTo(0,0)}
@@ -122,7 +126,9 @@ $('push').onclick=async()=>{
  }
  }catch{fail()}finally{$('push').disabled=false}
 }
-render(true)
-if(API&&state.link&&!redirecting)sync()
+if(!redirecting){
+ if(typeof connectAccount==='function')connectAccount()
+ else{$('workspace').hidden=false;render(true)}
+}
 setInterval(()=>{if(fresh())render()},30000)
 </script></html>
