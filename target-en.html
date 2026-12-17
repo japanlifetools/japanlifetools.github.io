@@ -66,7 +66,7 @@ body{padding-bottom:var(--consent,0px)}
  status.textContent='Draft opened in a new tab. Finish submitting on GitHub.'
  }
 })()
-</script><footer>JapanLife Tools · 3.2.2 · <span id="offline"></span><br><a href="tentang-en.html">About us</a> · <a href="privasi-en.html">Privacy</a><br><button id="prefs" hidden style="padding:10px">Analytics settings</button></footer><script>const picker=document.querySelector('#language')
+</script><footer>JapanLife Tools · 3.3 · <span id="offline"></span><br><a href="tentang-en.html">About us</a> · <a href="privasi-en.html">Privacy</a><br><button id="prefs" hidden style="padding:10px">Analytics settings</button></footer><script>const picker=document.querySelector('#language')
 picker.onchange=()=>{try{localStorage.setItem('jl-page',picker.value.replace(/^[^.]+?(?=(-en|-vi)?[.]html$)/,'index'))}catch{};location.href=picker.value+location.search.replace('?launch=1','')+location.hash}
 if(location.search==='?launch=1'){try{const u=localStorage.getItem('jl-page');if(['index-en.html','index-vi.html'].includes(u)&&!location.pathname.endsWith(u))location.replace(u)}catch{}}
 if('serviceWorker' in navigator && location.protocol!=='file:')navigator.serviceWorker.register('./sw.js').then(()=>navigator.serviceWorker.ready).then(()=>document.querySelector('#offline').textContent='Offline ready').catch(()=>{})
