@@ -44,7 +44,48 @@ body{padding-bottom:var(--consent,0px)}
 .preview{bottom:calc(8px + var(--consent,0px))}
 @media(max-width:620px){#stats:not([hidden]){display:block;padding:10px 13px}#stats p{font-size:13px;margin-bottom:8px}}
 @media(max-height:480px){#stats:not([hidden]){position:static;transform:none;margin:8px auto;max-height:none}}
-</style></head><body><header><svg width="36" height="36" viewBox="0 0 36 36"><rect width="36" height="36" rx="11" fill="#2357d9"/><circle cx="24" cy="11" r="5" fill="#ff9679"/><path d="M5 27L16 10 27 27H21L16 19 11 27Z" fill="white"/></svg><b>JapanLife <span>Tools</span></b><select aria-label="Bahasa / Language / Ngôn ngữ" id="language"><option value="biaya-hidup-jepang.html" >Indonesia</option><option value="biaya-hidup-jepang-en.html" >English</option><option value="biaya-hidup-jepang-vi.html" selected>Tiếng Việt</option></select></header><div id="stats" hidden role="region" aria-label="Tùy chọn riêng tư"><p>Cho phép cookie Google Analytics để đếm lượt truy cập? Bạn vẫn dùng được mọi tính năng nếu từ chối. <a href="privasi-vi.html">Quyền riêng tư</a></p><div class="choices"><button data-answer="no">Từ chối</button> <button data-answer="yes">Cho phép</button></div></div>
+:root{--paper:#edf6fb;--pale:#e0f1fb;--accent:#126393;--deep:#102e51;--sky:#3d81ae;--peak:#7eb8da;--sun:#fff0c9}
+[data-season=spring]{--paper:#fff5f8;--pale:#fce6ef;--accent:#a32c60;--deep:#49223e;--sky:#ab5279;--peak:#de91b4;--sun:#ffddb6}
+[data-season=summer]{--paper:#effaf6;--pale:#d8f5eb;--accent:#036c61;--deep:#073d46;--sky:#148789;--peak:#62bdae;--sun:#ffcf64}
+[data-season=autumn]{--paper:#fff6ed;--pale:#ffead5;--accent:#a43c17;--deep:#50222a;--sky:#be5622;--peak:#e79451;--sun:#ffd179}
+body{background:var(--paper)}
+.seasons{width:min(1080px,93%);margin:-6px auto 14px;display:flex;align-items:center;justify-content:flex-end;gap:9px;font-size:13px;font-weight:600;color:var(--deep)}
+#season{width:auto;max-width:74%;font-size:14px;border-radius:12px;color:var(--accent);background:white;padding:8px 10px;min-height:44px;margin:0}
+header span,.guide a,footer a,article button,.hint{color:var(--accent)}
+header rect,.hero svg>path:nth-of-type(3){fill:var(--accent)}
+header circle,.hero svg>circle{fill:var(--sun)}
+.hero{background:linear-gradient(110deg,var(--deep) 22%,var(--sky))}
+.hero svg>path:first-of-type{fill:var(--peak)}
+.hero svg>path:nth-of-type(4){fill:var(--deep)}
+.hero small,.hero p{color:white}
+.ledger,.links a,.fbbar{background:var(--pale);color:var(--deep)}
+aside,.preview{background:var(--deep)}
+nav button[aria-pressed=true],.ledger .save,.fbbar button,#fb .next{background:var(--accent);color:white}
+.motif{display:none;pointer-events:none}
+[data-season=winter] .winter,[data-season=spring] .spring,[data-season=summer] .summer,[data-season=autumn] .autumn{display:block}
+@media(max-width:380px){#season{font-size:12px}.seasons{justify-content:space-between}}
+.dateLink{margin-right:auto;font-size:14px;text-decoration:none;color:var(--accent);padding:10px 0}.seasons{flex-wrap:wrap}#season{max-width:100%}</style></head><body><header><svg width="36" height="36" viewBox="0 0 36 36"><rect width="36" height="36" rx="11" fill="#2357d9"/><circle cx="24" cy="11" r="5" fill="#ff9679"/><path d="M5 27L16 10 27 27H21L16 19 11 27Z" fill="white"/></svg><b>JapanLife <span>Tools</span></b><select aria-label="Bahasa / Language / Ngôn ngữ" id="language"><option value="biaya-hidup-jepang.html" >Indonesia</option><option value="biaya-hidup-jepang-en.html" >English</option><option value="biaya-hidup-jepang-vi.html" selected>Tiếng Việt</option></select></header><div class="seasons"><a class="dateLink" href="kalender-vi.html">▦ Lịch</a><label for="season">Giao diện</label><select id="season"><option value="auto">Tự động</option><option value="winter">❄ Mùa đông</option><option value="spring">🌸 Mùa xuân</option><option value="summer">☀ Mùa hè</option><option value="autumn">🍁 Mùa thu</option></select></div><script>(()=>{
+const picker=document.querySelector('#season'),root=document.documentElement
+const fmt=new Intl.DateTimeFormat('en-US',{month:'numeric',timeZone:'Asia/Tokyo'})
+const key='jlt-season', auto=picker.options[0].textContent
+function draw(){
+ const m=Number(fmt.format(new Date()))
+ const k=m===12||m<=2?1:m<6?2:m<9?3:4
+ picker.options[0].textContent=auto+' · '+picker.options[k].textContent
+ root.dataset.season=picker.selectedIndex?picker.value:picker.options[k].value
+}
+function sync(){
+ try{const val=localStorage.getItem(key);picker.value=['winter','spring','summer','autumn'].includes(val)?val:'auto'}catch{}
+ draw()
+}
+picker.onchange=()=>{try{localStorage.setItem(key,picker.value)}catch{}draw()}
+sync()
+window.addEventListener('pageshow',sync)
+window.addEventListener('storage',e=>{if(e.key===key)sync()})
+document.addEventListener('visibilitychange',draw)
+setInterval(draw,60000)
+})()
+</script><div id="stats" hidden role="region" aria-label="Tùy chọn riêng tư"><p>Cho phép cookie Google Analytics để đếm lượt truy cập? Bạn vẫn dùng được mọi tính năng nếu từ chối. <a href="privasi-vi.html">Quyền riêng tư</a></p><div class="choices"><button data-answer="no">Từ chối</button> <button data-answer="yes">Cho phép</button></div></div>
 <main class="read"><div class="guide"><a href="index-vi.html">← JapanLife Tools</a><h1>So sánh chi phí sống ở Nhật</h1><p>Ví dụ với lương thực nhận 192.000 yên, chi 30.000 cho ăn uống, 12.000 điện nước và ga, 10.000 đi lại, 5.000 điện thoại và mạng, 15.000 chi khác. Chọn mức thuê bên dưới. Chỉ nhập phần bạn trả hoặc 0 nếu đã trừ tiền nhà vào lương.</p><div class="case"><b>Ký túc xá · ¥25,000</b><span>Còn lại ¥95,000</span><a href="index-vi.html?contoh=asrama#alat-3">Thử ví dụ →</a></div><div class="case"><b>Ở ghép · ¥40,000</b><span>Còn lại ¥80,000</span><a href="index-vi.html?contoh=bersama#alat-3">Thử ví dụ →</a></div><div class="case"><b>Ở riêng · ¥60,000</b><span>Còn lại ¥60,000</span><a href="index-vi.html?contoh=sendiri#alat-3">Thử ví dụ →</a></div><a href="index-vi.html#alat-3">Mở công cụ →</a></div></main><div class="fbbar"><b>Bạn muốn cải thiện điều gì?</b><button id="give" aria-haspopup="dialog">Góp ý ↗</button></div>
 <dialog id="fb" aria-labelledby="fbname"><h2 id="fbname">Góp ý</h2><p class="warning">Nội dung và tên tài khoản GitHub sẽ hiển thị công khai. Không ghi lương, số điện thoại, email hay thông tin cá nhân. Dữ liệu máy tính không được đính kèm.</p>
 <label>Loại phản hồi<select id="kind"><option>Đề xuất tính năng</option><option>Báo lỗi</option><option>Sửa bản dịch</option><option>Góp ý khác</option></select></label><label>Nội dung<textarea id="words" maxlength="350" placeholder="Ví dụ, vui lòng thêm đồng Việt Nam."></textarea></label>
@@ -66,7 +107,7 @@ body{padding-bottom:var(--consent,0px)}
  status.textContent='Đã mở bản nháp trong tab mới. Hoàn tất gửi trên GitHub.'
  }
 })()
-</script><footer>JapanLife Tools · 3.3 · <span id="offline"></span><br><a href="tentang-vi.html">Giới thiệu</a> · <a href="privasi-vi.html">Quyền riêng tư</a><br><button id="prefs" hidden style="padding:10px">Cài đặt thống kê</button></footer><script>const picker=document.querySelector('#language')
+</script><footer>JapanLife Tools · 3.5 · <span id="offline"></span><br><a href="tentang-vi.html">Giới thiệu</a> · <a href="privasi-vi.html">Quyền riêng tư</a><br><button id="prefs" hidden style="padding:10px">Cài đặt thống kê</button></footer><script>const picker=document.querySelector('#language')
 picker.onchange=()=>{try{localStorage.setItem('jl-page',picker.value.replace(/^[^.]+?(?=(-en|-vi)?[.]html$)/,'index'))}catch{};location.href=picker.value+location.search.replace('?launch=1','')+location.hash}
 if(location.search==='?launch=1'){try{const u=localStorage.getItem('jl-page');if(['index-en.html','index-vi.html'].includes(u)&&!location.pathname.endsWith(u))location.replace(u)}catch{}}
 if('serviceWorker' in navigator && location.protocol!=='file:')navigator.serviceWorker.register('./sw.js').then(()=>navigator.serviceWorker.ready).then(()=>document.querySelector('#offline').textContent='Dùng được ngoại tuyến').catch(()=>{})

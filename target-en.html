@@ -44,7 +44,48 @@ body{padding-bottom:var(--consent,0px)}
 .preview{bottom:calc(8px + var(--consent,0px))}
 @media(max-width:620px){#stats:not([hidden]){display:block;padding:10px 13px}#stats p{font-size:13px;margin-bottom:8px}}
 @media(max-height:480px){#stats:not([hidden]){position:static;transform:none;margin:8px auto;max-height:none}}
-</style></head><body><header><svg width="36" height="36" viewBox="0 0 36 36"><rect width="36" height="36" rx="11" fill="#2357d9"/><circle cx="24" cy="11" r="5" fill="#ff9679"/><path d="M5 27L16 10 27 27H21L16 19 11 27Z" fill="white"/></svg><b>JapanLife <span>Tools</span></b><select aria-label="Bahasa / Language / Ngôn ngữ" id="language"><option value="target.html" >Indonesia</option><option value="target-en.html" selected>English</option><option value="target-vi.html" >Tiếng Việt</option></select></header><div id="stats" hidden role="region" aria-label="Privacy choices"><p>Allow Google Analytics cookies to count visits? All features work if you decline. <a href="privasi-en.html">Privacy</a></p><div class="choices"><button data-answer="no">Decline</button> <button data-answer="yes">Allow</button></div></div>
+:root{--paper:#edf6fb;--pale:#e0f1fb;--accent:#126393;--deep:#102e51;--sky:#3d81ae;--peak:#7eb8da;--sun:#fff0c9}
+[data-season=spring]{--paper:#fff5f8;--pale:#fce6ef;--accent:#a32c60;--deep:#49223e;--sky:#ab5279;--peak:#de91b4;--sun:#ffddb6}
+[data-season=summer]{--paper:#effaf6;--pale:#d8f5eb;--accent:#036c61;--deep:#073d46;--sky:#148789;--peak:#62bdae;--sun:#ffcf64}
+[data-season=autumn]{--paper:#fff6ed;--pale:#ffead5;--accent:#a43c17;--deep:#50222a;--sky:#be5622;--peak:#e79451;--sun:#ffd179}
+body{background:var(--paper)}
+.seasons{width:min(1080px,93%);margin:-6px auto 14px;display:flex;align-items:center;justify-content:flex-end;gap:9px;font-size:13px;font-weight:600;color:var(--deep)}
+#season{width:auto;max-width:74%;font-size:14px;border-radius:12px;color:var(--accent);background:white;padding:8px 10px;min-height:44px;margin:0}
+header span,.guide a,footer a,article button,.hint{color:var(--accent)}
+header rect,.hero svg>path:nth-of-type(3){fill:var(--accent)}
+header circle,.hero svg>circle{fill:var(--sun)}
+.hero{background:linear-gradient(110deg,var(--deep) 22%,var(--sky))}
+.hero svg>path:first-of-type{fill:var(--peak)}
+.hero svg>path:nth-of-type(4){fill:var(--deep)}
+.hero small,.hero p{color:white}
+.ledger,.links a,.fbbar{background:var(--pale);color:var(--deep)}
+aside,.preview{background:var(--deep)}
+nav button[aria-pressed=true],.ledger .save,.fbbar button,#fb .next{background:var(--accent);color:white}
+.motif{display:none;pointer-events:none}
+[data-season=winter] .winter,[data-season=spring] .spring,[data-season=summer] .summer,[data-season=autumn] .autumn{display:block}
+@media(max-width:380px){#season{font-size:12px}.seasons{justify-content:space-between}}
+.dateLink{margin-right:auto;font-size:14px;text-decoration:none;color:var(--accent);padding:10px 0}.seasons{flex-wrap:wrap}#season{max-width:100%}</style></head><body><header><svg width="36" height="36" viewBox="0 0 36 36"><rect width="36" height="36" rx="11" fill="#2357d9"/><circle cx="24" cy="11" r="5" fill="#ff9679"/><path d="M5 27L16 10 27 27H21L16 19 11 27Z" fill="white"/></svg><b>JapanLife <span>Tools</span></b><select aria-label="Bahasa / Language / Ngôn ngữ" id="language"><option value="target.html" >Indonesia</option><option value="target-en.html" selected>English</option><option value="target-vi.html" >Tiếng Việt</option></select></header><div class="seasons"><a class="dateLink" href="kalender-en.html">▦ Calendar</a><label for="season">Theme</label><select id="season"><option value="auto">Auto</option><option value="winter">❄ Winter</option><option value="spring">🌸 Spring</option><option value="summer">☀ Summer</option><option value="autumn">🍁 Autumn</option></select></div><script>(()=>{
+const picker=document.querySelector('#season'),root=document.documentElement
+const fmt=new Intl.DateTimeFormat('en-US',{month:'numeric',timeZone:'Asia/Tokyo'})
+const key='jlt-season', auto=picker.options[0].textContent
+function draw(){
+ const m=Number(fmt.format(new Date()))
+ const k=m===12||m<=2?1:m<6?2:m<9?3:4
+ picker.options[0].textContent=auto+' · '+picker.options[k].textContent
+ root.dataset.season=picker.selectedIndex?picker.value:picker.options[k].value
+}
+function sync(){
+ try{const val=localStorage.getItem(key);picker.value=['winter','spring','summer','autumn'].includes(val)?val:'auto'}catch{}
+ draw()
+}
+picker.onchange=()=>{try{localStorage.setItem(key,picker.value)}catch{}draw()}
+sync()
+window.addEventListener('pageshow',sync)
+window.addEventListener('storage',e=>{if(e.key===key)sync()})
+document.addEventListener('visibilitychange',draw)
+setInterval(draw,60000)
+})()
+</script><div id="stats" hidden role="region" aria-label="Privacy choices"><p>Allow Google Analytics cookies to count visits? All features work if you decline. <a href="privasi-en.html">Privacy</a></p><div class="choices"><button data-answer="no">Decline</button> <button data-answer="yes">Allow</button></div></div>
 <main class="read"><div class="guide"><a href="index-en.html">← JapanLife Tools</a><h1>Saving IDR 500 million in five years</h1><p>Starting from zero, divide IDR 500 million by 60 months. At an illustrative 100 rupiah per yen, save ¥83,334 a month. At 110, save ¥75,758. At ¥60,000 a month and a fixed rate of 100, it takes 84 months. Fees and interest excluded.</p><a href="index-en.html#alat-2">Open calculator →</a></div></main><div class="fbbar"><b>What could we improve?</b><button id="give" aria-haspopup="dialog">Give feedback ↗</button></div>
 <dialog id="fb" aria-labelledby="fbname"><h2 id="fbname">Give feedback</h2><p class="warning">Feedback and your GitHub username will be public. Omit pay, phone numbers, email and personal details. Calculator entries are excluded.</p>
 <label>Feedback type<select id="kind"><option>Feature request</option><option>Bug report</option><option>Translation correction</option><option>Other feedback</option></select></label><label>Your message<textarea id="words" maxlength="350" placeholder="Example, please add Vietnamese dong."></textarea></label>
@@ -66,7 +107,7 @@ body{padding-bottom:var(--consent,0px)}
  status.textContent='Draft opened in a new tab. Finish submitting on GitHub.'
  }
 })()
-</script><footer>JapanLife Tools · 3.3 · <span id="offline"></span><br><a href="tentang-en.html">About us</a> · <a href="privasi-en.html">Privacy</a><br><button id="prefs" hidden style="padding:10px">Analytics settings</button></footer><script>const picker=document.querySelector('#language')
+</script><footer>JapanLife Tools · 3.5 · <span id="offline"></span><br><a href="tentang-en.html">About us</a> · <a href="privasi-en.html">Privacy</a><br><button id="prefs" hidden style="padding:10px">Analytics settings</button></footer><script>const picker=document.querySelector('#language')
 picker.onchange=()=>{try{localStorage.setItem('jl-page',picker.value.replace(/^[^.]+?(?=(-en|-vi)?[.]html$)/,'index'))}catch{};location.href=picker.value+location.search.replace('?launch=1','')+location.hash}
 if(location.search==='?launch=1'){try{const u=localStorage.getItem('jl-page');if(['index-en.html','index-vi.html'].includes(u)&&!location.pathname.endsWith(u))location.replace(u)}catch{}}
 if('serviceWorker' in navigator && location.protocol!=='file:')navigator.serviceWorker.register('./sw.js').then(()=>navigator.serviceWorker.ready).then(()=>document.querySelector('#offline').textContent='Offline ready').catch(()=>{})
