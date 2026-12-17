@@ -8,4 +8,4 @@ window.JL_FIREBASE = {
  measurementId: "G-X6K0275V9W"
 }
 
-window.JL_APP_CHECK_SITE_KEY = ''
+window.JL_APP_CHECK_SITE_KEY = '6LdoSkouAAAAAHFxUUzRcbvyxClwLHov13x7YwY6'
