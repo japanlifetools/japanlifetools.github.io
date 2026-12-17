@@ -1,0 +1,128 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#123e41"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="favicon.svg"><script>if(/^#alat-[0-5]$/.test(location.hash))location.replace('calc-zh.html'+location.search+location.hash)</script><script src="push-config.js"></script><link rel="canonical" href="https://japanlifetools.github.io/index-zh.html"><link rel="alternate" hreflang="en" href="https://japanlifetools.github.io/index.html"><link rel="alternate" hreflang="vi" href="https://japanlifetools.github.io/index-vi.html"><link rel="alternate" hreflang="zh" href="https://japanlifetools.github.io/index-zh.html"><link rel="alternate" hreflang="fil" href="https://japanlifetools.github.io/index-fil.html"><link rel="alternate" hreflang="ne" href="https://japanlifetools.github.io/index-ne.html"><link rel="alternate" hreflang="id" href="https://japanlifetools.github.io/index-id.html"><link rel="alternate" hreflang="my" href="https://japanlifetools.github.io/index-my.html"><link rel="alternate" hreflang="pt-BR" href="https://japanlifetools.github.io/index-pt-BR.html"><link rel="alternate" hreflang="ja" href="https://japanlifetools.github.io/index-ja.html"><style>button,summary,label,h2,nav a,nav b{overflow-wrap:anywhere}html:lang(my) body{line-height:1.85}html:lang(my) button{line-height:1.75}nav a,nav b{min-width:0}#language,#lang{max-width:48%}</style><title>JapanLife Tools · 存款</title>
+<style>
+*{box-sizing:border-box}body{font:16px/1.5 system-ui,sans-serif;color:#173b40;background:#f4f6f2;max-width:710px;margin:auto;padding:20px 16px 44px}header,.row,nav{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}header{font-weight:800;letter-spacing:-.6px;font-size:19px}header span:before{content:"";display:inline-block;background:#e26647;width:14px;height:14px;border-radius:50%;margin-right:7px}nav{background:#e3ebe7;padding:5px;border-radius:16px;margin:20px 0;gap:4px;flex-wrap:nowrap}nav a,nav b{text-align:center;flex:1;padding:10px 0;text-decoration:none;color:inherit;font-size:14px}nav b{background:white;box-shadow:0 2px 4px #1232;border-radius:12px}section,details{background:white;border:1px solid #dce4df;border-radius:21px;padding:19px;margin:12px 0}article{background:#113f42;color:white;border-radius:24px;padding:24px;position:relative;overflow:hidden}article>*:not(svg){position:relative}svg{position:absolute;width:43%;top:0;right:0}h1{margin:4px 0 16px;font-size:clamp(29px,7vw,46px);letter-spacing:-1.5px;overflow-wrap:anywhere}h2{font-size:20px;margin:0}p{margin:8px 0}small,label,footer{font-size:14px}footer{color:#51666a;text-align:center;padding:15px 0}progress{width:100%;height:11px;accent-color:#ffbd70}button,select,input{font:inherit;padding:11px 14px;border-radius:12px;border:1px solid #c9d8d4;color:#154748;background:white;max-width:100%;min-width:0}select{font-size:14px}button,summary{font-weight:650;cursor:pointer}button:hover{background:#edf5f1}button.main{background:#116b61;color:white;border-color:transparent}button.main:hover{background:#145653}button:disabled{opacity:.6}input:not([type=checkbox]){display:block;width:100%;margin:6px 0 12px}input[type=checkbox]{accent-color:#12695d;width:19px;height:19px;vertical-align:middle}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:0 14px}label{min-width:0}summary{font-size:17px}form{margin-top:16px}.row button{flex:auto}#warn:not(:empty),#status:not(:empty){background:#ffedcf;color:#70420e;padding:12px;border-radius:12px}#status:not(:empty){position:sticky;top:8px;z-index:3}#when{color:#436269}a{color:inherit}#badge{background:#dff2e9;border-radius:20px;font-size:13px;padding:5px 10px}hr{border:0;border-top:1px solid #dce4df;margin:18px 0}[hidden]{display:none!important}@media(max-width:390px){body{padding:14px 10px}article,section,details{padding:15px}header{font-size:16px}nav a,nav b{font-size:13px}}
+</style>
+<header><span>JapanLife Tools</span><select id="lang" style="max-width:48%" aria-label="Language"><optgroup label="英语和日语"><option data-code="en" value="en">🌐 English</option><option data-code="ja" value="ja">🌐 日本語</option></optgroup><optgroup label="劳动者语言"><option data-code="vi" value="vi">🌐 Tiếng Việt</option><option data-code="zh" value="zh" selected>🌐 简体中文</option><option data-code="fil" value="fil">🌐 Filipino (Tagalog)</option><option data-code="ne" value="ne">🌐 नेपाली</option><option data-code="id" value="id">🌐 Bahasa Indonesia</option><option data-code="my" value="my">🌐 မြန်မာ</option><option data-code="pt-BR" value="pt-BR">🌐 Português (Brasil)</option></optgroup></select></header>
+<nav><b>存款</b><a href="calc-zh.html">计算器</a><a href="kalender-zh.html">日历</a></nav>
+<div id="status" role="status"></div>
+<article><svg viewBox="0 0 230 143" aria-hidden="true"><circle cx="152" cy="55" r="32" fill="#ffbe7b"/><path d="M0 127L107 41L230 113V140H0" fill="#387773"/><path d="M64 76L107 41L153 68L118 60L108 72L96 62Z" fill="#e5f2e7"/><path d="M0 95Q90 142 230 76V144H0" fill="#113f42"/></svg>
+<small id="mode"></small><h1 id="total"></h1><div class="row"><span id="goal"></span><b id="percent"></b></div><progress id="bar" max="100" aria-label="Progress"></progress><div id="estimate"></div></article>
+<section><div class="row"><h2 id="task"></h2><b id="badge"></b></div><p id="when"></p><p id="warn" aria-live="polite"></p><div class="row"><button class="main" id="done"></button><button id="later">明天提醒我</button></div>
+<hr><div class="row"><strong>每月提醒</strong><button id="edit">修改时间</button></div><p id="schedule"></p>
+<button id="ics">下载手机日历文件</button>
+<p><small>请导入一次 .ics 文件并允许日历通知。修改时先删除旧系列再导入。在这里完成或推迟不会取消日历提醒。</small></p>
+<div id="remote" hidden><hr><p><small>推送会向服务器发送时间、语言、状态和订阅信息，不含金额。iPhone 请从主屏幕打开。只选一种提醒方式以免重复。</small></p><button id="push"></button></div></section>
+<details id="plan"><summary>目标和时间</summary><form id="prefs"><div class="grid" id="fields"></div>
+<label>提醒时间（日本）<input required type="time" id="time"></label>
+<label><input type="checkbox" id="active"> 启用提醒</label>
+<p><small>日期不存在时使用月末。初始余额不含已记录的存款。关闭时请删除已导入的日历提醒。</small></p>
+<button class="main">保存计划</button></form></details>
+<details><summary>检查支出</summary><form id="expenses"><label>本月支出（¥）<input id="spent" type="number" required min="0" max="999999999"></label><button>更新</button></form><p id="budget"></p><small>手动填写，与排班日历分开。</small></details>
+<footer>仅保存在此浏览器中，不会实际转账。<br>JapanLife Tools · 3.9.0 · <a href="privasi-en.html">隐私 (EN)</a></footer>
+<script>
+const API=window.JL_PUSH||'',L='zh',idx=1,T=s=>s.split('|')[idx],$=id=>document.getElementById(id),key='jl-plan-37',home=l=>'index'+(l==='en'?'':'-'+l)+'.html'
+$('lang').value=L
+$('lang').onchange=()=>{const dest=home($('lang').value);try{localStorage.setItem('jl-page',dest)}catch{} location.href=dest}
+let redirecting=false
+function preferred(){
+ const pages={"en": "index.html", "vi": "index-vi.html", "zh": "index-zh.html", "fil": "index-fil.html", "ne": "index-ne.html", "id": "index-id.html", "my": "index-my.html", "pt-BR": "index-pt-BR.html", "ja": "index-ja.html"}
+ try{let p=localStorage.getItem('jl-page');if(p==='index-en.html')return 'index.html';if(Object.values(pages).includes(p))return p}catch{}
+ for(let tag of navigator.languages?.length?navigator.languages:[navigator.language||'en']){
+ const base=tag.toLowerCase().split(/[-_]/)[0],k=({pt:'pt-BR',tl:'fil',in:'id'})[base]||base
+ if(Object.hasOwn(pages,k))return pages[k]
+ }
+ return 'index.html'
+}
+if(location.search==='?launch=1'||(L==='en'&&!location.hash&&!location.search&&(/\/$|\/index\.html$/.test(location.pathname)))){
+ const p=preferred();if(p!==home(L)){redirecting=true;location.replace(p)}
+}
+const money=n=>'¥'+n.toLocaleString(L),stamp=d=>d.toISOString().slice(0,10),clock=()=>new Date(Date.now()+32400000),month=d=>stamp(d).slice(0,7)
+let state={initial:200000,target:1000000,amount:50000,limit:130000,pay:25,save:26,review:15,time:'09:00',active:true,months:{},demo:true},current
+try{state=JSON.parse(localStorage.getItem(key))||state}catch{}
+const names={initial:'Saldo awal|初始余额|Số dư ban đầu',target:'Target|目标|Mục tiêu',amount:'Setoran bulanan|每月存款|Tiền gửi hàng tháng',limit:'Batas belanja|支出上限|Hạn mức chi',pay:'Tanggal gajian|发薪日|Ngày nhận lương',save:'Tanggal menabung|存钱日|Ngày tiết kiệm',review:'Tanggal cek belanja|支出检查日|Ngày xem chi tiêu'}
+const days=['pay','save','review'],titles={pay:'Hari gajian|发薪日|Ngày nhận lương',save:'Waktunya menabung|该存钱了|Đến lúc tiết kiệm',review:'Cek pengeluaran|检查支出|Kiểm tra chi tiêu'}
+for(const k in names)$('fields').insertAdjacentHTML('beforeend','<label>'+T(names[k])+(days.includes(k)?'':' (¥)')+'<input required type="number" min="'+(k==='initial'?0:1)+'" max="'+(days.includes(k)?31:999999999)+'" id="'+k+'"></label>')
+function at(k,i=0,d=clock()){let y=d.getUTCFullYear(),m=d.getUTCMonth()+i;return new Date(Date.UTC(y,m,Math.min(state[k],new Date(Date.UTC(y,m+1,0)).getUTCDate()),...state.time.split(':').map(Number)))}
+const date=d=>d.toLocaleDateString(L,{month:'short',day:'numeric',timeZone:'UTC'})
+function message(s){$('status').textContent=T(s)}
+function render(fill=false){
+ let now=clock(),m=current=month(now),a=state.months[m]??={spent:0},sum=state.initial+Object.values(state.months).reduce((v,r)=>v+(r.deposit||0),0),left=Math.max(0,state.target-sum),pct=Math.floor(sum*100/state.target),due=at('save'),today=stamp(now),pending=state.snooze&&(state.snooze>=today||state.snooze.startsWith(m)&&!state.snooze.endsWith('-01'))?state.snooze:null
+ if(fill){for(let k in names)$(k).value=state[k];$('active').checked=state.active;$('time').value=state.time;$('spent').value=a.spent}
+ $('mode').textContent=state.demo?T('Contoh · Simulasi|示例 · 演示|Ví dụ · Mô phỏng'):T('Tabungan saya|我的存款|Tiết kiệm của tôi')
+ $('total').textContent=money(sum);$('goal').textContent=T(names.target)+' '+money(state.target);$('bar').value=pct;$('percent').textContent=pct+'%'
+ $('estimate').textContent=left?Math.ceil(left/state.amount)+T(' setoran lagi| 次即可达标| lần gửi nữa'):T('Selamat, target tercapai!|已达成目标！|Đã đạt mục tiêu!')
+ $('task').textContent=(a.deposit?T('Tercatat |已记录 |Đã ghi '):T('Tabung |存入 |Tiết kiệm '))+money(a.deposit||state.amount)
+ $('badge').textContent=now.toLocaleDateString(L,{month:'short',year:'numeric',timeZone:'UTC'})
+ $('done').textContent=a.deposit?T('Batalkan catatan|撤销记录|Hoàn tác'):T('Sudah menabung|已存钱|Đã tiết kiệm')
+ $('later').hidden=!!a.deposit||!state.active||pending>today
+ $('when').textContent=!state.active?T('Pengingat mati|提醒已关闭|Đã tắt nhắc'):pending?T('Ditunda hingga |已推迟到 |Hoãn tới ')+pending+' · '+state.time+' JST':T('Jadwal |计划 |Lịch ')+date(a.deposit?at('save',1):due)+' · '+state.time+' JST'
+ let alerts=[]
+ if(state.active){
+ if(!a.deposit&&(pending?today+'T'+now.toISOString().slice(11,16)>=pending+'T'+state.time:now>=due))alerts.push(T(titles.save))
+ for(let k of ['pay','review'])if(today===stamp(at(k))&&now>=at(k))alerts.push(T(titles[k]))
+ }
+ let delta=state.limit-a.spent,count=new Date(Date.UTC(now.getUTCFullYear(),now.getUTCMonth()+1,0)).getUTCDate()-now.getUTCDate()+1
+ if(a.spent>=state.limit*.8)alerts.push(T('Anggaran terpakai |预算使用率 |Đã dùng ')+Math.floor(a.spent*100/state.limit)+'%')
+ $('warn').textContent=alerts.join(' · ');$('budget').textContent=delta<0?T('Lewat batas |超出预算 |Vượt hạn mức ')+money(-delta):T('Sisa |剩余 |Còn ')+money(delta)+' · '+money(Math.floor(delta/count))+T('/hari|/天|/ngày')
+ $('schedule').textContent=days.slice().sort((a,b)=>state[a]-state[b]).map(k=>at(k).getUTCDate()+' '+T(names[k]).replace(/^Tanggal /,'')).join(' · ')
+ $('ics').disabled=!state.active
+ $('remote').hidden=!API
+ $('push').textContent=state.link?T('Matikan push|关闭推送|Tắt push'):T('Aktifkan push|开启推送|Bật push')
+}
+function persist(){try{localStorage.setItem(key,JSON.stringify(state));message('Tersimpan di browser.|已保存到浏览器。|Đã lưu trên trình duyệt.')}catch{message('Gagal menyimpan. Data sementara.|无法保存，仅暂时记录。|Không lưu được. Chỉ dùng tạm.')}render();if(state.link)sync()}
+function fresh(){if(current===month(clock()))return true;render(true);return false}
+$('edit').onclick=()=>{$('plan').open=true;$('plan').scrollIntoView({block:'center'})}
+$('prefs').onsubmit=e=>{e.preventDefault();for(const k in names)state[k]=+$(k).value;state.time=$('time').value;state.active=$('active').checked;state.demo=false;delete state.snooze;$('plan').open=false;persist();window.scrollTo(0,0)}
+$('expenses').onsubmit=e=>{e.preventDefault();if(fresh()){state.months[current].spent=+$('spent').value;persist()}}
+$('done').onclick=()=>{if(!fresh())return;const a=state.months[current];a.deposit=a.deposit?0:state.amount;delete state.snooze;persist()}
+$('later').onclick=()=>{if(!fresh())return;state.snooze=stamp(new Date(+clock()+86400000));persist();if(!API||!state.link)download(true)}
+function download(once){
+ let rows=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//JapanLife Tools//Savings//EN','CALSCALE:GREGORIAN']
+ const utc=d=>new Date(+d-32400000).toISOString().slice(0,19).replace(/[-:]/g,'')+'Z'
+ for(const k of once?['save']:days){
+ let d=at(k),n=state[k];if(d<=clock())d=at(k,1)
+ if(once)d=new Date(state.snooze+'T'+state.time+':00Z')
+ const title=T(titles[k]),rule=n<=28?n:Array.from({length:n-27},(_,j)=>28+j).join(',')+';BYSETPOS=-1'
+ rows.push('BEGIN:VEVENT','UID:jl37-'+k+'-'+utc(d)+'@japanlifetools.github.io','DTSTAMP:'+utc(clock()),'DTSTART:'+utc(d),'DURATION:PT10M')
+ if(!once)rows.push('RRULE:FREQ=MONTHLY;BYMONTHDAY='+rule)
+ rows.push('SUMMARY:'+title,'TRANSP:TRANSPARENT','BEGIN:VALARM','TRIGGER:PT0S','ACTION:DISPLAY','DESCRIPTION:'+title,'END:VALARM','END:VEVENT')}
+ let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([rows.concat('END:VCALENDAR','').map(line=>{let str='',n=0;for(let ch of line){let size=new TextEncoder().encode(ch).length;if(n+size>75){str+='\r\n ';n=1}str+=ch;n+=size}return str}).join('\r\n')],{type:'text/calendar;charset=utf-8'}));a.download=once?'JapanLife-Tomorrow.ics':'JapanLife-Reminder.ics';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)
+ message('Impor file ke kalender untuk menerima alarm.|请导入日历以接收提醒。|Nhập tệp vào lịch để nhận thông báo.')
+}
+$('ics').onclick=()=>download(false)
+if('serviceWorker' in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('./sw.js').catch(()=>{})
+const fail=()=>message('Push belum tersinkron. Coba lagi atau gunakan kalender.|推送未同步，请重试或使用日历。|Chưa đồng bộ push. Thử lại hoặc dùng lịch.')
+let queue=Promise.resolve()
+function sync(){
+ queue=queue.then(async()=>{
+ if(!state.link)return
+ const {pay,save,review,time,active,snooze,link}=state
+ const r=await fetch(API+'/plan',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({link,pay,save,review,time,active,snooze,L,done:state.months[current]?.deposit?current:''}),signal:AbortSignal.timeout(10000)})
+ if(!r.ok)throw Error()
+ message('Push tersinkron.|推送已同步。|Đã đồng bộ push.')
+ }).catch(fail)
+ return queue
+}
+$('push').onclick=async()=>{
+ $('push').disabled=true
+ try{
+ if(!API||!('PushManager' in window)||!('serviceWorker' in navigator))throw Error()
+ if(!state.link&&await Notification.requestPermission()!=='granted')throw Error()
+ const pm=(await navigator.serviceWorker.ready).pushManager
+ if(state.link){
+ await queue
+ let r=await fetch(API+'/remove',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({link:state.link})})
+ if(!r.ok)throw Error()
+ await (await pm.getSubscription())?.unsubscribe();delete state.link;persist()
+ }else{
+ if(!state.active)throw Error()
+ let r=await fetch(API+'/key');if(!r.ok)throw Error()
+ let sub=await pm.getSubscription()||await pm.subscribe({userVisibleOnly:true,applicationServerKey:await r.text()})
+ state.link={sub:sub.toJSON(),token:crypto.randomUUID()};persist()
+ }
+ }catch{fail()}finally{$('push').disabled=false}
+}
+render(true)
+if(API&&state.link&&!redirecting)sync()
+setInterval(()=>{if(fresh())render()},30000)
+</script></html>

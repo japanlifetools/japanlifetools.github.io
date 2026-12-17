@@ -1,0 +1,235 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><script src="push-config.js"></script><link rel="canonical" href="https://japanlifetools.github.io/kalender-zh.html"><link rel="alternate" hreflang="en" href="https://japanlifetools.github.io/kalender-en.html"><link rel="alternate" hreflang="vi" href="https://japanlifetools.github.io/kalender-vi.html"><link rel="alternate" hreflang="zh" href="https://japanlifetools.github.io/kalender-zh.html"><link rel="alternate" hreflang="fil" href="https://japanlifetools.github.io/kalender-fil.html"><link rel="alternate" hreflang="ne" href="https://japanlifetools.github.io/kalender-ne.html"><link rel="alternate" hreflang="id" href="https://japanlifetools.github.io/kalender.html"><link rel="alternate" hreflang="my" href="https://japanlifetools.github.io/kalender-my.html"><link rel="alternate" hreflang="pt-BR" href="https://japanlifetools.github.io/kalender-pt-BR.html"><link rel="alternate" hreflang="ja" href="https://japanlifetools.github.io/kalender-ja.html"><style>button,summary,label,h2,nav a,nav b{overflow-wrap:anywhere}html:lang(my) body{line-height:1.85}html:lang(my) button{line-height:1.75}nav a,nav b{min-width:0}#language,#lang{max-width:48%}</style><title>日历 | JapanLife Tools</title><meta name="description" content="Japan calendar, shifts and monthly finances"><meta property="og:title" content="Japan calendar, shifts and monthly finances"><meta property="og:url" content="https://japanlifetools.github.io/kalender-en.html"><meta property="og:description" content="Japan calendar, shifts and monthly finances"><meta property="og:type" content="website"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="favicon.svg"><link rel="apple-touch-icon" href="180.png"><meta name="theme-color" content="#112d55"><style>
+*{box-sizing:border-box}body{margin:0;background:#f2f5fa;color:#12294a;font:16px/1.5 system-ui}header,main,footer{width:min(1080px,93%);margin:auto}header{display:flex;align-items:center;padding:21px 0;font-size:21px;letter-spacing:-.8px}header span{color:#285ce0}header small{margin-left:auto;font:600 12px system-ui;letter-spacing:1px;color:#506487}header svg{margin-right:9px}
+.hero{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(110deg,#10264c,#214b94);border-radius:24px;padding:34px;color:white}.hero svg{position:absolute;right:0;bottom:0;width:auto;height:100%;z-index:-1}.hero small{color:#a9d6ff;letter-spacing:2px;font-weight:700}h1{font-size:clamp(28px,3.25vw,44px);letter-spacing:-1.6px;line-height:1.15;margin:10px 0}.hero p{margin:0;color:#deebff}nav{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin:18px 0}button{cursor:pointer;font:600 15px system-ui;color:#374f70;background:white;border:1px solid #dee5ef;border-radius:13px;padding:15px 0}button:hover{border-color:#285ce0}nav svg{vertical-align:middle;margin-right:7px}button[aria-pressed=true]{background:#2357d9;color:white;border-color:transparent}
+section{display:grid;grid-template-columns:1.65fr 1fr;gap:22px;align-items:start}section[hidden]{display:none}article,aside{padding:28px;border-radius:21px;background:white;border:1px solid #e1e7f1}h2{font-size:25px;letter-spacing:-.8px;margin:0}p,footer{color:#51647e;font-size:14px;margin:6px 0 20px}.fields{display:grid;grid-template-columns:1fr 1fr;gap:16px}label{font-size:14px;font-weight:600;display:flex;flex-direction:column;justify-content:end}input,select{width:100%;min-width:0;margin-top:6px;padding:12px;border:1px solid #cbd6e5;background:#fafcff;border-radius:10px;font:500 17px system-ui;color:#12294a}input:focus,select:focus{outline:2px solid #356de6}article button{color:#2559cc;padding:10px 14px;margin-top:20px;font-size:14px}aside{background:#112d55;color:white;overflow-wrap:anywhere}aside small{color:#9fe9d9;font-weight:700;letter-spacing:1.6px}aside div{margin-top:20px;color:#c7dafa}strong{display:block;font-size:clamp(26px,3vw,40px);letter-spacing:-1px}aside p{color:#deebff;border-top:1px solid #ffffff30;padding-top:16px;margin:16px 0 0}footer{text-align:center;padding:24px 0;font-size:13px}
+@media(max-width:950px){.hero svg{right:-115px;height:140px}nav svg{display:block;margin:0 auto 5px}section{grid-template-columns:1fr}aside{grid-row:1;padding:18px}aside div{margin:4px 0}aside p{padding:0;border:none;margin:3px 0}}
+@media(max-width:720px){.hero{padding:21px 18px 66px}.hero svg{height:95px;right:0}.hero small{font-size:10px}.hero p{max-width:92%}nav{grid-template-columns:repeat(3,1fr);gap:6px;margin:12px 0}button{font-size:13px;padding:11px 0}nav svg{display:inline;vertical-align:middle;margin:0 4px 0 0;width:16px}article{padding:18px}.fields{grid-template-columns:1fr;gap:12px}section{gap:12px}header{padding:13px 0}h2{font-size:22px}}
+
+aside button{background:#a0efdc;color:#10294b;border:0;padding:12px;margin-top:16px;width:100%}
+aside output{display:block;color:#deebff;font-size:14px;margin-top:12px}
+aside output:empty{display:none}
+progress{display:block;width:100%;height:10px;accent-color:#89ebd2;margin:10px 0}
+.notice{background:#e3f7f2;color:#14554b;border-radius:10px;padding:12px;font-size:14px;margin-bottom:14px}
+label small{font-weight:400;color:#526684;font-size:13px}
+
+button,input{min-height:46px}input{scroll-margin-block:90px}input:invalid{border-color:#b94832}
+.hint{font-size:13px;font-weight:500;color:#2853a3;margin-top:4px}
+aside small{line-height:1.7;letter-spacing:.7px}
+.preview{display:none}button:focus-visible{outline:3px solid #e67b36;outline-offset:3px}
+@media(max-width:950px){
+.preview{display:flex;position:sticky;bottom:8px;align-items:center;justify-content:space-between;text-align:left;width:100%;gap:10px;background:#112d55;color:white;padding:12px 14px;margin:14px 0 0;border:0;box-shadow:0 4px 15px #10204030}
+.preview span{font-size:12px;color:#b8f6e7}.preview b{overflow-wrap:anywhere;font-size:17px}
+article{min-width:0}.hero{padding-top:16px}.hero p{display:none}}
+@media(max-width:720px){.hero{padding-bottom:42px}.hero svg{height:64px}h1{font-size:24px;max-width:85%}}
+
+a{color:#184cb6;text-underline-offset:3px} .guide{background:white;padding:clamp(16px,3vw,32px);border-radius:20px;margin-top:22px}
+.guide a,footer a{display:inline-block;padding:10px 4px;font-weight:600}
+.guide p,.guide li{font-size:16px;color:#344963;line-height:1.7}
+.guide h2{margin:16px 0 8px;font-size:22px}.guide h2:first-child{margin-top:0}
+summary{padding:14px 0;font-weight:600;cursor:pointer}details{border-bottom:1px solid #dbe5ed}
+.links{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:9px}
+.links a{background:#eef4ff;border-radius:12px;padding:16px;text-decoration:none}.links a:hover{text-decoration:underline}
+.read{max-width:760px;margin:0 auto 30px}.read h1{font-size:clamp(26px,4vw,36px);margin:16px 0 22px}
+#stats[hidden],#prefs[hidden]{display:none}
+header select{width:auto;max-width:42%;margin:0 0 0 auto;font-size:15px;min-height:44px;padding:7px}header{font-size:clamp(16px,4vw,21px)}nav button{min-width:0;overflow-wrap:anywhere}nav{grid-template-columns:repeat(3,minmax(0,1fr))}article,aside,label{min-width:0}#offline{font-size:13px;color:#176451}aside button[hidden]{display:none}@media(min-width:980px){nav{grid-template-columns:repeat(6,1fr)}}@media(max-width:420px){nav svg{display:block;margin:auto}header svg{width:27px;margin-right:4px}}.fbbar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;width:min(1080px,93%);margin:18px auto;padding:16px 20px;background:#e2ebff;border-radius:16px;color:#16396f}.fbbar button,#fb button{padding:12px 16px}.fbbar button,#fb .next{background:#2156cf;color:white}#fb{width:min(92%,480px);max-height:90dvh;overflow:auto;border:0;border-radius:20px;padding:22px;color:#12294a}#fb::backdrop{background:#10244899}#fb label{margin:14px 0}#fb textarea{font:16px system-ui;min-height:105px;border:1px solid #aebdd4;border-radius:10px;padding:10px;margin-top:6px;resize:vertical;width:100%}#fb p{margin:10px 0}#fb .warning{background:#fff3dc;color:#734111;padding:10px;border-radius:10px}#fb a{display:block;margin-top:14px}#fb output{display:block;font-size:14px}#fb .row{display:flex;flex-wrap:wrap;gap:8px}
+html{scroll-padding-bottom:calc(var(--consent,0px) + 12px)}
+body{padding-bottom:var(--consent,0px)}
+#stats:not([hidden]){display:flex;align-items:center;gap:14px;position:fixed;z-index:1000;bottom:calc(8px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);width:min(720px,calc(100% - 20px));background:#fff;color:#142944;border:1px solid #c8d8ec;box-shadow:0 6px 32px #12294a30;border-radius:17px;padding:12px 15px;max-height:55vh;overflow:auto}
+#stats p{font:14px/1.4 system-ui;margin:0;color:#28405f;flex:1}
+#stats a{font-weight:600;color:#194db9}
+#stats .choices{display:flex;gap:8px}
+#stats button{background:#edf3ff;color:#163f99;border:1px solid #a8bfe7;font:600 15px system-ui;padding:8px 13px;min-height:44px;flex:1;white-space:nowrap}
+#stats button:hover{background:#dceaff}
+#stats button:focus-visible{outline:3px solid #2156cf}
+.preview{bottom:calc(8px + var(--consent,0px))}
+@media(max-width:620px){#stats:not([hidden]){display:block;padding:10px 13px}#stats p{font-size:13px;margin-bottom:8px}}
+@media(max-height:480px){#stats:not([hidden]){position:static;transform:none;margin:8px auto;max-height:none}}
+:root{--paper:#edf6fb;--pale:#e0f1fb;--accent:#126393;--deep:#102e51;--sky:#3d81ae;--peak:#7eb8da;--sun:#fff0c9}
+[data-season=spring]{--paper:#fff5f8;--pale:#fce6ef;--accent:#a32c60;--deep:#49223e;--sky:#ab5279;--peak:#de91b4;--sun:#ffddb6}
+[data-season=summer]{--paper:#effaf6;--pale:#d8f5eb;--accent:#036c61;--deep:#073d46;--sky:#148789;--peak:#62bdae;--sun:#ffcf64}
+[data-season=autumn]{--paper:#fff6ed;--pale:#ffead5;--accent:#a43c17;--deep:#50222a;--sky:#be5622;--peak:#e79451;--sun:#ffd179}
+body{background:var(--paper)}
+.seasons{width:min(1080px,93%);margin:-6px auto 14px;display:flex;align-items:center;justify-content:flex-end;gap:9px;font-size:13px;font-weight:600;color:var(--deep)}
+#season{width:auto;max-width:74%;font-size:14px;border-radius:12px;color:var(--accent);background:white;padding:8px 10px;min-height:44px;margin:0}
+header span,.guide a,footer a,article button,.hint{color:var(--accent)}
+header rect,.hero svg>path:nth-of-type(3){fill:var(--accent)}
+header circle,.hero svg>circle{fill:var(--sun)}
+.hero{background:linear-gradient(110deg,var(--deep) 22%,var(--sky))}
+.hero svg>path:first-of-type{fill:var(--peak)}
+.hero svg>path:nth-of-type(4){fill:var(--deep)}
+.hero small,.hero p{color:white}
+.ledger,.links a,.fbbar{background:var(--pale);color:var(--deep)}
+aside,.preview{background:var(--deep)}
+nav button[aria-pressed=true],.ledger .save,.fbbar button,#fb .next{background:var(--accent);color:white}
+.motif{display:none;pointer-events:none}
+[data-season=winter] .winter,[data-season=spring] .spring,[data-season=summer] .summer,[data-season=autumn] .autumn{display:block}
+@media(max-width:380px){#season{font-size:12px}.seasons{justify-content:space-between}}
+.dateLink{margin-right:auto;font-size:14px;text-decoration:none;color:var(--accent);padding:10px 0}.seasons{flex-wrap:wrap}#season{max-width:100%}#planner [hidden]{display:none!important}#planner h1{font-size:26px;margin:8px 0}#planner h2{font-size:19px}#planner button{padding:9px;min-height:44px;margin:0;overflow-wrap:anywhere}#planner p{font-size:14px;margin:10px 0}.layout{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:16px;align-items:start}.board,#editor{background:white;border-radius:20px;padding:18px;min-width:0}.lineup,#sums{display:flex;align-items:center;justify-content:space-between;gap:6px;text-align:center}.lineup{margin:10px 0}#sums{background:var(--deep);color:white;border-radius:14px;padding:14px 4px;margin:14px 0;font-size:13px;flex-wrap:wrap}#sums div{flex:1;overflow-wrap:anywhere}#sums b{display:block;font-size:clamp(14px,1.7vw,19px)}#sums div:last-child{color:#acffe4}.months,.years{display:grid;gap:4px;grid-template-columns:repeat(7,minmax(0,1fr));text-align:center}.years{grid-template-columns:repeat(2,1fr)}#planner .months button{padding:4px 0;border-radius:10px;background:var(--pale);color:var(--deep);font-size:16px}.months small{display:block;min-height:16px;font:600 11px system-ui}.months small:first-child,#planner button.red,#holiday,#error{color:#b12535}#planner button.now{box-shadow:inset 0 0 0 2px var(--accent)}#planner button[aria-pressed=true],#planner .submit{background:var(--accent);color:white}#editor label{margin:10px 0}#editor .check{display:flex;flex-direction:row;align-items:center;gap:8px;justify-content:start}#payday{width:20px;min-height:22px;margin:0}textarea{font:16px system-ui;padding:10px;border-radius:10px;border:1px solid #bdcbe0;width:100%;margin-top:5px}#saved{color:var(--accent)}@media(max-width:799px){.layout{display:block}.board,#editor{padding:12px;margin-bottom:12px}.seasons{gap:4px}.dateLink{font-size:13px}#season{max-width:58%}}</style><style>#language{max-width:49%}header{flex-wrap:wrap}nav button{overflow-wrap:anywhere}</style></head><body><header><svg width="36" height="36" viewBox="0 0 36 36"><rect width="36" height="36" rx="11" fill="#2357d9"/><circle cx="24" cy="11" r="5" fill="#ff9679"/><path d="M5 27L16 10 27 27H21L16 19 11 27Z" fill="white"/></svg><b>JapanLife <span>Tools</span></b><select aria-label="Language 🌐" id="language"><optgroup label="英语和日语"><option data-code="en" value="kalender-en.html">🌐 English</option><option data-code="ja" value="kalender-ja.html">🌐 日本語</option></optgroup><optgroup label="劳动者语言"><option data-code="vi" value="kalender-vi.html">🌐 Tiếng Việt</option><option data-code="zh" value="kalender-zh.html" selected>🌐 简体中文</option><option data-code="fil" value="kalender-fil.html">🌐 Filipino (Tagalog)</option><option data-code="ne" value="kalender-ne.html">🌐 नेपाली</option><option data-code="id" value="kalender.html">🌐 Bahasa Indonesia</option><option data-code="my" value="kalender-my.html">🌐 မြန်မာ</option><option data-code="pt-BR" value="kalender-pt-BR.html">🌐 Português (Brasil)</option></optgroup></select></header><div class="seasons"><a class="dateLink" href="index-zh.html">← 首页</a><label for="season">主题</label><select id="season"><option value="auto">自动</option><option value="winter">❄ 冬季</option><option value="spring">🌸 春季</option><option value="summer">☀ 夏季</option><option value="autumn">🍁 秋季</option></select></div><script>(()=>{
+const picker=document.querySelector('#season'),root=document.documentElement
+const fmt=new Intl.DateTimeFormat('en-US',{month:'numeric',timeZone:'Asia/Tokyo'})
+const key='jlt-season', auto=picker.options[0].textContent
+function draw(){
+ const m=Number(fmt.format(new Date()))
+ const k=m===12||m<=2?1:m<6?2:m<9?3:4
+ picker.options[0].textContent=auto+' · '+picker.options[k].textContent
+ root.dataset.season=picker.selectedIndex?picker.value:picker.options[k].value
+}
+function sync(){
+ try{const val=localStorage.getItem(key);picker.value=['winter','spring','summer','autumn'].includes(val)?val:'auto'}catch{}
+ draw()
+}
+picker.onchange=()=>{try{localStorage.setItem(key,picker.value)}catch{}draw()}
+sync()
+window.addEventListener('pageshow',sync)
+window.addEventListener('storage',e=>{if(e.key===key)sync()})
+document.addEventListener('visibilitychange',draw)
+setInterval(draw,60000)
+})()
+</script><div id="stats" hidden role="region" aria-label="Privacy choices"><p>允许 Google Analytics 使用 Cookie 统计访问量吗？拒绝后仍可使用全部功能。 <a href="privasi-en.html">隐私 (EN)</a></p><div class="choices"><button data-answer="no">拒绝</button> <button data-answer="yes">允许</button></div></div>
+<main id="planner"><h1>日本日历</h1>
+<div class="layout"><div class="board"><div class="lineup"><button id="today">今天</button><b>JST</b><button id="mode"></button></div>
+<div class="lineup"><button id="prev" aria-label="Previous">◀</button><h2 id="period" aria-live="polite"></h2><button id="next" aria-label="Next">▶</button></div>
+<div id="sums"></div><div id="dates"></div>
+<p id="legend">红色为周日和节假日。¥ 发薪日，• 备注或交易。选择日期编辑。</p>
+<p id="source"><a href="https://www8.cao.go.jp/chosei/shukujitsu/gaiyou.html" target="_blank" rel="noreferrer">日本法定节假日 2026–2027 ↗</a></p>
+<p id="missing">节假日仅涵盖2026至2027年。</p>
+<p>每月余额仅汇总日历记录，与计算历史分开。</p></div>
+<form id="editor" autocomplete="off"><h2 id="dayTitle"></h2><b id="holiday" lang="ja"></b>
+<label>班次<select id="shift"></select></label>
+<label class="check"><input type="checkbox" id="payday"><span id="paytext">标记发薪日</span></label>
+<label>当日收入（¥）<input id="income" type="number" min="0" max="999999999" inputmode="numeric" placeholder="0"></label>
+<label>当日支出（¥）<input id="cost" type="number" min="0" max="999999999" inputmode="numeric" placeholder="0"></label>
+<label>个人备注<textarea id="note" maxlength="500" rows="3"></textarea></label>
+<p>保存会覆盖当天合计。标记发薪日不会增加收入。</p>
+<div class="lineup"><button class="submit">保存</button><button type="button" id="removeDay" hidden>删除</button></div><b id="saved" role="status"></b></form></div><div id="error" role="alert"></div><p>记录存于当前浏览器，共用者可见。可按日删除或清除网站数据。不要填写患者或敏感信息。</p></main><script>(()=>{
+const lang=document.documentElement.lang,T=s=>s.split('|')[1]
+const holidays={}
+for(const [year,dates] of [[2026,'0101 0112 0211 0223 0320 0429 0503 0504 0505 0720 0811 0921 0923 1012 1103 1123 0506 0922'],[2027,'0101 0111 0211 0223 0321 0429 0503 0504 0505 0719 0811 0920 0923 1011 1103 1123 0322']]){
+ dates.split(' ').forEach((d,i)=>holidays[year+'-'+d.slice(0,2)+'-'+d.slice(2)]='元日 成人の日 建国記念の日 天皇誕生日 春分の日 昭和の日 憲法記念日 みどりの日 こどもの日 海の日 山の日 敬老の日 秋分の日 スポーツの日 文化の日 勤労感謝の日 振替休日 国民の休日'.split(' ')[i])
+}
+const pad=x=>String(x).padStart(2,'0'),key=(y,m,d)=>y+'-'+pad(m+1)+'-'+pad(d)
+const days=(y,m)=>new Date(y,m+1,0).getDate()
+function totals(rows,prefix){
+ let income=0,cost=0
+ for(const [day,row] of Object.entries(rows))if(day.startsWith(prefix)){income+=row.income;cost+=row.cost}
+ return [income,cost,income-cost]
+}
+const today=()=>new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Tokyo'}).format(new Date())
+const $=x=>document.getElementById(x),yen=n=>'¥'+n.toLocaleString('ja-JP')
+const labels=T('Pemasukan,Pengeluaran,Sisa|收入,支出,余额|Thu,Chi,Số dư').split(',')
+const shifts=T('Tanpa jadwal,Pagi,Siang,Sore,Malam,Lepas malam,Libur,Cuti,Kerja|未排班,早班,白班,晚班,夜班,夜班后,休息,休假,上班|Không có ca,Ca sớm,Ca ngày,Ca chiều,Ca đêm,Sau ca đêm,Nghỉ,Nghỉ phép,Đi làm').split(',')
+const marks=['','早','日','遅','夜','明','休','有','勤']
+const dateFormat=(dt,opts)=>dt.toLocaleDateString(lang,opts)
+const storage='jl-days-1'
+let data={},selected=today(),year,month,annual=false,dirty=false,blocked=false
+const warning=T('Penyimpanan gagal. Cek ruang atau izin browser.|保存失败，请检查权限和空间。|Lỗi lưu. Kiểm tra dung lượng hoặc quyền trình duyệt.')
+function read(){
+ try{const rows=JSON.parse(localStorage.getItem(storage)||'{}')
+ if(!rows||typeof rows!=='object'||Array.isArray(rows)||!Object.values(rows).every(r=>r&&[r.income,r.cost].every(n=>Number.isSafeInteger(n)&&n>=0)&&typeof r.note==='string'&&Number.isInteger(r.shift)&&r.shift>=0&&r.shift<shifts.length))throw Error()
+ data=rows;blocked=false
+ }catch{blocked=true;$('error').textContent=warning}
+}
+function store(next){
+ try{if(blocked||JSON.stringify(data)!==JSON.stringify(JSON.parse(localStorage.getItem(storage)||'{}')))throw Error()
+ localStorage.setItem(storage,JSON.stringify(next));data=next;dirty=false;return true
+ }catch{$('error').textContent=warning+' '+T('Jika tab lain berubah, muat ulang.|其他标签页有修改时请刷新。|Tải lại nếu thẻ khác đã thay đổi.');return false}
+}
+function protect(){return !dirty||confirm(T('Buang perubahan yang belum disimpan?|放弃未保存的修改？|Bỏ thay đổi chưa lưu?'))}
+function selectDay(k){
+ if(!protect())return
+ dirty=false;annual=false;selected=k
+ const [y,m,d]=k.split('-').map(Number);year=y;month=m-1
+ const r=data[k]||{}
+ $('dayTitle').textContent=dateFormat(new Date(y,month,d),{dateStyle:'full'})
+ $('holiday').textContent=holidays[k]||''
+ $('shift').value=r.shift||0;$('payday').checked=!!r.payday;$('income').value=r.income||'';$('cost').value=r.cost||'';$('note').value=r.note||''
+ $('removeDay').hidden=!data[k];$('saved').textContent=''
+ draw()
+}
+function draw(){
+ $('period').textContent=annual?year:dateFormat(new Date(year,month,1),{month:'long',year:'numeric'})
+ $('mode').textContent=annual?T('Bulanan|月|Tháng'):T('Tahunan|年|Năm')
+ $('editor').hidden=annual
+ $('legend').hidden=annual
+ $('source').hidden=![2026,2027].includes(year);$('missing').hidden=!$('source').hidden
+ $('prev').disabled=year===1900&&(annual||month===0)
+ $('next').disabled=year===2100&&(annual||month===11)
+ const sum=totals(data,annual?String(year):selected.slice(0,7))
+ $('sums').innerHTML=sum.map((v,j)=>'<div>'+labels[j]+'<b>'+yen(v)+'</b></div>').join('')
+ const grid=$('dates');grid.replaceChildren();grid.className=annual?'years':'个月'
+ if(annual){
+ for(let j=0;j<12;j++){
+ const b=document.createElement('button')
+ b.textContent=dateFormat(new Date(year,j,1),{month:'long'})+' · '+yen(totals(data,key(year,j,1).slice(0,7))[2])
+ b.onclick=()=>selectDay(key(year,j,1));grid.append(b)
+ }
+ return
+ }
+ for(let j=0;j<7;j++){const el=document.createElement('small');el.textContent=dateFormat(new Date(2024,0,7+j),{weekday:'short'});grid.append(el)}
+ const current=today()
+ for(let j=1;j<=days(year,month);j++){
+ const k=key(year,month,j),dt=new Date(year,month,j),r=data[k],b=document.createElement('button')
+ if(j===1)b.style.gridColumnStart=dt.getDay()+1
+ b.classList.toggle('red',!!holidays[k]||dt.getDay()===0)
+ b.classList.toggle('now',k===current);b.setAttribute('aria-pressed',k===selected)
+ const badge=r?(marks[r.shift]+(r.payday?' ¥':'')+(r.income||r.cost||r.note?' •':'')):''
+ b.innerHTML=j+'<small>'+badge+'</small>'
+ b.title=[k,holidays[k],r&&shifts[r.shift],r?.payday&&$('paytext').textContent].filter(Boolean).join(' · ')
+ b.setAttribute('aria-label',b.title)
+ b.onclick=()=>{selectDay(k);if(selected===k&&innerWidth<800)$('editor').scrollIntoView({block:'nearest'})}
+ grid.append(b)
+ }
+}
+shifts.forEach((x,j)=>$('shift').add(new Option((marks[j]+' '+x).trim(),j)))
+$('editor').oninput=()=>{dirty=true;$('saved').textContent=''}
+$('editor').onsubmit=e=>{
+ e.preventDefault()
+ const r={shift:+$('shift').value,payday:$('payday').checked,income:+$('income').value,cost:+$('cost').value,note:$('note').value.trim()}
+ if(!Object.values(r).some(Boolean)){$('saved').textContent=T('Isi minimal satu kolom.|至少填写一项。|Nhập ít nhất một mục.');return}
+ if(store({...data,[selected]:r})){selectDay(selected);$('saved').textContent=T('Tersimpan|已保存|Đã lưu')+' · '+selected}
+}
+$('removeDay').onclick=()=>{if(confirm(T('Hapus data tanggal ini? |删除当天记录？ |Xóa ngày này? ')+selected)){const rows={...data};delete rows[selected];if(store(rows))selectDay(selected)}}
+$('mode').onclick=()=>{if(!protect())return;dirty=false;if(annual)selectDay(key(year,month,1));else{annual=true;draw()}}
+$('today').onclick=()=>selectDay(today())
+function move(delta){
+ if(annual){year+=delta;draw();return}
+ const d=new Date(year,month+delta,1);selectDay(key(d.getFullYear(),d.getMonth(),1))
+}
+$('prev').onclick=()=>move(-1);$('next').onclick=()=>move(1)
+read();selectDay(selected)
+})()
+</script><div class="fbbar"><b>有什么建议？</b><button id="give" aria-haspopup="dialog">反馈 ↗</button></div>
+<dialog id="fb" aria-labelledby="fbname"><h2 id="fbname">反馈</h2><p class="warning">反馈和 GitHub 用户名会公开。请勿填写私人信息。不会发送计算内容。</p>
+<label>类型<select id="kind"><option>功能建议</option><option>报告问题</option><option>翻译纠错</option><option>其他</option></select></label><label>留言<textarea id="words" maxlength="350" placeholder="Example, please add Vietnamese dong."></textarea></label>
+<p>登录 GitHub，检查草稿后点 Create 提交。</p><div class="row"><button id="closefb">关闭</button><button class="next">前往 GitHub ↗</button></div>
+<output aria-live="polite"></output><a href="https://github.com/japanlifetools/japanlifetools.github.io/issues" target="_blank" rel="noreferrer">查看公开反馈 ↗</a></dialog>
+<script>
+(()=>{
+ const d=document.querySelector('#fb'),msg=d.querySelector('textarea'),status=d.querySelector('output')
+ document.querySelector('#give').onclick=()=>{status.textContent='';d.showModal()}
+ d.querySelector('#closefb').onclick=()=>d.close()
+ d.querySelector('.next').onclick=()=>{
+ const body=msg.value.trim()
+ if(!body){status.textContent='请先填写留言。';msg.focus();return}
+ if(!navigator.onLine){status.textContent='请联网使用 GitHub。';return}
+ const url=new URL('https://github.com/japanlifetools/japanlifetools.github.io/issues/new')
+ url.searchParams.set('title','['+d.querySelector('select').value+'] '+Array.from(body.replace(/\s+/g,' ')).slice(0,65).join(''))
+ url.searchParams.set('body',body)
+ window.open(url.href,'_blank','noopener,noreferrer')
+ status.textContent='请在新标签页的 GitHub 中完成提交。'
+ }
+})()
+</script><footer>JapanLife Tools · 3.9.0 · <span id="offline"></span><br><a href="tentang-en.html">关于我们 (EN)</a> · <a href="privasi-en.html">隐私 (EN)</a><br><button id="prefs" hidden style="padding:10px">统计设置</button></footer><script>const picker=document.querySelector('#language')
+picker.onchange=()=>{try{localStorage.setItem('jl-page',({"en": "index.html", "vi": "index-vi.html", "zh": "index-zh.html", "fil": "index-fil.html", "ne": "index-ne.html", "id": "index-id.html", "my": "index-my.html", "pt-BR": "index-pt-BR.html", "ja": "index-ja.html"})[picker.selectedOptions[0].dataset.code])}catch{};location.href=picker.value+location.search.replace('?launch=1','')+location.hash}
+if(location.search==='?launch=1'){try{const u=localStorage.getItem('jl-page');if(['index-id.html','index-vi.html'].includes(u))location.replace(u)}catch{}}
+if('serviceWorker' in navigator && location.protocol!=='file:')navigator.serviceWorker.register('./sw.js').then(()=>navigator.serviceWorker.ready).then(()=>document.querySelector('#offline').textContent='可离线使用').catch(()=>{})
+</script><script defer src="statistik.js"></script><script>
+;(async()=>{
+ if(!window.JL_PUSH)return
+ try{
+ const plan=JSON.parse(localStorage.getItem('jl-plan-37'))
+ if(!plan?.link)return
+ await fetch(window.JL_PUSH+'/language',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({link:plan.link,L:document.documentElement.lang})})
+ }catch{}
+})()
+</script></body></html>

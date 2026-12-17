@@ -1,0 +1,328 @@
+<!doctype html><html lang="fil"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><script src="push-config.js"></script><link rel="canonical" href="https://japanlifetools.github.io/calc-fil.html"><link rel="alternate" hreflang="en" href="https://japanlifetools.github.io/calc-en.html"><link rel="alternate" hreflang="vi" href="https://japanlifetools.github.io/calc-vi.html"><link rel="alternate" hreflang="zh" href="https://japanlifetools.github.io/calc-zh.html"><link rel="alternate" hreflang="fil" href="https://japanlifetools.github.io/calc-fil.html"><link rel="alternate" hreflang="ne" href="https://japanlifetools.github.io/calc-ne.html"><link rel="alternate" hreflang="id" href="https://japanlifetools.github.io/calc-id.html"><link rel="alternate" hreflang="my" href="https://japanlifetools.github.io/calc-my.html"><link rel="alternate" hreflang="pt-BR" href="https://japanlifetools.github.io/calc-pt-BR.html"><link rel="alternate" hreflang="ja" href="https://japanlifetools.github.io/calc-ja.html"><style>button,summary,label,h2,nav a,nav b{overflow-wrap:anywhere}html:lang(my) body{line-height:1.85}html:lang(my) button{line-height:1.75}nav a,nav b{min-width:0}#language,#lang{max-width:48%}</style><title>JapanLife Tools – Smart Living in Japan</title><meta name="description" content="Free tools for pay, savings, budgets and work shifts in Japan."><meta property="og:title" content="JapanLife Tools – Smart Living in Japan"><meta property="og:url" content="https://japanlifetools.github.io/"><meta property="og:description" content="Free tools for pay, savings, budgets and work shifts in Japan."><meta property="og:type" content="website"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="favicon.svg"><link rel="apple-touch-icon" href="180.png"><meta name="theme-color" content="#112d55"><style>
+*{box-sizing:border-box}body{margin:0;background:#f2f5fa;color:#12294a;font:16px/1.5 system-ui}header,main,footer{width:min(1080px,93%);margin:auto}header{display:flex;align-items:center;padding:21px 0;font-size:21px;letter-spacing:-.8px}header span{color:#285ce0}header small{margin-left:auto;font:600 12px system-ui;letter-spacing:1px;color:#506487}header svg{margin-right:9px}
+.hero{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(110deg,#10264c,#214b94);border-radius:24px;padding:34px;color:white}.hero svg{position:absolute;right:0;bottom:0;width:auto;height:100%;z-index:-1}.hero small{color:#a9d6ff;letter-spacing:2px;font-weight:700}h1{font-size:clamp(28px,3.25vw,44px);letter-spacing:-1.6px;line-height:1.15;margin:10px 0}.hero p{margin:0;color:#deebff}nav{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin:18px 0}button{cursor:pointer;font:600 15px system-ui;color:#374f70;background:white;border:1px solid #dee5ef;border-radius:13px;padding:15px 0}button:hover{border-color:#285ce0}nav svg{vertical-align:middle;margin-right:7px}button[aria-pressed=true]{background:#2357d9;color:white;border-color:transparent}
+section{display:grid;grid-template-columns:1.65fr 1fr;gap:22px;align-items:start}section[hidden]{display:none}article,aside{padding:28px;border-radius:21px;background:white;border:1px solid #e1e7f1}h2{font-size:25px;letter-spacing:-.8px;margin:0}p,footer{color:#51647e;font-size:14px;margin:6px 0 20px}.fields{display:grid;grid-template-columns:1fr 1fr;gap:16px}label{font-size:14px;font-weight:600;display:flex;flex-direction:column;justify-content:end}input,select{width:100%;min-width:0;margin-top:6px;padding:12px;border:1px solid #cbd6e5;background:#fafcff;border-radius:10px;font:500 17px system-ui;color:#12294a}input:focus,select:focus{outline:2px solid #356de6}article button{color:#2559cc;padding:10px 14px;margin-top:20px;font-size:14px}aside{background:#112d55;color:white;overflow-wrap:anywhere}aside small{color:#9fe9d9;font-weight:700;letter-spacing:1.6px}aside div{margin-top:20px;color:#c7dafa}strong{display:block;font-size:clamp(26px,3vw,40px);letter-spacing:-1px}aside p{color:#deebff;border-top:1px solid #ffffff30;padding-top:16px;margin:16px 0 0}footer{text-align:center;padding:24px 0;font-size:13px}
+@media(max-width:950px){.hero svg{right:-115px;height:140px}nav svg{display:block;margin:0 auto 5px}section{grid-template-columns:1fr}aside{grid-row:1;padding:18px}aside div{margin:4px 0}aside p{padding:0;border:none;margin:3px 0}}
+@media(max-width:720px){.hero{padding:21px 18px 66px}.hero svg{height:95px;right:0}.hero small{font-size:10px}.hero p{max-width:92%}nav{grid-template-columns:repeat(3,1fr);gap:6px;margin:12px 0}button{font-size:13px;padding:11px 0}nav svg{display:inline;vertical-align:middle;margin:0 4px 0 0;width:16px}article{padding:18px}.fields{grid-template-columns:1fr;gap:12px}section{gap:12px}header{padding:13px 0}h2{font-size:22px}}
+
+aside button{background:#a0efdc;color:#10294b;border:0;padding:12px;margin-top:16px;width:100%}
+aside output{display:block;color:#deebff;font-size:14px;margin-top:12px}
+aside output:empty{display:none}
+progress{display:block;width:100%;height:10px;accent-color:#89ebd2;margin:10px 0}
+.notice{background:#e3f7f2;color:#14554b;border-radius:10px;padding:12px;font-size:14px;margin-bottom:14px}
+label small{font-weight:400;color:#526684;font-size:13px}
+
+button,input{min-height:46px}input{scroll-margin-block:90px}input:invalid{border-color:#b94832}
+.hint{font-size:13px;font-weight:500;color:#2853a3;margin-top:4px}
+aside small{line-height:1.7;letter-spacing:.7px}
+.preview{display:none}button:focus-visible{outline:3px solid #e67b36;outline-offset:3px}
+@media(max-width:950px){
+.preview{display:flex;position:sticky;bottom:8px;align-items:center;justify-content:space-between;text-align:left;width:100%;gap:10px;background:#112d55;color:white;padding:12px 14px;margin:14px 0 0;border:0;box-shadow:0 4px 15px #10204030}
+.preview span{font-size:12px;color:#b8f6e7}.preview b{overflow-wrap:anywhere;font-size:17px}
+article{min-width:0}.hero{padding-top:16px}.hero p{display:none}}
+@media(max-width:720px){.hero{padding-bottom:42px}.hero svg{height:64px}h1{font-size:24px;max-width:85%}}
+
+a{color:#184cb6;text-underline-offset:3px} .guide{background:white;padding:clamp(16px,3vw,32px);border-radius:20px;margin-top:22px}
+.guide a,footer a{display:inline-block;padding:10px 4px;font-weight:600}
+.guide p,.guide li{font-size:16px;color:#344963;line-height:1.7}
+.guide h2{margin:16px 0 8px;font-size:22px}.guide h2:first-child{margin-top:0}
+summary{padding:14px 0;font-weight:600;cursor:pointer}details{border-bottom:1px solid #dbe5ed}
+.links{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:9px}
+.links a{background:#eef4ff;border-radius:12px;padding:16px;text-decoration:none}.links a:hover{text-decoration:underline}
+.read{max-width:760px;margin:0 auto 30px}.read h1{font-size:clamp(26px,4vw,36px);margin:16px 0 22px}
+#stats[hidden],#prefs[hidden]{display:none}
+header select{width:auto;max-width:42%;margin:0 0 0 auto;font-size:15px;min-height:44px;padding:7px}header{font-size:clamp(16px,4vw,21px)}nav button{min-width:0;overflow-wrap:anywhere}nav{grid-template-columns:repeat(3,minmax(0,1fr))}article,aside,label{min-width:0}#offline{font-size:13px;color:#176451}aside button[hidden]{display:none}@media(min-width:980px){nav{grid-template-columns:repeat(6,1fr)}}@media(max-width:420px){nav svg{display:block;margin:auto}header svg{width:27px;margin-right:4px}}.fbbar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;width:min(1080px,93%);margin:18px auto;padding:16px 20px;background:#e2ebff;border-radius:16px;color:#16396f}.fbbar button,#fb button{padding:12px 16px}.fbbar button,#fb .next{background:#2156cf;color:white}#fb{width:min(92%,480px);max-height:90dvh;overflow:auto;border:0;border-radius:20px;padding:22px;color:#12294a}#fb::backdrop{background:#10244899}#fb label{margin:14px 0}#fb textarea{font:16px system-ui;min-height:105px;border:1px solid #aebdd4;border-radius:10px;padding:10px;margin-top:6px;resize:vertical;width:100%}#fb p{margin:10px 0}#fb .warning{background:#fff3dc;color:#734111;padding:10px;border-radius:10px}#fb a{display:block;margin-top:14px}#fb output{display:block;font-size:14px}#fb .row{display:flex;flex-wrap:wrap;gap:8px}.placement:not([hidden]){display:grid;place-items:center;text-align:center;border:1px dashed #8b9cab;border-radius:12px;color:#455a73;background:#f9fbff;margin:32px auto;height:104px;max-width:728px;font:600 14px system-ui;pointer-events:none}
+html{scroll-padding-bottom:calc(var(--consent,0px) + 12px)}
+body{padding-bottom:var(--consent,0px)}
+#stats:not([hidden]){display:flex;align-items:center;gap:14px;position:fixed;z-index:1000;bottom:calc(8px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);width:min(720px,calc(100% - 20px));background:#fff;color:#142944;border:1px solid #c8d8ec;box-shadow:0 6px 32px #12294a30;border-radius:17px;padding:12px 15px;max-height:55vh;overflow:auto}
+#stats p{font:14px/1.4 system-ui;margin:0;color:#28405f;flex:1}
+#stats a{font-weight:600;color:#194db9}
+#stats .choices{display:flex;gap:8px}
+#stats button{background:#edf3ff;color:#163f99;border:1px solid #a8bfe7;font:600 15px system-ui;padding:8px 13px;min-height:44px;flex:1;white-space:nowrap}
+#stats button:hover{background:#dceaff}
+#stats button:focus-visible{outline:3px solid #2156cf}
+.preview{bottom:calc(8px + var(--consent,0px))}
+@media(max-width:620px){#stats:not([hidden]){display:block;padding:10px 13px}#stats p{font-size:13px;margin-bottom:8px}}
+@media(max-height:480px){#stats:not([hidden]){position:static;transform:none;margin:8px auto;max-height:none}}
+.ledger{background:#f1f6ff;padding:16px;border-radius:16px;margin:20px 0 8px;overflow-wrap:anywhere}.ledger h3{margin:0}.ledger p{font-size:13px;margin-bottom:10px}.ledger .save{width:100%;background:#2156cf;color:white;margin:12px 0}.ledger [role=status]{color:#155847;font-weight:600;font-size:14px}.entry{padding:14px;background:white;margin-top:10px;border-radius:12px}.entry small{display:block;color:#526583}.entry button{margin:8px 8px 0 0}.entry button:last-child{color:#a02d37}.records{font-size:14px;max-height:390px;overflow:auto}.ledger summary{cursor:pointer;padding:12px 0}:root{--paper:#edf6fb;--pale:#e0f1fb;--accent:#126393;--deep:#102e51;--sky:#3d81ae;--peak:#7eb8da;--sun:#fff0c9}
+[data-season=spring]{--paper:#fff5f8;--pale:#fce6ef;--accent:#a32c60;--deep:#49223e;--sky:#ab5279;--peak:#de91b4;--sun:#ffddb6}
+[data-season=summer]{--paper:#effaf6;--pale:#d8f5eb;--accent:#036c61;--deep:#073d46;--sky:#148789;--peak:#62bdae;--sun:#ffcf64}
+[data-season=autumn]{--paper:#fff6ed;--pale:#ffead5;--accent:#a43c17;--deep:#50222a;--sky:#be5622;--peak:#e79451;--sun:#ffd179}
+body{background:var(--paper)}
+.seasons{width:min(1080px,93%);margin:-6px auto 14px;display:flex;align-items:center;justify-content:flex-end;gap:9px;font-size:13px;font-weight:600;color:var(--deep)}
+#season{width:auto;max-width:74%;font-size:14px;border-radius:12px;color:var(--accent);background:white;padding:8px 10px;min-height:44px;margin:0}
+header span,.guide a,footer a,article button,.hint{color:var(--accent)}
+header rect,.hero svg>path:nth-of-type(3){fill:var(--accent)}
+header circle,.hero svg>circle{fill:var(--sun)}
+.hero{background:linear-gradient(110deg,var(--deep) 22%,var(--sky))}
+.hero svg>path:first-of-type{fill:var(--peak)}
+.hero svg>path:nth-of-type(4){fill:var(--deep)}
+.hero small,.hero p{color:white}
+.ledger,.links a,.fbbar{background:var(--pale);color:var(--deep)}
+aside,.preview{background:var(--deep)}
+nav button[aria-pressed=true],.ledger .save,.fbbar button,#fb .next{background:var(--accent);color:white}
+.motif{display:none;pointer-events:none}
+[data-season=winter] .winter,[data-season=spring] .spring,[data-season=summer] .summer,[data-season=autumn] .autumn{display:block}
+@media(max-width:380px){#season{font-size:12px}.seasons{justify-content:space-between}}
+.dateLink{margin-right:auto;font-size:14px;text-decoration:none;color:var(--accent);padding:10px 0}.seasons{flex-wrap:wrap}#season{max-width:100%}</style><meta property="og:image" content="https://japanlifetools.github.io/512.png"><meta property="og:locale" content="en_US"><style>#language{max-width:49%}header{flex-wrap:wrap}nav button{overflow-wrap:anywhere}</style></head><body><header><svg width="36" height="36" viewBox="0 0 36 36"><rect width="36" height="36" rx="11" fill="#2357d9"/><circle cx="24" cy="11" r="5" fill="#ff9679"/><path d="M5 27L16 10 27 27H21L16 19 11 27Z" fill="white"/></svg><b>JapanLife <span>Tools</span></b><select aria-label="Language 🌐" id="language"><optgroup label="Ingles at Hapon"><option data-code="en" value="calc-en.html">🌐 English</option><option data-code="ja" value="calc-ja.html">🌐 日本語</option></optgroup><optgroup label="Mga wika ng manggagawa"><option data-code="vi" value="calc-vi.html">🌐 Tiếng Việt</option><option data-code="zh" value="calc-zh.html">🌐 简体中文</option><option data-code="fil" value="calc-fil.html" selected>🌐 Filipino (Tagalog)</option><option data-code="ne" value="calc-ne.html">🌐 नेपाली</option><option data-code="id" value="calc-id.html">🌐 Bahasa Indonesia</option><option data-code="my" value="calc-my.html">🌐 မြန်မာ</option><option data-code="pt-BR" value="calc-pt-BR.html">🌐 Português (Brasil)</option></optgroup></select></header><div class="seasons"><a class="dateLink" href="index-fil.html">← Ipon</a><a class="dateLink" href="kalender-fil.html">▦ Kalendaryo</a><label for="season">Tema</label><select id="season"><option value="auto">Awtomatiko</option><option value="winter">❄ Taglamig</option><option value="spring">🌸 Tagsibol</option><option value="summer">☀ Tag-init</option><option value="autumn">🍁 Taglagas</option></select></div><script>(()=>{
+const picker=document.querySelector('#season'),root=document.documentElement
+const fmt=new Intl.DateTimeFormat('en-US',{month:'numeric',timeZone:'Asia/Tokyo'})
+const key='jlt-season', auto=picker.options[0].textContent
+function draw(){
+ const m=Number(fmt.format(new Date()))
+ const k=m===12||m<=2?1:m<6?2:m<9?3:4
+ picker.options[0].textContent=auto+' · '+picker.options[k].textContent
+ root.dataset.season=picker.selectedIndex?picker.value:picker.options[k].value
+}
+function sync(){
+ try{const val=localStorage.getItem(key);picker.value=['winter','spring','summer','autumn'].includes(val)?val:'auto'}catch{}
+ draw()
+}
+picker.onchange=()=>{try{localStorage.setItem(key,picker.value)}catch{}draw()}
+sync()
+window.addEventListener('pageshow',sync)
+window.addEventListener('storage',e=>{if(e.key===key)sync()})
+document.addEventListener('visibilitychange',draw)
+setInterval(draw,60000)
+})()
+</script><div id="stats" hidden role="region" aria-label="Privacy choices"><p>Payagan ang cookies ng Google Analytics para bilangin ang pagbisita? Magagamit pa rin lahat kung tatanggi. <a href="privasi-en.html">Pagkapribado (EN)</a></p><div class="choices"><button data-answer="no">Tanggihan</button> <button data-answer="yes">Payagan</button></div></div>
+<main><div class="hero"><small>PERA SA JAPAN</small><h1>Kalkulahin ang badyet</h1><p>Kuwentahin ang suweldo, ipon at gastusin.</p><svg viewBox="0 0 450 200" aria-hidden="true"><circle cx="319" cy="87" r="57" fill="#ff997d"/><path fill="#527bc4" d="M0 200Q140 178 224 48Q305 162 450 178V200"/><path fill="#eaf6ff" d="M158 126Q198 88 224 48Q250 84 290 115L251 98 258 114 222 91 194 114 198 100Z"/><path fill="#315da5" d="M0 200Q102 155 199 173T450 125V200"/><path fill="#163765" d="M88 200Q255 138 450 172V200M355 185V113H363V185M396 185V113H404V185M337 104Q380 113 421 104L416 114H342ZM345 124H413V130H345Z"/><g class="motif winter"><g transform="translate(172 42) rotate(32) scale(0.72)"><path stroke="white" stroke-width="1.6" d="M0 -10V10M-9 -5L9 5M-9 5L9 -5M-3 -8L0 -5L3 -8M-3 8L0 5L3 8" /></g><g transform="translate(270 25) rotate(60) scale(0.55)"><path stroke="white" stroke-width="1.6" d="M0 -10V10M-9 -5L9 5M-9 5L9 -5M-3 -8L0 -5L3 -8M-3 8L0 5L3 8" /></g><g transform="translate(403 48) rotate(53) scale(1)"><path stroke="white" stroke-width="1.6" d="M0 -10V10M-9 -5L9 5M-9 5L9 -5M-3 -8L0 -5L3 -8M-3 8L0 5L3 8" /></g><g transform="translate(389 91) rotate(39) scale(0.45)"><path stroke="white" stroke-width="1.6" d="M0 -10V10M-9 -5L9 5M-9 5L9 -5M-3 -8L0 -5L3 -8M-3 8L0 5L3 8" /></g><g transform="translate(427 127) rotate(7) scale(0.64)"><path stroke="white" stroke-width="1.6" d="M0 -10V10M-9 -5L9 5M-9 5L9 -5M-3 -8L0 -5L3 -8M-3 8L0 5L3 8" /></g><g transform="translate(120 108) rotate(50) scale(0.45)"><path stroke="white" stroke-width="1.6" d="M0 -10V10M-9 -5L9 5M-9 5L9 -5M-3 -8L0 -5L3 -8M-3 8L0 5L3 8" /></g></g><g class="motif spring"><g transform="translate(172 42) rotate(32) scale(0.72)"><path fill="#ffddea" d="M0 10Q-15 -1 -4 -10L0 -6L4 -10Q15 -1 0 10"/></g><g transform="translate(270 25) rotate(60) scale(0.55)"><path fill="#ffddea" d="M0 10Q-15 -1 -4 -10L0 -6L4 -10Q15 -1 0 10"/></g><g transform="translate(403 48) rotate(53) scale(1)"><path fill="#ffddea" d="M0 10Q-15 -1 -4 -10L0 -6L4 -10Q15 -1 0 10"/></g><g transform="translate(389 91) rotate(39) scale(0.45)"><path fill="#ffddea" d="M0 10Q-15 -1 -4 -10L0 -6L4 -10Q15 -1 0 10"/></g><g transform="translate(427 127) rotate(7) scale(0.64)"><path fill="#ffddea" d="M0 10Q-15 -1 -4 -10L0 -6L4 -10Q15 -1 0 10"/></g><g transform="translate(120 108) rotate(50) scale(0.45)"><path fill="#ffddea" d="M0 10Q-15 -1 -4 -10L0 -6L4 -10Q15 -1 0 10"/></g></g><g class="motif summer"><g transform="translate(172 42) rotate(0) scale(0.72)"><path fill="none" stroke="#fff" stroke-width="2" d="M-12 0Q-4 -3 0 3Q4 -3 12 0"/></g><g transform="translate(270 25) rotate(0) scale(0.55)"><path fill="none" stroke="#fff" stroke-width="2" d="M-12 0Q-4 -3 0 3Q4 -3 12 0"/></g><g transform="translate(403 48) rotate(0) scale(1)"><path fill="none" stroke="#fff" stroke-width="2" d="M-12 0Q-4 -3 0 3Q4 -3 12 0"/></g><g transform="translate(389 91) rotate(0) scale(0.45)"><path fill="none" stroke="#fff" stroke-width="2" d="M-12 0Q-4 -3 0 3Q4 -3 12 0"/></g><g transform="translate(427 127) rotate(0) scale(0.64)"><path fill="none" stroke="#fff" stroke-width="2" d="M-12 0Q-4 -3 0 3Q4 -3 12 0"/></g><g transform="translate(120 108) rotate(0) scale(0.45)"><path fill="none" stroke="#fff" stroke-width="2" d="M-12 0Q-4 -3 0 3Q4 -3 12 0"/></g></g><g class="motif autumn"><g transform="translate(172 42) rotate(32) scale(0.72)"><path fill="#ffbe55" d="M0 -12L3 -4L9 -8L7 0L13 1L2 7L0 12L-1 7L-12 2L-7 0L-9 -7L-3 -4Z"/></g><g transform="translate(270 25) rotate(60) scale(0.55)"><path fill="#ffbe55" d="M0 -12L3 -4L9 -8L7 0L13 1L2 7L0 12L-1 7L-12 2L-7 0L-9 -7L-3 -4Z"/></g><g transform="translate(403 48) rotate(53) scale(1)"><path fill="#ffbe55" d="M0 -12L3 -4L9 -8L7 0L13 1L2 7L0 12L-1 7L-12 2L-7 0L-9 -7L-3 -4Z"/></g><g transform="translate(389 91) rotate(39) scale(0.45)"><path fill="#ffbe55" d="M0 -12L3 -4L9 -8L7 0L13 1L2 7L0 12L-1 7L-12 2L-7 0L-9 -7L-3 -4Z"/></g><g transform="translate(427 127) rotate(7) scale(0.64)"><path fill="#ffbe55" d="M0 -12L3 -4L9 -8L7 0L13 1L2 7L0 12L-1 7L-12 2L-7 0L-9 -7L-3 -4Z"/></g><g transform="translate(120 108) rotate(50) scale(0.45)"><path fill="#ffbe55" d="M0 -12L3 -4L9 -8L7 0L13 1L2 7L0 12L-1 7L-12 2L-7 0L-9 -7L-3 -4Z"/></g></g></svg></div><nav aria-label="Choose calculator"></nav><div id="panels"></div><details><summary>Gabay (English)</summary><div class="guide"><h2>From payslip to monthly budget</h2><p>Suppose you take home ¥192,000. With rent of ¥60,000 and other costs of ¥72,000, you have ¥60,000 left. What if a cheaper home means a longer commute?</p><p>A ¥15,000 rent cut with ¥9,000 extra travel saves ¥6,000 a month. A ¥120,000 move would take 20 months to pay for itself. Compare that with the time left on your contract.</p></div><div hidden class="placement" data-position="budget"></div><div class="guide"><h2>When overtime drops</h2><p>Try two budgets with the same expenses. Compare take-home pay in a typical month with a month when you worked fewer extra shifts.</p><p>With ¥132,000 in expenses, pay of ¥192,000 leaves ¥60,000. Pay of ¥172,000 leaves ¥40,000. Saving the full balance without interest means reaching an extra ¥800,000 takes 20 months instead of 14.</p></div><div hidden class="placement" data-position="overtime"></div><div class="guide"><h2>Gabay (English)</h2><div class="links"><a href="gaji-en.html">Take-home pay in Japan →</a><a href="potongan-en.html">Reading payslip deductions →</a><a href="biaya-hidup-jepang-en.html">Compare living costs in Japan →</a><a href="target-en.html">Saving IDR 500 million in five years →</a></div><p>Replace sample values with your own. Use zero for missing items. Copy net pay into Budget, then transfer the balance to Savings. Copy again after edits. Sharing sends only the site link.</p><a rel="noreferrer" target="_blank" href="https://wa.me/?text=https%3A%2F%2Fjapanlifetools.github.io%2F">WhatsApp ↗</a> · <a rel="noreferrer" target="_blank" href="https://social-plugins.line.me/lineit/share?url=https%3A%2F%2Fjapanlifetools.github.io%2F">LINE ↗</a></div></details></main><div class="fbbar"><b>Ano ang dapat pagbutihin?</b><button id="give" aria-haspopup="dialog">Magmungkahi ↗</button></div>
+<dialog id="fb" aria-labelledby="fbname"><h2 id="fbname">Magmungkahi</h2><p class="warning">Publiko ang mensahe at pangalan sa GitHub. Huwag isama ang pribadong detalye. Hindi kasama ang mga kalkulasyon.</p>
+<label>Uri<select id="kind"><option>Bagong tampok</option><option>Problema</option><option>Ayusin ang salin</option><option>Iba pa</option></select></label><label>Mensahe<textarea id="words" maxlength="350" placeholder="Example, please add Vietnamese dong."></textarea></label>
+<p>Mag-sign in sa GitHub at suriin bago pindutin ang Create.</p><div class="row"><button id="closefb">Isara</button><button class="next">Buksan ang GitHub ↗</button></div>
+<output aria-live="polite"></output><a href="https://github.com/japanlifetools/japanlifetools.github.io/issues" target="_blank" rel="noreferrer">Tingnan ang mga puna ↗</a></dialog>
+<script>
+(()=>{
+ const d=document.querySelector('#fb'),msg=d.querySelector('textarea'),status=d.querySelector('output')
+ document.querySelector('#give').onclick=()=>{status.textContent='';d.showModal()}
+ d.querySelector('#closefb').onclick=()=>d.close()
+ d.querySelector('.next').onclick=()=>{
+ const body=msg.value.trim()
+ if(!body){status.textContent='Maglagay muna ng mensahe.';msg.focus();return}
+ if(!navigator.onLine){status.textContent='Kumonekta sa internet para sa GitHub.';return}
+ const url=new URL('https://github.com/japanlifetools/japanlifetools.github.io/issues/new')
+ url.searchParams.set('title','['+d.querySelector('select').value+'] '+Array.from(body.replace(/\s+/g,' ')).slice(0,65).join(''))
+ url.searchParams.set('body',body)
+ window.open(url.href,'_blank','noopener,noreferrer')
+ status.textContent='Tapusin ang pagpapadala sa GitHub.'
+ }
+})()
+</script><footer>JapanLife Tools · 3.9.0 · <span id="offline"></span><br><a href="tentang-en.html">Tungkol sa amin (EN)</a> · <a href="privasi-en.html">Pagkapribado (EN)</a><br><button id="prefs" hidden style="padding:10px">Analytics</button></footer><script>const picker=document.querySelector('#language')
+picker.onchange=()=>{try{localStorage.setItem('jl-page',({"en": "index.html", "vi": "index-vi.html", "zh": "index-zh.html", "fil": "index-fil.html", "ne": "index-ne.html", "id": "index-id.html", "my": "index-my.html", "pt-BR": "index-pt-BR.html", "ja": "index-ja.html"})[picker.selectedOptions[0].dataset.code])}catch{};location.href=picker.value+location.search.replace('?launch=1','')+'#alat-'+[...nav.children].findIndex(b=>b.getAttribute('aria-pressed')==='true')}
+if(location.search==='?launch=1'){try{const u=localStorage.getItem('jl-page');if(['index-id.html','index-vi.html'].includes(u))location.replace(u)}catch{}}
+if('serviceWorker' in navigator && location.protocol!=='file:')navigator.serviceWorker.register('./sw.js').then(()=>navigator.serviceWorker.ready).then(()=>document.querySelector('#offline').textContent='Puwede nang offline').catch(()=>{})
+
+const yen=n=>'¥'+Math.round(n).toLocaleString('ja-JP');const rp=n=>'Rp '+Math.round(n).toLocaleString('id-ID');
+const fxRates={IDR:105,USD:0.0065,VND:170}
+const initialFX='USD'
+let fx=initialFX
+const fxLocale=['id-ID','en-US','vi-VN'][Object.keys(fxRates).indexOf(initialFX)]
+const fxLabel=()=>fx+' kada yen'
+function convert([amount,rate]){
+const value=rate>0?new Intl.NumberFormat(fxLocale,{style:'currency',currency:fx,currencyDisplay:'code',minimumFractionDigits:fx==='USD'?2:0,maximumFractionDigits:fx==='USD'?2:0}).format(amount*rate):'Higit sa 0 ang palitan'
+return ['JPY → '+fx,value,'Hindi kasama ang bayad sa transfer.']
+}
+function addHistory(i,t,form,fields,untouched,notice,update){
+ const lang=document.documentElement.lang
+ const tx=s=>s.split('|')[1]
+ const now=new Date(), current=now.getFullYear()*12+now.getMonth()
+ const prefix='jlt-history-v1-'+i+'-'
+ const monthName=m=>new Intl.DateTimeFormat(lang,{month:'long',year:'numeric'}).format(new Date(Math.floor(m/12),m%12,1))
+ const box=document.createElement('div')
+ box.className='ledger'
+ box.innerHTML=`<h3>${tx('Riwayat bulanan|Buwanang tala|Lịch sử hằng tháng')}</h3>
+ <p>${tx('Hanya di browser ini. Orang yang memakai profil browser yang sama bisa melihatnya. Hindari menyimpan di perangkat bersama.|Makikita ito ng ibang gumagamit ng browser. Huwag i-save sa pinagsasaluhang device.|Chỉ lưu trên trình duyệt này. Người dùng chung hồ sơ trình duyệt có thể xem. Tránh lưu trên thiết bị dùng chung.')}</p>
+ <label>${tx('Bulan perhitungan|Buwan|Tháng tính')}<select></select></label>
+ <button type="button" class="save">${tx('Simpan perhitungan|I-save ang resulta|Lưu phép tính')}</button>
+ <div role="status"></div><details><summary></summary><div class="records"></div></details>`
+ form.after(box)
+ const month=box.querySelector('select'),status=box.querySelector('[role=status]'),details=box.querySelector('details'),list=box.querySelector('.records')
+ for(let m=current;m>=current-59;m--)month.add(new Option(monthName(m),String(m)))
+ const fail=()=>status.textContent=tx('Penyimpanan tidak tersedia atau penuh. Coba browser biasa.|Hindi ma-save. Suriin ang espasyo.|Không thể lưu hoặc bộ nhớ đầy. Thử cửa sổ thông thường.')
+ function read(){
+ const rows=[]
+ for(let k=0;k<localStorage.length;k++){
+ const key=localStorage.key(k)
+ if(!key||!key.startsWith(prefix))continue
+ let r
+ try{r=JSON.parse(localStorage.getItem(key))}catch{continue}
+ if(!r||!Number.isInteger(r.month)||r.month<20000||r.month>50000||!Number.isFinite(r.time)||!Array.isArray(r.values)||r.values.length!==fields.length||!r.values.every(x=>Number.isFinite(x)&&x>=0)||typeof r.result!=='string'||(i===5&&!Object.keys(fxRates).includes(r.currency)))continue
+ rows.push({...r,key})
+ }
+ return rows.sort((a,b)=>b.month-a.month||b.time-a.time)
+ }
+ function show(){
+ try{
+ const rows=read()
+ box.querySelector('summary').textContent=tx('Lihat riwayat|Tingnan ang tala|Xem lịch sử')+' ('+rows.length+')'
+ list.replaceChildren()
+ if(!rows.length)list.textContent=tx('Belum ada hitungan tersimpan.|Wala pang tala.|Chưa có phép tính nào.')
+ for(const r of rows){
+ const item=document.createElement('div')
+ item.className='entry'
+ function node(tag,text){const n=document.createElement(tag);n.textContent=text;item.append(n);return n}
+ node('b',monthName(r.month)+' · '+r.result)
+ node('small',new Date(r.time).toLocaleString(lang)+' · '+(r.currency?'JPY → '+r.currency:t.tab))
+ const info=node('details',''),head=document.createElement('summary')
+ head.textContent=tx('Rincian|Detalye|Chi tiết');info.append(head)
+ r.values.forEach((v,j)=>{const n=document.createElement('div');n.textContent=(i===5&&j===1?r.currency+' / JPY':t.fields[j][0])+' · '+v.toLocaleString(lang,{maximumFractionDigits:12});info.append(n)})
+ node('button',tx('Pakai ulang|Gamitin muli|Dùng lại')).onclick=()=>{
+ if(i===5){const pick=form.querySelector('select');pick.value=r.currency;pick.onchange()}
+ fields.forEach((x,j)=>x.value=r.values[j])
+ untouched.clear();month.value=String(current);update()
+ notice.hidden=false;notice.textContent=tx('Disalin dari |Kinopya mula sa |Đã sao chép từ ')+monthName(r.month)+tx('. Ubah angka lalu simpan untuk bulan ini. Catatan lama tetap ada.|. I-edit at i-save. Mananatili ang orihinal.|. Chỉnh sửa rồi lưu cho tháng này. Bản cũ vẫn còn.')
+ status.textContent='';details.open=false;fields[0].focus({preventScroll:true});form.closest('section').scrollIntoView({block:'start'})
+ }
+ node('button',tx('Hapus|Burahin|Xóa')).onclick=()=>{
+ if(!confirm(tx('Hapus catatan ini?|Burahin ang tala?|Xóa bản ghi này?')+' '+monthName(r.month)+' · '+r.result))return
+ try{localStorage.removeItem(r.key);status.textContent='';show()}catch{fail()}
+ }
+ list.append(item)
+ }
+ }catch{fail()}
+ }
+ box.querySelector('.save').onclick=()=>{
+ if(!form.reportValidity())return
+ const values=fields.map(x=>x.valueAsNumber)
+ if((i===4||i===5)&&values[1]<=0){fields[1].focus();status.textContent=tx('Nilai harus lebih dari 0.|Dapat higit sa 0.|Giá trị phải lớn hơn 0.');return}
+ if(untouched.size&&!confirm(tx('Sebagian angka masih contoh. Simpan juga?|May mga halimbawa pa. I-save?|Một số giá trị vẫn là ví dụ. Vẫn lưu?')))return
+ const time=Date.now(),record={month:Number(month.value),time,values,result:t.calc(values)[1],currency:i===5?fx:null}
+ try{
+ localStorage.setItem(prefix+time,JSON.stringify(record))
+ status.textContent=tx('Tersimpan · |Naka-save · |Đã lưu · ')+monthName(record.month)+' · '+record.result
+ show();details.open=true
+ }catch{fail()}
+ }
+ window.addEventListener('storage',show);window.addEventListener('pageshow',show);show()
+}
+
+const tools=[
+{tab:'Suweldo',title:'Netong suweldo',desc:'Ilagay ang mga halaga sa payslip nang walang kuwit. Ilagay ang 0 kung wala. Hindi awtomatiko ang buwis.',fields:[['Batayang sahod (¥)',230000],['Overtime at allowance (¥)',10000],['Buwis sa kita (¥)',5000],['Buwis sa residente (¥)',8000],['Seguro at pensiyon (¥)',35000],['Ibang kaltas (¥)',0]],calc:([a,b,c,d,e,f])=>['Tinatayang netong sahod',yen(a+b-c-d-e-f),'Kabuuang kaltas '+yen(c+d+e+f)]},
+{tab:'Ipon',title:'Target na ipon',desc:'Hindi kasama ang interes o kita sa pamumuhunan.',fields:[['Target (¥)',1000000],['Naipon na (¥)',200000],['Buwanang ipon (¥)',50000]],calc:([a,b,c])=>['Tagal bago maabot',a<=b?'Naabot na':c===0?'Walang buwanang ipon':Math.ceil((a-b)/c)+' buwan','Kulang pa '+yen(Math.max(0,a-b))]},
+{tab:'Badyet',title:'Gastusin',desc:'Ilagay ang gastos bawat buwan.',fields:[['Netong sahod (¥)',190000],['Upa (¥)',60000],['Pagkain (¥)',30000],['Tubig, gas at kuryente (¥)',12000],['Pamasahe (¥)',10000],['Telepono at internet (¥)',5000],['Iba pang gastos (¥)',15000]],calc:([a,...b])=>['Buwanang balanse',yen(a-b.reduce((s,n)=>s+n,0)),'Expenses: '+yen(b.reduce((s,n)=>s+n,0))]},
+{tab:'Kotse',title:'Buwanang gastos sa kotse',desc:'Isama sa taunang gastos ang buwis, inspeksyon at pagpapanatili.',fields:[['Distansya bawat buwan (km)',600],['Konsumo (km/L)',20],['Gasolina (¥/L)',175],['Paradahan bawat buwan (¥)',10000],['Buwanang seguro (¥)',7000],['Ibang taunang gastos (¥)',60000],['Buwanang hulog (¥)',0]],calc:([a,b,c,d,e,f,g])=>b<=0?['Suriin ang inilagay','Dapat higit sa 0 ang km/L','']:['Buwanang gastos sa kotse',yen(a/b*c+d+e+f/12+g),'Fuel: '+yen(a/b*c)+' · Annual: '+yen((a/b*c+d+e+f/12+g)*12)]},
+{tab:'Palitan',title:'Palitan ang yen',desc:'Halimbawa lang ang palitan. Ilagay ang aktuwal na halaga kada yen.',fields:[['Halaga sa yen',50000],[fxLabel(),fxRates[fx]]],calc:convert}
+];
+
+tools.splice(1,0,{tab:'Overtime',title:'Bayad sa overtime',desc:'Gamitin ang orasang sahod na may dagdag para sa overtime.',fields:[['Bayad kada oras (¥)',1500],['Buong oras',8],['Minuto (0–59)',30]],calc:([a,b,c])=>['Bago ang kaltas',yen(a*(b+c/60)),b+' oras '+c+' minuto · '+yen(a)+'/h']})
+const icons=['M3 6h18v14H3z M3 6l13-4v4 M21 11h-6v4h6','M12 3a9 9 0 1 0 .01 0 M12 7v5l4 2','M3 10l9-8 9 8v11H3z M9 21v-8h6v8','M3 16V9h18v7z M6 6h12 M9 3h6 M6 19h12','M3 17v-6l3-7h12l3 7v6H3z M3 11h18 M6 17v3 M18 17v3 M6 14h2 M16 14h2','M3 7h18l-4-4 M21 17H3l4 4']
+function plan(i,v){
+ const [a,b]=v
+ if(i===0||i===3){
+ const total=i===0?a+b:a, cost=v.slice(i===0?2:1).reduce((x,y)=>x+y,0)
+ const left=Math.round(total-cost)
+ return {left,percent:total?100*Math.max(total-cost,0)/total:null}
+ }
+ if(i===2)return {percent:a?Math.min(100,100*b/a):100}
+ return {}
+}
+const jp=['基本給など','残業手当・各種手当','所得税','住民税','社会保険料・年金','その他の控除']
+const nav=document.querySelector('nav'),panels=document.querySelector('#panels')
+tools.forEach((t,i)=>{
+let btn=document.createElement('button'),el=document.createElement('section')
+btn.innerHTML=`<svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="${icons[i]}"/></svg>${t.tab}`
+nav.append(btn);panels.append(el)
+el.innerHTML=`<article><h2>${t.title}</h2><p>${t.desc}</p><form><div class="fields">${t.fields.map(([n,v],j)=>`<label>${n}${i===0?"<small>"+jp[j]+"</small>":""}<input required type="number" inputmode="decimal" min="0" max="${i===1&&j===2?59:999999999999}" step="${i===1&&j>0?1:'any'}" value="${v}"></label>`).join('')}</div><button type="reset">Ibalik ang halimbawa</button></form></article><aside aria-live="polite"><small>RESULTA · ${t.tab.toUpperCase()}</small><div></div><strong></strong><p></p></aside>`
+let form=el.querySelector('form')
+const card=el.querySelector('aside'),info=document.createElement('output'),go=document.createElement('button'),notice=document.createElement('div')
+card.append(info,go);go.hidden=true
+notice.className='notice';notice.hidden=true;form.before(notice)
+
+const fields=[...form.querySelectorAll('input')]
+const untouched=new Set(fields)
+if(i===5){
+ const label=document.createElement('label'),pick=document.createElement('select')
+ label.textContent='Salapi'
+ Object.keys(fxRates).forEach(c=>pick.add(new Option(c+' · '+new Intl.DisplayNames([fxLocale],{type:'currency'}).of(c),c,c===initialFX,c===initialFX)))
+ label.append(pick);form.prepend(label);label.style.marginBottom='16px'
+ pick.onchange=()=>{
+ fx=pick.value
+ fields[1].parentElement.firstChild.textContent=fxLabel()
+ fields[1].value=fxRates[fx]
+ untouched.add(fields[1])
+ update()
+ }
+ form.addEventListener('reset',()=>{fx=initialFX;fields[1].parentElement.firstChild.textContent=fxLabel()})
+}
+const summary=document.createElement('button')
+summary.className='preview';summary.type='button'
+summary.innerHTML='<span></span><b></b>'
+el.querySelector('article').append(summary)
+card.tabIndex=-1
+summary.onclick=()=>{card.focus({preventScroll:true});card.scrollIntoView({block:'center'})}
+fields.forEach((x,j)=>{
+ const hint=document.createElement('span');hint.className='hint';x.after(hint)
+ x.onfocus=()=>{if(untouched.has(x))x.select()}
+ x.onchange=()=>{untouched.delete(x);update()}
+})
+function update(){
+const count=untouched.size
+const state=count===fields.length?'Mga halimbawa':count?count+' halimbawang halaga':'Resulta'
+card.querySelector('small').textContent=t.tab.toUpperCase()+' · '+state
+fields.forEach((x,j)=>{
+ const n=x.valueAsNumber
+ const money=t.fields[j][0].includes('¥')||(i===5&&j===0)
+ x.nextElementSibling.textContent=!x.validity.valid?(x.validity.rangeUnderflow?'Ilagay ang 0 o higit pa.':i===1&&j===2?'Ilagay ang 0–59 minuto.':i===1&&j===1?'Buong oras lang.':'Ilagay ang wastong numero.'):(untouched.has(x)?'Halimbawa · ':'')+(money?yen(n):n.toLocaleString(fxLocale,{maximumFractionDigits:6}))
+})
+
+go.hidden=true;info.replaceChildren()
+if(form.checkValidity()){
+ const data=plan(i,[...form.querySelectorAll('input')].map(x=>x.valueAsNumber))
+ if(data.percent!=null){
+ const bar=document.createElement('progress')
+ bar.max=100;bar.value=data.percent
+ const label=['Netong bahagi','','Goal progress','Share left'][i]
+ bar.setAttribute('aria-label',label)
+ info.append(label+' · '+Number(data.percent.toFixed(1)).toLocaleString('id-ID')+'%',bar)
+ }
+ if(data.left<0)info.textContent='Kulang '+yen(-data.left)+'. Suriin ang mga gastos o kaltas.'
+ if(data.left>0&&data.left<=999999999999){
+ go.hidden=false
+ go.textContent=i===0?'Gamitin sa badyet →':'Ipunin ang buong balanse →'
+ go.onclick=()=>{
+ const dest=i===0?3:2, target=panels.children[dest], field=target.querySelectorAll('input')[i===0?0:2]
+ field.value=data.left;field.dispatchEvent(new Event('input',{bubbles:true}))
+ const note=target.querySelector('.notice')
+ note.textContent=yen(data.left)+' kinopya mula sa '+t.tab+'. I-edit upang baguhin.'
+ note.hidden=false;nav.children[dest].click();nav.scrollIntoView({block:'start'})
+ }
+ }
+}
+let r=form.checkValidity()?t.calc([...form.querySelectorAll('input')].map(x=>x.valueAsNumber)):['Suriin ang mga halaga','—','Punan ang lahat.']
+summary.firstChild.textContent=state+' · Tingnan ang resulta ↑'
+summary.lastChild.textContent=r[1]
+el.querySelectorAll('aside div, strong, aside p').forEach((e,j)=>e.textContent=r[j])}
+form.oninput=e=>{untouched.delete(e.target);notice.hidden=true;update()};form.onreset=()=>{fields.forEach(x=>untouched.add(x));notice.hidden=true;setTimeout(update)};form.onsubmit=e=>e.preventDefault();update()
+addHistory(i,t,form,fields,untouched,notice,update)
+btn.onclick=()=>{[...nav.children].forEach((b,j)=>{b.setAttribute('aria-pressed',i===j);panels.children[j].hidden=i!==j})}
+})
+const start=Number(location.hash.match(/^#alat-([0-5])$/)?.[1]||0)
+nav.children[start].click()
+const rent={asrama:25000,bersama:40000,sendiri:60000}[new URLSearchParams(location.search).get('contoh')]
+if(start===3 && Number.isFinite(rent)){
+ const area=panels.children[3]
+ const numbers=[192000,rent,30000,12000,10000,5000,15000]
+ area.querySelectorAll('input').forEach((field,i)=>{
+ field.defaultValue=numbers[i];field.value=numbers[i]
+ })
+ area.querySelector('form').reset()
+ const intro=area.querySelector('article p')
+ intro.textContent='Halimbawa lang. Baguhin ang kita at gastos.'
+}
+if(location.hash.startsWith('#alat-'))nav.scrollIntoView()</script><script defer src="statistik.js"></script><script>
+if(location.protocol==='file:' && location.hash==='#preview'){
+ document.querySelectorAll('.placement').forEach((el,i)=>{
+ el.textContent='Ad preview '+(i+1)+' · ('+el.dataset.position+')'
+ el.hidden=false
+ })
+}
+</script><script>
+;(async()=>{
+ if(!window.JL_PUSH)return
+ try{
+ const plan=JSON.parse(localStorage.getItem('jl-plan-37'))
+ if(!plan?.link)return
+ await fetch(window.JL_PUSH+'/language',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({link:plan.link,L:document.documentElement.lang})})
+ }catch{}
+})()
+</script></body></html>

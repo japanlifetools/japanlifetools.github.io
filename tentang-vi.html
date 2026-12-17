@@ -107,7 +107,7 @@ setInterval(draw,60000)
  status.textContent='Đã mở bản nháp trong tab mới. Hoàn tất gửi trên GitHub.'
  }
 })()
-</script><footer>JapanLife Tools · 3.5.1 · <span id="offline"></span><br><a href="tentang-vi.html">Giới thiệu</a> · <a href="privasi-vi.html">Quyền riêng tư</a><br><button id="prefs" hidden style="padding:10px">Cài đặt thống kê</button></footer><script>const picker=document.querySelector('#language')
+</script><footer>JapanLife Tools · 3.9.0 · <span id="offline"></span><br><a href="tentang-vi.html">Giới thiệu</a> · <a href="privasi-vi.html">Quyền riêng tư</a><br><button id="prefs" hidden style="padding:10px">Cài đặt thống kê</button></footer><script>const picker=document.querySelector('#language')
 picker.onchange=()=>{try{localStorage.setItem('jl-page',['index-id.html','index-en.html','index-vi.html'][picker.selectedIndex])}catch{};location.href=picker.value+location.search.replace('?launch=1','')+location.hash}
 if(location.search==='?launch=1'){try{const u=localStorage.getItem('jl-page');if(['index-id.html','index-vi.html'].includes(u))location.replace(u)}catch{}}
 if('serviceWorker' in navigator && location.protocol!=='file:')navigator.serviceWorker.register('./sw.js').then(()=>navigator.serviceWorker.ready).then(()=>document.querySelector('#offline').textContent='Dùng được ngoại tuyến').catch(()=>{})
