@@ -1,4 +1,4 @@
-function cleanPlan(raw){
+function cleanPlan(raw,nested=false){
  const result={}
  for(const k of ['initial','target','amount','limit','pay','save','review']){
  const max=['pay','save','review'].includes(k)?31:999999999
@@ -8,10 +8,20 @@ function cleanPlan(raw){
  if(!/^([01]\d|2[0-3]):[0-5]\d$/.test(raw.time)||typeof raw.active!=='boolean'||!raw.months||typeof raw.months!=='object'||Array.isArray(raw.months))throw Error('Invalid plan')
  result.time=raw.time;result.active=raw.active;result.demo=false;result.months={}
  for(const [m,row] of Object.entries(raw.months)){
+ if(m==='goals'&&!nested){
+ if(!Array.isArray(row))throw Error('Invalid goals')
+ result.months.goals=row.map(g=>{
+ if(typeof g.name!=='string'||!g.name.trim()||g.name.length>48)throw Error('Invalid name')
+ const {initial,target,amount,months}=cleanPlan({...result,initial:g.initial,target:g.target,amount:g.amount,months:g.months},true)
+ return {name:g.name,initial,target,amount,months}
+ })
+ continue
+ }
  if(!/^\d{4}-(0[1-9]|1[0-2])$/.test(m))throw Error('Invalid month')
  const spent=row.spent,deposit=row.deposit??0
  if(![spent,deposit].every(x=>Number.isInteger(x)&&x>=0&&x<=999999999))throw Error('Invalid totals')
  result.months[m]={spent,deposit}
+ if(Array.isArray(row.entries)&&row.entries.every(n=>Number.isSafeInteger(n)&&n>0)&&row.entries.reduce((a,b)=>a+b,0)===deposit)result.months[m].entries=row.entries.slice()
  }
  if(typeof raw.snooze==='string'&&/^\d{4}-\d\d-\d\d$/.test(raw.snooze))result.snooze=raw.snooze
  return result
@@ -60,6 +70,16 @@ async function connectAccount(){
  au.onAuthStateChanged(auth,u=>{if((u?.uid||null)!==(user?.uid||null)){zone.hidden=true;location.reload()}})
  if(!user){showGuest();note.textContent='';return}
  label.textContent=user.displayName||user.email||words[1]
+ const avatar=a('portrait')
+ avatar.textContent=Array.from(label.textContent.trim())[0]?.toUpperCase()||'•'
+ try{
+ const url=new URL(user.photoURL)
+ if(url.protocol==='https:'&&/^lh[0-9]+\.googleusercontent\.com$/.test(url.hostname)){
+ const photo=document.createElement('img');photo.alt='';photo.referrerPolicy='no-referrer'
+ photo.onload=()=>{if(auth.currentUser?.uid===user?.uid)avatar.replaceChildren(photo)}
+ photo.src=url.href
+ }
+ }catch{}
  btn.hidden=true;out.hidden=false;a('rememberBox').hidden=true;a('localNote').hidden=true
  ref=fs.doc(db,'savings',user.uid)
  const snap=await fs.getDocFromServer(ref)
