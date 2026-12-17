@@ -1,0 +1,167 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pay and living costs in Japan | JapanLife Tools</title><meta name="description" content="Calculate pay, overtime, savings, living costs, car expenses and exchange rates."><meta property="og:title" content="Pay and living costs in Japan"><meta property="og:url" content="https://japanlifetools.github.io/index-en.html"><meta property="og:description" content="Calculate pay, overtime, savings, living costs, car expenses and exchange rates."><meta property="og:type" content="website"><link rel="canonical" href="https://japanlifetools.github.io/index-en.html"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="favicon.svg"><link rel="apple-touch-icon" href="180.png"><meta name="theme-color" content="#112d55"><link rel="alternate" hreflang="id" href="https://japanlifetools.github.io/"><link rel="alternate" hreflang="en" href="https://japanlifetools.github.io/index-en.html"><link rel="alternate" hreflang="vi" href="https://japanlifetools.github.io/index-vi.html"><style>
+*{box-sizing:border-box}body{margin:0;background:#f2f5fa;color:#12294a;font:16px/1.5 system-ui}header,main,footer{width:min(1080px,93%);margin:auto}header{display:flex;align-items:center;padding:21px 0;font-size:21px;letter-spacing:-.8px}header span{color:#285ce0}header small{margin-left:auto;font:600 12px system-ui;letter-spacing:1px;color:#506487}header svg{margin-right:9px}
+.hero{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(110deg,#10264c,#214b94);border-radius:24px;padding:34px;color:white}.hero svg{position:absolute;right:0;bottom:0;width:auto;height:100%;z-index:-1}.hero small{color:#a9d6ff;letter-spacing:2px;font-weight:700}h1{font-size:clamp(28px,3.25vw,44px);letter-spacing:-1.6px;line-height:1.15;margin:10px 0}.hero p{margin:0;color:#deebff}nav{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin:18px 0}button{cursor:pointer;font:600 15px system-ui;color:#374f70;background:white;border:1px solid #dee5ef;border-radius:13px;padding:15px 0}button:hover{border-color:#285ce0}nav svg{vertical-align:middle;margin-right:7px}button[aria-pressed=true]{background:#2357d9;color:white;border-color:transparent}
+section{display:grid;grid-template-columns:1.65fr 1fr;gap:22px;align-items:start}section[hidden]{display:none}article,aside{padding:28px;border-radius:21px;background:white;border:1px solid #e1e7f1}h2{font-size:25px;letter-spacing:-.8px;margin:0}p,footer{color:#51647e;font-size:14px;margin:6px 0 20px}.fields{display:grid;grid-template-columns:1fr 1fr;gap:16px}label{font-size:14px;font-weight:600;display:flex;flex-direction:column;justify-content:end}input,select{width:100%;min-width:0;margin-top:6px;padding:12px;border:1px solid #cbd6e5;background:#fafcff;border-radius:10px;font:500 17px system-ui;color:#12294a}input:focus,select:focus{outline:2px solid #356de6}article button{color:#2559cc;padding:10px 14px;margin-top:20px;font-size:14px}aside{background:#112d55;color:white;overflow-wrap:anywhere}aside small{color:#9fe9d9;font-weight:700;letter-spacing:1.6px}aside div{margin-top:20px;color:#c7dafa}strong{display:block;font-size:clamp(26px,3vw,40px);letter-spacing:-1px}aside p{color:#deebff;border-top:1px solid #ffffff30;padding-top:16px;margin:16px 0 0}footer{text-align:center;padding:24px 0;font-size:13px}
+@media(max-width:950px){.hero svg{right:-115px;height:140px}nav svg{display:block;margin:0 auto 5px}section{grid-template-columns:1fr}aside{grid-row:1;padding:18px}aside div{margin:4px 0}aside p{padding:0;border:none;margin:3px 0}}
+@media(max-width:720px){.hero{padding:21px 18px 66px}.hero svg{height:95px;right:0}.hero small{font-size:10px}.hero p{max-width:92%}nav{grid-template-columns:repeat(3,1fr);gap:6px;margin:12px 0}button{font-size:13px;padding:11px 0}nav svg{display:inline;vertical-align:middle;margin:0 4px 0 0;width:16px}article{padding:18px}.fields{grid-template-columns:1fr;gap:12px}section{gap:12px}header{padding:13px 0}h2{font-size:22px}}
+
+aside button{background:#a0efdc;color:#10294b;border:0;padding:12px;margin-top:16px;width:100%}
+aside output{display:block;color:#deebff;font-size:14px;margin-top:12px}
+aside output:empty{display:none}
+progress{display:block;width:100%;height:10px;accent-color:#89ebd2;margin:10px 0}
+.notice{background:#e3f7f2;color:#14554b;border-radius:10px;padding:12px;font-size:14px;margin-bottom:14px}
+label small{font-weight:400;color:#526684;font-size:13px}
+
+button,input{min-height:46px}input{scroll-margin-block:90px}input:invalid{border-color:#b94832}
+.hint{font-size:13px;font-weight:500;color:#2853a3;margin-top:4px}
+aside small{line-height:1.7;letter-spacing:.7px}
+.preview{display:none}button:focus-visible{outline:3px solid #e67b36;outline-offset:3px}
+@media(max-width:950px){
+.preview{display:flex;position:sticky;bottom:8px;align-items:center;justify-content:space-between;text-align:left;width:100%;gap:10px;background:#112d55;color:white;padding:12px 14px;margin:14px 0 0;border:0;box-shadow:0 4px 15px #10204030}
+.preview span{font-size:12px;color:#b8f6e7}.preview b{overflow-wrap:anywhere;font-size:17px}
+article{min-width:0}.hero{padding-top:16px}.hero p{display:none}}
+@media(max-width:720px){.hero{padding-bottom:42px}.hero svg{height:64px}h1{font-size:24px;max-width:85%}}
+
+a{color:#184cb6;text-underline-offset:3px} .guide{background:white;padding:clamp(16px,3vw,32px);border-radius:20px;margin-top:22px}
+.guide a,footer a{display:inline-block;padding:10px 4px;font-weight:600}
+.guide p,.guide li{font-size:16px;color:#344963;line-height:1.7}
+.guide h2{margin:16px 0 8px;font-size:22px}.guide h2:first-child{margin-top:0}
+summary{padding:14px 0;font-weight:600;cursor:pointer}details{border-bottom:1px solid #dbe5ed}
+.links{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:9px}
+.links a{background:#eef4ff;border-radius:12px;padding:16px;text-decoration:none}.links a:hover{text-decoration:underline}
+.read{max-width:760px;margin:0 auto 30px}.read h1{font-size:clamp(26px,4vw,36px);margin:16px 0 22px}
+#stats[hidden],#prefs[hidden]{display:none}
+header select{width:auto;max-width:42%;margin:0 0 0 auto;font-size:15px;min-height:44px;padding:7px}header{font-size:clamp(16px,4vw,21px)}nav button{min-width:0;overflow-wrap:anywhere}nav{grid-template-columns:repeat(3,minmax(0,1fr))}article,aside,label{min-width:0}#offline{font-size:13px;color:#176451}aside button[hidden]{display:none}@media(min-width:980px){nav{grid-template-columns:repeat(6,1fr)}}@media(max-width:420px){nav svg{display:block;margin:auto}header svg{width:27px;margin-right:4px}}.fbbar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;width:min(1080px,93%);margin:18px auto;padding:16px 20px;background:#e2ebff;border-radius:16px;color:#16396f}.fbbar button,#fb button{padding:12px 16px}.fbbar button,#fb .next{background:#2156cf;color:white}#fb{width:min(92%,480px);max-height:90dvh;overflow:auto;border:0;border-radius:20px;padding:22px;color:#12294a}#fb::backdrop{background:#10244899}#fb label{margin:14px 0}#fb textarea{font:16px system-ui;min-height:105px;border:1px solid #aebdd4;border-radius:10px;padding:10px;margin-top:6px;resize:vertical;width:100%}#fb p{margin:10px 0}#fb .warning{background:#fff3dc;color:#734111;padding:10px;border-radius:10px}#fb a{display:block;margin-top:14px}#fb output{display:block;font-size:14px}#fb .row{display:flex;flex-wrap:wrap;gap:8px}.placement:not([hidden]){display:grid;place-items:center;text-align:center;border:1px dashed #8b9cab;border-radius:12px;color:#455a73;background:#f9fbff;margin:32px auto;height:104px;max-width:728px;font:600 14px system-ui;pointer-events:none}</style></head><body><header><svg width="36" height="36" viewBox="0 0 36 36"><rect width="36" height="36" rx="11" fill="#2357d9"/><circle cx="24" cy="11" r="5" fill="#ff9679"/><path d="M5 27L16 10 27 27H21L16 19 11 27Z" fill="white"/></svg><b>JapanLife <span>Tools</span></b><select aria-label="Bahasa / Language / Ngôn ngữ" id="language"><option value="index.html" >Indonesia</option><option value="index-en.html" selected>English</option><option value="index-vi.html" >Tiếng Việt</option></select></header><div id="stats" class="guide read" hidden><b>Allow visit statistics?</b><p>Google Analytics uses cookies to count visits. Your choice is saved. All tools work if you decline. <a href="privasi-en.html">Privacy</a></p><button data-answer="no" style="padding:12px">Decline</button> <button data-answer="yes" style="padding:12px">Allow</button></div>
+<main><div class="hero"><small>MONEY IN JAPAN</small><h1>Plan your pay in Japan.</h1><p>Calculate pay, overtime, savings, living costs, car expenses and exchange rates.</p><svg viewBox="0 0 450 200" aria-hidden="true"><circle cx="319" cy="87" r="57" fill="#ff997d"/><path fill="#527bc4" d="M0 200Q140 178 224 48Q305 162 450 178V200"/><path fill="#eaf6ff" d="M158 126Q198 88 224 48Q250 84 290 115L251 98 258 114 222 91 194 114 198 100Z"/><path fill="#315da5" d="M0 200Q102 155 199 173T450 125V200"/><path fill="#163765" d="M88 200Q255 138 450 172V200M355 185V113H363V185M396 185V113H404V185M337 104Q380 113 421 104L416 114H342ZM345 124H413V130H345Z"/></svg></div><nav aria-label="Choose calculator"></nav><div id="panels"></div><div class="guide"><h2>From payslip to monthly budget</h2><p>Suppose you take home ¥192,000. With rent of ¥60,000 and other costs of ¥72,000, you have ¥60,000 left. What if a cheaper home means a longer commute?</p><p>A ¥15,000 rent cut with ¥9,000 extra travel saves ¥6,000 a month. A ¥120,000 move would take 20 months to pay for itself. Compare that with the time left on your contract.</p></div><div hidden class="placement" data-position="budget"></div><div class="guide"><h2>When overtime drops</h2><p>Try two budgets with the same expenses. Compare take-home pay in a typical month with a month when you worked fewer extra shifts.</p><p>With ¥132,000 in expenses, pay of ¥192,000 leaves ¥60,000. Pay of ¥172,000 leaves ¥40,000. Saving the full balance without interest means reaching an extra ¥800,000 takes 20 months instead of 14.</p></div><div hidden class="placement" data-position="overtime"></div><div class="guide"><h2>Guides</h2><div class="links"><a href="gaji-en.html">Take-home pay in Japan →</a><a href="potongan-en.html">Reading payslip deductions →</a><a href="biaya-hidup-jepang-en.html">Compare living costs in Japan →</a><a href="target-en.html">Saving IDR 500 million in five years →</a></div><p>Replace sample values with your own. Use zero for missing items. Copy net pay into Budget, then transfer the balance to Savings. Copy again after edits. Sharing sends only the site link.</p><a rel="noreferrer" target="_blank" href="https://wa.me/?text=https%3A%2F%2Fjapanlifetools.github.io%2F">WhatsApp ↗</a> · <a rel="noreferrer" target="_blank" href="https://social-plugins.line.me/lineit/share?url=https%3A%2F%2Fjapanlifetools.github.io%2F">LINE ↗</a></div></main><div class="fbbar"><b>What could we improve?</b><button id="give" aria-haspopup="dialog">Give feedback ↗</button></div>
+<dialog id="fb" aria-labelledby="fbname"><h2 id="fbname">Give feedback</h2><p class="warning">Feedback and your GitHub username will be public. Omit pay, phone numbers, email and personal details. Calculator entries are excluded.</p>
+<label>Feedback type<select id="kind"><option>Feature request</option><option>Bug report</option><option>Translation correction</option><option>Other feedback</option></select></label><label>Your message<textarea id="words" maxlength="350" placeholder="Example, please add Vietnamese dong."></textarea></label>
+<p>Continuing opens GitHub with this text. Sign in, review the draft and click Create to submit.</p><div class="row"><button id="closefb">Close</button><button class="next">Continue to GitHub ↗</button></div>
+<output aria-live="polite"></output><a href="https://github.com/japanlifetools/japanlifetools.github.io/issues" target="_blank" rel="noreferrer">See public feedback ↗</a></dialog>
+<script>
+(()=>{
+ const d=document.querySelector('#fb'),msg=d.querySelector('textarea'),status=d.querySelector('output')
+ document.querySelector('#give').onclick=()=>{status.textContent='';d.showModal()}
+ d.querySelector('#closefb').onclick=()=>d.close()
+ d.querySelector('.next').onclick=()=>{
+ const body=msg.value.trim()
+ if(!body){status.textContent='Enter a message first.';msg.focus();return}
+ if(!navigator.onLine){status.textContent='Connect to the internet to use GitHub.';return}
+ const url=new URL('https://github.com/japanlifetools/japanlifetools.github.io/issues/new')
+ url.searchParams.set('title','['+d.querySelector('select').value+'] '+Array.from(body.replace(/\s+/g,' ')).slice(0,65).join(''))
+ url.searchParams.set('body',body)
+ window.open(url.href,'_blank','noopener,noreferrer')
+ status.textContent='Draft opened in a new tab. Finish submitting on GitHub.'
+ }
+})()
+</script><footer>JapanLife Tools · 3.2 · <span id="offline"></span><br><a href="tentang-en.html">About us</a> · <a href="privasi-en.html">Privacy</a><br><button id="prefs" hidden style="padding:10px">Analytics settings</button></footer><script>const picker=document.querySelector('#language')
+picker.onchange=()=>{try{localStorage.setItem('jl-page',picker.value.replace(/^[^.]+?(?=(-en|-vi)?[.]html$)/,'index'))}catch{};location.href=picker.value+location.search.replace('?launch=1','')+location.hash}
+if(location.search==='?launch=1'){try{const u=localStorage.getItem('jl-page');if(['index-en.html','index-vi.html'].includes(u)&&!location.pathname.endsWith(u))location.replace(u)}catch{}}
+if('serviceWorker' in navigator && location.protocol!=='file:')navigator.serviceWorker.register('./sw.js').then(()=>navigator.serviceWorker.ready).then(()=>document.querySelector('#offline').textContent='Offline ready').catch(()=>{})
+
+const yen=n=>'¥'+Math.round(n).toLocaleString('ja-JP');const rp=n=>'Rp '+Math.round(n).toLocaleString('id-ID');
+const tools=[
+{tab:'Pay',title:'Take-home pay',desc:'Enter your payslip amounts without grouping separators. Enter 0 for missing items. No automatic tax estimate.',fields:[['Base pay (¥)',230000],['Overtime and allowances (¥)',10000],['Income tax (¥)',5000],['Resident tax (¥)',8000],['Insurance and pension (¥)',35000],['Other deductions (¥)',0]],calc:([a,b,c,d,e,f])=>['Estimated take-home pay',yen(a+b-c-d-e-f),'Total deductions: '+yen(c+d+e+f)]},
+{tab:'Savings',title:'Savings goal',desc:'Assumes no interest or investment returns.',fields:[['Target (¥)',1000000],['Saved so far (¥)',200000],['Monthly deposit (¥)',50000]],calc:([a,b,c])=>['Time to goal',a<=b?'Goal reached':c===0?'No monthly deposit':Math.ceil((a-b)/c)+' months','Still needed: '+yen(Math.max(0,a-b))]},
+{tab:'Budget',title:'Living costs',desc:'Enter your monthly expenses.',fields:[['Net pay (¥)',190000],['Rent (¥)',60000],['Food (¥)',30000],['Utilities (¥)',12000],['Transport (¥)',10000],['Phone and internet (¥)',5000],['Other costs (¥)',15000]],calc:([a,...b])=>['Monthly balance',yen(a-b.reduce((s,n)=>s+n,0)),'Expenses: '+yen(b.reduce((s,n)=>s+n,0))]},
+{tab:'Car',title:'Monthly car costs',desc:'Include annual tax, inspection and maintenance in other yearly costs.',fields:[['Distance per month (km)',600],['Fuel economy (km/L)',20],['Petrol price (¥/L)',175],['Monthly parking (¥)',10000],['Monthly insurance (¥)',7000],['Other annual costs (¥)',60000],['Monthly loan payment (¥)',0]],calc:([a,b,c,d,e,f,g])=>b<=0?['Check input','Fuel economy must exceed 0','']:['Monthly car costs',yen(a/b*c+d+e+f/12+g),'Fuel: '+yen(a/b*c)+' · Annual: '+yen((a/b*c+d+e+f/12+g)*12)]},
+{tab:'FX',title:'Yen to Indonesian rupiah',desc:'Enter your own rate. The example is not live.',fields:[['Yen amount',50000],['IDR per yen',105]],calc:([a,b])=>['Amount in rupiah',b>0?rp(a*b):'Rate must exceed 0','Fees and exchange spreads excluded.']}
+];
+
+tools.splice(1,0,{tab:'Overtime',title:'Overtime pay',desc:'Use the hourly rate including the overtime premium from your payslip.',fields:[['Overtime rate (¥/h)',1500],['Whole hours',8],['Extra minutes (0–59)',30]],calc:([a,b,c])=>['Gross pay',yen(a*(b+c/60)),b+' h '+c+' min · '+yen(a)+'/h']})
+const icons=['M3 6h18v14H3z M3 6l13-4v4 M21 11h-6v4h6','M12 3a9 9 0 1 0 .01 0 M12 7v5l4 2','M3 10l9-8 9 8v11H3z M9 21v-8h6v8','M3 16V9h18v7z M6 6h12 M9 3h6 M6 19h12','M3 17v-6l3-7h12l3 7v6H3z M3 11h18 M6 17v3 M18 17v3 M6 14h2 M16 14h2','M3 7h18l-4-4 M21 17H3l4 4']
+function plan(i,v){
+ const [a,b]=v
+ if(i===0||i===3){
+ const total=i===0?a+b:a, cost=v.slice(i===0?2:1).reduce((x,y)=>x+y,0)
+ const left=Math.round(total-cost)
+ return {left,percent:total?100*Math.max(total-cost,0)/total:null}
+ }
+ if(i===2)return {percent:a?Math.min(100,100*b/a):100}
+ return {}
+}
+const jp=['基本給など','残業手当・各種手当','所得税','住民税','社会保険料・年金','その他の控除']
+const nav=document.querySelector('nav'),panels=document.querySelector('#panels')
+tools.forEach((t,i)=>{
+let btn=document.createElement('button'),el=document.createElement('section')
+btn.innerHTML=`<svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="${icons[i]}"/></svg>${t.tab}`
+nav.append(btn);panels.append(el)
+el.innerHTML=`<article><h2>${t.title}</h2><p>${t.desc}</p><form><div class="fields">${t.fields.map(([n,v],j)=>`<label>${n}${i===0?"<small>"+jp[j]+"</small>":""}<input required type="number" inputmode="decimal" min="0" max="${i===1&&j===2?59:999999999999}" step="${i===1&&j>0?1:'any'}" value="${v}"></label>`).join('')}</div><button type="reset">Reset examples</button></form></article><aside aria-live="polite"><small>RESULT · ${t.tab.toUpperCase()}</small><div></div><strong></strong><p></p></aside>`
+let form=el.querySelector('form')
+const card=el.querySelector('aside'),info=document.createElement('output'),go=document.createElement('button'),notice=document.createElement('div')
+card.append(info,go);go.hidden=true
+notice.className='notice';notice.hidden=true;form.before(notice)
+
+const fields=[...form.querySelectorAll('input')]
+const untouched=new Set(fields)
+const summary=document.createElement('button')
+summary.className='preview';summary.type='button'
+summary.innerHTML='<span></span><b></b>'
+el.querySelector('article').append(summary)
+card.tabIndex=-1
+summary.onclick=()=>{card.focus({preventScroll:true});card.scrollIntoView({block:'center'})}
+fields.forEach((x,j)=>{
+ const hint=document.createElement('span');hint.className='hint';x.after(hint)
+ x.onfocus=()=>{if(untouched.has(x))x.select()}
+ x.onchange=()=>{untouched.delete(x);update()}
+})
+function update(){
+const count=untouched.size
+const state=count===fields.length?'Examples':count?count+' sample fields':'Result'
+card.querySelector('small').textContent=t.tab.toUpperCase()+' · '+state
+fields.forEach((x,j)=>{
+ const n=x.valueAsNumber
+ const money=t.fields[j][0].includes('¥')||(i===5&&j===0)
+ x.nextElementSibling.textContent=!x.validity.valid?(x.validity.rangeUnderflow?'Enter zero or more.':i===1&&j===2?'Enter 0–59 minutes.':i===1&&j===1?'Use whole hours.':'Enter a valid number.'):(untouched.has(x)?'Example · ':'')+(money?yen(n):n.toLocaleString('id-ID',{maximumFractionDigits:6}))
+})
+
+go.hidden=true;info.replaceChildren()
+if(form.checkValidity()){
+ const data=plan(i,[...form.querySelectorAll('input')].map(x=>x.valueAsNumber))
+ if(data.percent!=null){
+ const bar=document.createElement('progress')
+ bar.max=100;bar.value=data.percent
+ const label=['Net share','','Goal progress','Share left'][i]
+ bar.setAttribute('aria-label',label)
+ info.append(label+' · '+Number(data.percent.toFixed(1)).toLocaleString('id-ID')+'%',bar)
+ }
+ if(data.left<0)info.textContent='Shortfall '+yen(-data.left)+'. Review expenses or deductions.'
+ if(data.left>0&&data.left<=999999999999){
+ go.hidden=false
+ go.textContent=i===0?'Use in budget →':'Save the entire balance →'
+ go.onclick=()=>{
+ const dest=i===0?3:2, target=panels.children[dest], field=target.querySelectorAll('input')[i===0?0:2]
+ field.value=data.left;field.dispatchEvent(new Event('input',{bubbles:true}))
+ const note=target.querySelector('.notice')
+ note.textContent=yen(data.left)+' copied from '+t.tab+'. Edit manually to update.'
+ note.hidden=false;nav.children[dest].click();nav.scrollIntoView({block:'start'})
+ }
+ }
+}
+let r=form.checkValidity()?t.calc([...form.querySelectorAll('input')].map(x=>x.valueAsNumber)):['Check inputs','—','Fill in every field.']
+summary.firstChild.textContent=state+' · View result ↑'
+summary.lastChild.textContent=r[1]
+el.querySelectorAll('aside div, strong, aside p').forEach((e,j)=>e.textContent=r[j])}
+form.oninput=e=>{untouched.delete(e.target);notice.hidden=true;update()};form.onreset=()=>{fields.forEach(x=>untouched.add(x));notice.hidden=true;setTimeout(update)};form.onsubmit=e=>e.preventDefault();update()
+btn.onclick=()=>{[...nav.children].forEach((b,j)=>{b.setAttribute('aria-pressed',i===j);panels.children[j].hidden=i!==j})}
+})
+const start=Number(location.hash.match(/^#alat-([0-5])$/)?.[1]||0)
+nav.children[start].click()
+const rent={asrama:25000,bersama:40000,sendiri:60000}[new URLSearchParams(location.search).get('contoh')]
+if(start===3 && Number.isFinite(rent)){
+ const area=panels.children[3]
+ const numbers=[192000,rent,30000,12000,10000,5000,15000]
+ area.querySelectorAll('input').forEach((field,i)=>{
+ field.defaultValue=numbers[i];field.value=numbers[i]
+ })
+ area.querySelector('form').reset()
+ const intro=area.querySelector('article p')
+ intro.textContent='Guide example. Adjust income and expenses.'
+}
+if(location.hash.startsWith('#alat-'))nav.scrollIntoView()</script><script defer src="statistik.js"></script><script>
+if(location.protocol==='file:' && location.hash==='#preview'){
+ document.querySelectorAll('.placement').forEach((el,i)=>{
+ el.textContent='Ad preview '+(i+1)+' · ('+el.dataset.position+')'
+ el.hidden=false
+ })
+}
+</script></body></html>
