@@ -31,7 +31,20 @@ summary{padding:14px 0;font-weight:600;cursor:pointer}details{border-bottom:1px 
 .links a{background:#eef4ff;border-radius:12px;padding:16px;text-decoration:none}.links a:hover{text-decoration:underline}
 .read{max-width:760px;margin:0 auto 30px}.read h1{font-size:clamp(26px,4vw,36px);margin:16px 0 22px}
 #stats[hidden],#prefs[hidden]{display:none}
-header select{width:auto;max-width:42%;margin:0 0 0 auto;font-size:15px;min-height:44px;padding:7px}header{font-size:clamp(16px,4vw,21px)}nav button{min-width:0;overflow-wrap:anywhere}nav{grid-template-columns:repeat(3,minmax(0,1fr))}article,aside,label{min-width:0}#offline{font-size:13px;color:#176451}aside button[hidden]{display:none}@media(min-width:980px){nav{grid-template-columns:repeat(6,1fr)}}@media(max-width:420px){nav svg{display:block;margin:auto}header svg{width:27px;margin-right:4px}}.fbbar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;width:min(1080px,93%);margin:18px auto;padding:16px 20px;background:#e2ebff;border-radius:16px;color:#16396f}.fbbar button,#fb button{padding:12px 16px}.fbbar button,#fb .next{background:#2156cf;color:white}#fb{width:min(92%,480px);max-height:90dvh;overflow:auto;border:0;border-radius:20px;padding:22px;color:#12294a}#fb::backdrop{background:#10244899}#fb label{margin:14px 0}#fb textarea{font:16px system-ui;min-height:105px;border:1px solid #aebdd4;border-radius:10px;padding:10px;margin-top:6px;resize:vertical;width:100%}#fb p{margin:10px 0}#fb .warning{background:#fff3dc;color:#734111;padding:10px;border-radius:10px}#fb a{display:block;margin-top:14px}#fb output{display:block;font-size:14px}#fb .row{display:flex;flex-wrap:wrap;gap:8px}.placement:not([hidden]){display:grid;place-items:center;text-align:center;border:1px dashed #8b9cab;border-radius:12px;color:#455a73;background:#f9fbff;margin:32px auto;height:104px;max-width:728px;font:600 14px system-ui;pointer-events:none}</style></head><body><header><svg width="36" height="36" viewBox="0 0 36 36"><rect width="36" height="36" rx="11" fill="#2357d9"/><circle cx="24" cy="11" r="5" fill="#ff9679"/><path d="M5 27L16 10 27 27H21L16 19 11 27Z" fill="white"/></svg><b>JapanLife <span>Tools</span></b><select aria-label="Bahasa / Language / Ngôn ngữ" id="language"><option value="index.html" >Indonesia</option><option value="index-en.html" >English</option><option value="index-vi.html" selected>Tiếng Việt</option></select></header><div id="stats" class="guide read" hidden><b>Cho phép thống kê?</b><p>Google Analytics dùng cookie để đếm lượt xem. Lựa chọn được lưu. Mọi công cụ vẫn dùng được nếu từ chối. <a href="privasi-vi.html">Quyền riêng tư</a></p><button data-answer="no" style="padding:12px">Từ chối</button> <button data-answer="yes" style="padding:12px">Cho phép</button></div>
+header select{width:auto;max-width:42%;margin:0 0 0 auto;font-size:15px;min-height:44px;padding:7px}header{font-size:clamp(16px,4vw,21px)}nav button{min-width:0;overflow-wrap:anywhere}nav{grid-template-columns:repeat(3,minmax(0,1fr))}article,aside,label{min-width:0}#offline{font-size:13px;color:#176451}aside button[hidden]{display:none}@media(min-width:980px){nav{grid-template-columns:repeat(6,1fr)}}@media(max-width:420px){nav svg{display:block;margin:auto}header svg{width:27px;margin-right:4px}}.fbbar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;width:min(1080px,93%);margin:18px auto;padding:16px 20px;background:#e2ebff;border-radius:16px;color:#16396f}.fbbar button,#fb button{padding:12px 16px}.fbbar button,#fb .next{background:#2156cf;color:white}#fb{width:min(92%,480px);max-height:90dvh;overflow:auto;border:0;border-radius:20px;padding:22px;color:#12294a}#fb::backdrop{background:#10244899}#fb label{margin:14px 0}#fb textarea{font:16px system-ui;min-height:105px;border:1px solid #aebdd4;border-radius:10px;padding:10px;margin-top:6px;resize:vertical;width:100%}#fb p{margin:10px 0}#fb .warning{background:#fff3dc;color:#734111;padding:10px;border-radius:10px}#fb a{display:block;margin-top:14px}#fb output{display:block;font-size:14px}#fb .row{display:flex;flex-wrap:wrap;gap:8px}.placement:not([hidden]){display:grid;place-items:center;text-align:center;border:1px dashed #8b9cab;border-radius:12px;color:#455a73;background:#f9fbff;margin:32px auto;height:104px;max-width:728px;font:600 14px system-ui;pointer-events:none}
+html{scroll-padding-bottom:calc(var(--consent,0px) + 12px)}
+body{padding-bottom:var(--consent,0px)}
+#stats:not([hidden]){display:flex;align-items:center;gap:14px;position:fixed;z-index:1000;bottom:calc(8px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);width:min(720px,calc(100% - 20px));background:#fff;color:#142944;border:1px solid #c8d8ec;box-shadow:0 6px 32px #12294a30;border-radius:17px;padding:12px 15px;max-height:55vh;overflow:auto}
+#stats p{font:14px/1.4 system-ui;margin:0;color:#28405f;flex:1}
+#stats a{font-weight:600;color:#194db9}
+#stats .choices{display:flex;gap:8px}
+#stats button{background:#edf3ff;color:#163f99;border:1px solid #a8bfe7;font:600 15px system-ui;padding:8px 13px;min-height:44px;flex:1;white-space:nowrap}
+#stats button:hover{background:#dceaff}
+#stats button:focus-visible{outline:3px solid #2156cf}
+.preview{bottom:calc(8px + var(--consent,0px))}
+@media(max-width:620px){#stats:not([hidden]){display:block;padding:10px 13px}#stats p{font-size:13px;margin-bottom:8px}}
+@media(max-height:480px){#stats:not([hidden]){position:static;transform:none;margin:8px auto;max-height:none}}
+</style></head><body><header><svg width="36" height="36" viewBox="0 0 36 36"><rect width="36" height="36" rx="11" fill="#2357d9"/><circle cx="24" cy="11" r="5" fill="#ff9679"/><path d="M5 27L16 10 27 27H21L16 19 11 27Z" fill="white"/></svg><b>JapanLife <span>Tools</span></b><select aria-label="Bahasa / Language / Ngôn ngữ" id="language"><option value="index.html" >Indonesia</option><option value="index-en.html" >English</option><option value="index-vi.html" selected>Tiếng Việt</option></select></header><div id="stats" hidden role="region" aria-label="Tùy chọn riêng tư"><p>Cho phép cookie Google Analytics để đếm lượt truy cập? Bạn vẫn dùng được mọi tính năng nếu từ chối. <a href="privasi-vi.html">Quyền riêng tư</a></p><div class="choices"><button data-answer="no">Từ chối</button> <button data-answer="yes">Cho phép</button></div></div>
 <main><div class="hero"><small>TÀI CHÍNH TẠI NHẬT</small><h1>Quản lý lương tại Nhật.</h1><p>Tính lương, tăng ca, tiết kiệm, sinh hoạt, ô tô và tỷ giá.</p><svg viewBox="0 0 450 200" aria-hidden="true"><circle cx="319" cy="87" r="57" fill="#ff997d"/><path fill="#527bc4" d="M0 200Q140 178 224 48Q305 162 450 178V200"/><path fill="#eaf6ff" d="M158 126Q198 88 224 48Q250 84 290 115L251 98 258 114 222 91 194 114 198 100Z"/><path fill="#315da5" d="M0 200Q102 155 199 173T450 125V200"/><path fill="#163765" d="M88 200Q255 138 450 172V200M355 185V113H363V185M396 185V113H404V185M337 104Q380 113 421 104L416 114H342ZM345 124H413V130H345Z"/></svg></div><nav aria-label="Chọn công cụ"></nav><div id="panels"></div><div class="guide"><h2>Từ phiếu lương đến ngân sách tháng</h2><p>Giả sử bạn thực nhận 192.000 yên. Trừ 60.000 tiền thuê và 72.000 chi phí khác, bạn còn 60.000 yên. Nếu nhà rẻ hơn nhưng xa chỗ làm hơn thì sao?</p><p>Nếu tiền thuê giảm 15.000 yên nhưng đi lại tăng 9.000 yên, bạn tiết kiệm 6.000 yên mỗi tháng. Cần 20 tháng để bù 120.000 yên chuyển nhà. Hãy so với thời hạn hợp đồng còn lại.</p></div><div hidden class="placement" data-position="budget"></div><div class="guide"><h2>Khi giờ tăng ca giảm</h2><p>Thử hai ngân sách với cùng mức chi tiêu. So sánh lương thực nhận tháng bình thường với tháng ít tăng ca.</p><p>Chi 132.000 yên thì lương 192.000 còn 60.000 yên, còn lương 172.000 chỉ dư 40.000 yên. Nếu để dành toàn bộ số dư và không tính lãi, thời gian tích lũy thêm 800.000 yên tăng từ 14 lên 20 tháng.</p></div><div hidden class="placement" data-position="overtime"></div><div class="guide"><h2>Hướng dẫn</h2><div class="links"><a href="gaji-vi.html">Lương thực nhận ở Nhật →</a><a href="potongan-vi.html">Các khoản khấu trừ trên phiếu lương →</a><a href="biaya-hidup-jepang-vi.html">So sánh chi phí sống ở Nhật →</a><a href="target-vi.html">Tiết kiệm 500 triệu rupiah trong 5 năm →</a></div><p>Thay số ví dụ, nhập 0 nếu không có. Chuyển lương sang Chi tiêu rồi chuyển số dư sang Tiết kiệm. Sao chép lại sau khi chỉnh sửa. Chia sẻ chỉ gửi liên kết.</p><a rel="noreferrer" target="_blank" href="https://wa.me/?text=https%3A%2F%2Fjapanlifetools.github.io%2F">WhatsApp ↗</a> · <a rel="noreferrer" target="_blank" href="https://social-plugins.line.me/lineit/share?url=https%3A%2F%2Fjapanlifetools.github.io%2F">LINE ↗</a></div></main><div class="fbbar"><b>Bạn muốn cải thiện điều gì?</b><button id="give" aria-haspopup="dialog">Góp ý ↗</button></div>
 <dialog id="fb" aria-labelledby="fbname"><h2 id="fbname">Góp ý</h2><p class="warning">Nội dung và tên tài khoản GitHub sẽ hiển thị công khai. Không ghi lương, số điện thoại, email hay thông tin cá nhân. Dữ liệu máy tính không được đính kèm.</p>
 <label>Loại phản hồi<select id="kind"><option>Đề xuất tính năng</option><option>Báo lỗi</option><option>Sửa bản dịch</option><option>Góp ý khác</option></select></label><label>Nội dung<textarea id="words" maxlength="350" placeholder="Ví dụ, vui lòng thêm đồng Việt Nam."></textarea></label>
@@ -53,18 +66,27 @@ header select{width:auto;max-width:42%;margin:0 0 0 auto;font-size:15px;min-heig
  status.textContent='Đã mở bản nháp trong tab mới. Hoàn tất gửi trên GitHub.'
  }
 })()
-</script><footer>JapanLife Tools · 3.2 · <span id="offline"></span><br><a href="tentang-vi.html">Giới thiệu</a> · <a href="privasi-vi.html">Quyền riêng tư</a><br><button id="prefs" hidden style="padding:10px">Cài đặt thống kê</button></footer><script>const picker=document.querySelector('#language')
-picker.onchange=()=>{try{localStorage.setItem('jl-page',picker.value.replace(/^[^.]+?(?=(-en|-vi)?[.]html$)/,'index'))}catch{};location.href=picker.value+location.search.replace('?launch=1','')+location.hash}
+</script><footer>JapanLife Tools · 3.2.2 · <span id="offline"></span><br><a href="tentang-vi.html">Giới thiệu</a> · <a href="privasi-vi.html">Quyền riêng tư</a><br><button id="prefs" hidden style="padding:10px">Cài đặt thống kê</button></footer><script>const picker=document.querySelector('#language')
+picker.onchange=()=>{try{localStorage.setItem('jl-page',picker.value.replace(/^[^.]+?(?=(-en|-vi)?[.]html$)/,'index'))}catch{};location.href=picker.value+location.search.replace('?launch=1','')+'#alat-'+[...nav.children].findIndex(b=>b.getAttribute('aria-pressed')==='true')}
 if(location.search==='?launch=1'){try{const u=localStorage.getItem('jl-page');if(['index-en.html','index-vi.html'].includes(u)&&!location.pathname.endsWith(u))location.replace(u)}catch{}}
 if('serviceWorker' in navigator && location.protocol!=='file:')navigator.serviceWorker.register('./sw.js').then(()=>navigator.serviceWorker.ready).then(()=>document.querySelector('#offline').textContent='Dùng được ngoại tuyến').catch(()=>{})
 
 const yen=n=>'¥'+Math.round(n).toLocaleString('ja-JP');const rp=n=>'Rp '+Math.round(n).toLocaleString('id-ID');
+const fxRates={IDR:105,USD:0.0065,VND:170}
+const initialFX='VND'
+let fx=initialFX
+const fxLocale=['id-ID','en-US','vi-VN'][Object.keys(fxRates).indexOf(initialFX)]
+const fxLabel=()=>fx+' cho 1 yên'
+function convert([amount,rate]){
+const value=rate>0?new Intl.NumberFormat(fxLocale,{style:'currency',currency:fx,currencyDisplay:'code',minimumFractionDigits:fx==='USD'?2:0,maximumFractionDigits:fx==='USD'?2:0}).format(amount*rate):'Nhập tỷ giá lớn hơn 0'
+return ['JPY → '+fx,value,'Chưa tính phí chuyển tiền.']
+}
 const tools=[
 {tab:'Lương',title:'Lương thực nhận',desc:'Nhập số trên phiếu lương, không dùng dấu phân cách hàng nghìn. Điền 0 nếu không có. Không tự tính thuế.',fields:[['Lương cơ bản (¥)',230000],['Tăng ca và phụ cấp (¥)',10000],['Thuế thu nhập (¥)',5000],['Thuế cư trú (¥)',8000],['Bảo hiểm và hưu trí (¥)',35000],['Khấu trừ khác (¥)',0]],calc:([a,b,c,d,e,f])=>['Lương thực nhận dự kiến',yen(a+b-c-d-e-f),'Tổng khấu trừ: '+yen(c+d+e+f)]},
 {tab:'Tiết kiệm',title:'Mục tiêu tiết kiệm',desc:'Không tính lãi hoặc lợi nhuận đầu tư.',fields:[['Mục tiêu (¥)',1000000],['Đã tiết kiệm (¥)',200000],['Tiết kiệm mỗi tháng (¥)',50000]],calc:([a,b,c])=>['Thời gian cần thiết',a<=b?'Đã đạt mục tiêu':c===0?'Chưa gửi hàng tháng':Math.ceil((a-b)/c)+' tháng','Còn thiếu: '+yen(Math.max(0,a-b))]},
 {tab:'Chi tiêu',title:'Chi phí sinh hoạt',desc:'Nhập chi phí hàng tháng.',fields:[['Lương thực nhận (¥)',190000],['Tiền nhà (¥)',60000],['Ăn uống (¥)',30000],['Điện, nước, ga (¥)',12000],['Đi lại (¥)',10000],['Mạng và điện thoại (¥)',5000],['Chi khác (¥)',15000]],calc:([a,...b])=>['Số dư mỗi tháng',yen(a-b.reduce((s,n)=>s+n,0)),'Tổng chi: '+yen(b.reduce((s,n)=>s+n,0))]},
 {tab:'Ô tô',title:'Chi phí ô tô',desc:'Gộp thuế, đăng kiểm và bảo dưỡng vào chi phí khác hàng năm.',fields:[['Quãng đường mỗi tháng (km)',600],['Hiệu suất nhiên liệu (km/L)',20],['Giá xăng (¥/L)',175],['Đỗ xe mỗi tháng (¥)',10000],['Bảo hiểm mỗi tháng (¥)',7000],['Chi phí khác mỗi năm (¥)',60000],['Trả góp mỗi tháng (¥)',0]],calc:([a,b,c,d,e,f,g])=>b<=0?['Kiểm tra','Hiệu suất phải lớn hơn 0','']:['Chi phí mỗi tháng',yen(a/b*c+d+e+f/12+g),'Xăng: '+yen(a/b*c)+' · Mỗi năm: '+yen((a/b*c+d+e+f/12+g)*12)]},
-{tab:'Tỷ giá',title:'Yên sang rupiah Indonesia',desc:'Nhập tỷ giá của bạn. Ví dụ không cập nhật trực tiếp.',fields:[['Số yên',50000],['IDR mỗi yên',105]],calc:([a,b])=>['Số rupiah',b>0?rp(a*b):'Tỷ giá phải lớn hơn 0','Chưa tính phí và chênh lệch tỷ giá.']}
+{tab:'Tỷ giá',title:'Quy đổi yên Nhật',desc:'Tỷ giá chỉ là ví dụ. Nhập số tiền nhận được cho 1 yên theo tỷ giá của dịch vụ chuyển tiền.',fields:[['Số yên',50000],[fxLabel(),fxRates[fx]]],calc:convert}
 ];
 
 tools.splice(1,0,{tab:'Tăng ca',title:'Tiền tăng ca',desc:'Dùng mức lương giờ đã bao gồm phụ cấp tăng ca trên phiếu lương.',fields:[['Lương tăng ca (¥/h)',1500],['Số giờ nguyên',8],['Phút lẻ (0–59)',30]],calc:([a,b,c])=>['Trước khấu trừ',yen(a*(b+c/60)),b+' giờ '+c+' phút · '+yen(a)+'/giờ']})
@@ -93,6 +115,20 @@ notice.className='notice';notice.hidden=true;form.before(notice)
 
 const fields=[...form.querySelectorAll('input')]
 const untouched=new Set(fields)
+if(i===5){
+ const label=document.createElement('label'),pick=document.createElement('select')
+ label.textContent='Tiền tệ đích'
+ Object.keys(fxRates).forEach(c=>pick.add(new Option(c+' · '+new Intl.DisplayNames([fxLocale],{type:'currency'}).of(c),c,c===initialFX,c===initialFX)))
+ label.append(pick);form.prepend(label);label.style.marginBottom='16px'
+ pick.onchange=()=>{
+ fx=pick.value
+ fields[1].parentElement.firstChild.textContent=fxLabel()
+ fields[1].value=fxRates[fx]
+ untouched.add(fields[1])
+ update()
+ }
+ form.addEventListener('reset',()=>{fx=initialFX;fields[1].parentElement.firstChild.textContent=fxLabel()})
+}
 const summary=document.createElement('button')
 summary.className='preview';summary.type='button'
 summary.innerHTML='<span></span><b></b>'
@@ -111,7 +147,7 @@ card.querySelector('small').textContent=t.tab.toUpperCase()+' · '+state
 fields.forEach((x,j)=>{
  const n=x.valueAsNumber
  const money=t.fields[j][0].includes('¥')||(i===5&&j===0)
- x.nextElementSibling.textContent=!x.validity.valid?(x.validity.rangeUnderflow?'Nhập số không âm.':i===1&&j===2?'Nhập 0–59 phút.':i===1&&j===1?'Nhập giờ nguyên.':'Nhập số hợp lệ.'):(untouched.has(x)?'Ví dụ · ':'')+(money?yen(n):n.toLocaleString('id-ID',{maximumFractionDigits:6}))
+ x.nextElementSibling.textContent=!x.validity.valid?(x.validity.rangeUnderflow?'Nhập số không âm.':i===1&&j===2?'Nhập 0–59 phút.':i===1&&j===1?'Nhập giờ nguyên.':'Nhập số hợp lệ.'):(untouched.has(x)?'Ví dụ · ':'')+(money?yen(n):n.toLocaleString(fxLocale,{maximumFractionDigits:6}))
 })
 
 go.hidden=true;info.replaceChildren()

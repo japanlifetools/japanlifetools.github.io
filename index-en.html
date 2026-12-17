@@ -31,7 +31,20 @@ summary{padding:14px 0;font-weight:600;cursor:pointer}details{border-bottom:1px 
 .links a{background:#eef4ff;border-radius:12px;padding:16px;text-decoration:none}.links a:hover{text-decoration:underline}
 .read{max-width:760px;margin:0 auto 30px}.read h1{font-size:clamp(26px,4vw,36px);margin:16px 0 22px}
 #stats[hidden],#prefs[hidden]{display:none}
-header select{width:auto;max-width:42%;margin:0 0 0 auto;font-size:15px;min-height:44px;padding:7px}header{font-size:clamp(16px,4vw,21px)}nav button{min-width:0;overflow-wrap:anywhere}nav{grid-template-columns:repeat(3,minmax(0,1fr))}article,aside,label{min-width:0}#offline{font-size:13px;color:#176451}aside button[hidden]{display:none}@media(min-width:980px){nav{grid-template-columns:repeat(6,1fr)}}@media(max-width:420px){nav svg{display:block;margin:auto}header svg{width:27px;margin-right:4px}}.fbbar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;width:min(1080px,93%);margin:18px auto;padding:16px 20px;background:#e2ebff;border-radius:16px;color:#16396f}.fbbar button,#fb button{padding:12px 16px}.fbbar button,#fb .next{background:#2156cf;color:white}#fb{width:min(92%,480px);max-height:90dvh;overflow:auto;border:0;border-radius:20px;padding:22px;color:#12294a}#fb::backdrop{background:#10244899}#fb label{margin:14px 0}#fb textarea{font:16px system-ui;min-height:105px;border:1px solid #aebdd4;border-radius:10px;padding:10px;margin-top:6px;resize:vertical;width:100%}#fb p{margin:10px 0}#fb .warning{background:#fff3dc;color:#734111;padding:10px;border-radius:10px}#fb a{display:block;margin-top:14px}#fb output{display:block;font-size:14px}#fb .row{display:flex;flex-wrap:wrap;gap:8px}.placement:not([hidden]){display:grid;place-items:center;text-align:center;border:1px dashed #8b9cab;border-radius:12px;color:#455a73;background:#f9fbff;margin:32px auto;height:104px;max-width:728px;font:600 14px system-ui;pointer-events:none}</style></head><body><header><svg width="36" height="36" viewBox="0 0 36 36"><rect width="36" height="36" rx="11" fill="#2357d9"/><circle cx="24" cy="11" r="5" fill="#ff9679"/><path d="M5 27L16 10 27 27H21L16 19 11 27Z" fill="white"/></svg><b>JapanLife <span>Tools</span></b><select aria-label="Bahasa / Language / Ngôn ngữ" id="language"><option value="index.html" >Indonesia</option><option value="index-en.html" selected>English</option><option value="index-vi.html" >Tiếng Việt</option></select></header><div id="stats" class="guide read" hidden><b>Allow visit statistics?</b><p>Google Analytics uses cookies to count visits. Your choice is saved. All tools work if you decline. <a href="privasi-en.html">Privacy</a></p><button data-answer="no" style="padding:12px">Decline</button> <button data-answer="yes" style="padding:12px">Allow</button></div>
+header select{width:auto;max-width:42%;margin:0 0 0 auto;font-size:15px;min-height:44px;padding:7px}header{font-size:clamp(16px,4vw,21px)}nav button{min-width:0;overflow-wrap:anywhere}nav{grid-template-columns:repeat(3,minmax(0,1fr))}article,aside,label{min-width:0}#offline{font-size:13px;color:#176451}aside button[hidden]{display:none}@media(min-width:980px){nav{grid-template-columns:repeat(6,1fr)}}@media(max-width:420px){nav svg{display:block;margin:auto}header svg{width:27px;margin-right:4px}}.fbbar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;width:min(1080px,93%);margin:18px auto;padding:16px 20px;background:#e2ebff;border-radius:16px;color:#16396f}.fbbar button,#fb button{padding:12px 16px}.fbbar button,#fb .next{background:#2156cf;color:white}#fb{width:min(92%,480px);max-height:90dvh;overflow:auto;border:0;border-radius:20px;padding:22px;color:#12294a}#fb::backdrop{background:#10244899}#fb label{margin:14px 0}#fb textarea{font:16px system-ui;min-height:105px;border:1px solid #aebdd4;border-radius:10px;padding:10px;margin-top:6px;resize:vertical;width:100%}#fb p{margin:10px 0}#fb .warning{background:#fff3dc;color:#734111;padding:10px;border-radius:10px}#fb a{display:block;margin-top:14px}#fb output{display:block;font-size:14px}#fb .row{display:flex;flex-wrap:wrap;gap:8px}.placement:not([hidden]){display:grid;place-items:center;text-align:center;border:1px dashed #8b9cab;border-radius:12px;color:#455a73;background:#f9fbff;margin:32px auto;height:104px;max-width:728px;font:600 14px system-ui;pointer-events:none}
+html{scroll-padding-bottom:calc(var(--consent,0px) + 12px)}
+body{padding-bottom:var(--consent,0px)}
+#stats:not([hidden]){display:flex;align-items:center;gap:14px;position:fixed;z-index:1000;bottom:calc(8px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);width:min(720px,calc(100% - 20px));background:#fff;color:#142944;border:1px solid #c8d8ec;box-shadow:0 6px 32px #12294a30;border-radius:17px;padding:12px 15px;max-height:55vh;overflow:auto}
+#stats p{font:14px/1.4 system-ui;margin:0;color:#28405f;flex:1}
+#stats a{font-weight:600;color:#194db9}
+#stats .choices{display:flex;gap:8px}
+#stats button{background:#edf3ff;color:#163f99;border:1px solid #a8bfe7;font:600 15px system-ui;padding:8px 13px;min-height:44px;flex:1;white-space:nowrap}
+#stats button:hover{background:#dceaff}
+#stats button:focus-visible{outline:3px solid #2156cf}
+.preview{bottom:calc(8px + var(--consent,0px))}
+@media(max-width:620px){#stats:not([hidden]){display:block;padding:10px 13px}#stats p{font-size:13px;margin-bottom:8px}}
+@media(max-height:480px){#stats:not([hidden]){position:static;transform:none;margin:8px auto;max-height:none}}
+</style></head><body><header><svg width="36" height="36" viewBox="0 0 36 36"><rect width="36" height="36" rx="11" fill="#2357d9"/><circle cx="24" cy="11" r="5" fill="#ff9679"/><path d="M5 27L16 10 27 27H21L16 19 11 27Z" fill="white"/></svg><b>JapanLife <span>Tools</span></b><select aria-label="Bahasa / Language / Ngôn ngữ" id="language"><option value="index.html" >Indonesia</option><option value="index-en.html" selected>English</option><option value="index-vi.html" >Tiếng Việt</option></select></header><div id="stats" hidden role="region" aria-label="Privacy choices"><p>Allow Google Analytics cookies to count visits? All features work if you decline. <a href="privasi-en.html">Privacy</a></p><div class="choices"><button data-answer="no">Decline</button> <button data-answer="yes">Allow</button></div></div>
 <main><div class="hero"><small>MONEY IN JAPAN</small><h1>Plan your pay in Japan.</h1><p>Calculate pay, overtime, savings, living costs, car expenses and exchange rates.</p><svg viewBox="0 0 450 200" aria-hidden="true"><circle cx="319" cy="87" r="57" fill="#ff997d"/><path fill="#527bc4" d="M0 200Q140 178 224 48Q305 162 450 178V200"/><path fill="#eaf6ff" d="M158 126Q198 88 224 48Q250 84 290 115L251 98 258 114 222 91 194 114 198 100Z"/><path fill="#315da5" d="M0 200Q102 155 199 173T450 125V200"/><path fill="#163765" d="M88 200Q255 138 450 172V200M355 185V113H363V185M396 185V113H404V185M337 104Q380 113 421 104L416 114H342ZM345 124H413V130H345Z"/></svg></div><nav aria-label="Choose calculator"></nav><div id="panels"></div><div class="guide"><h2>From payslip to monthly budget</h2><p>Suppose you take home ¥192,000. With rent of ¥60,000 and other costs of ¥72,000, you have ¥60,000 left. What if a cheaper home means a longer commute?</p><p>A ¥15,000 rent cut with ¥9,000 extra travel saves ¥6,000 a month. A ¥120,000 move would take 20 months to pay for itself. Compare that with the time left on your contract.</p></div><div hidden class="placement" data-position="budget"></div><div class="guide"><h2>When overtime drops</h2><p>Try two budgets with the same expenses. Compare take-home pay in a typical month with a month when you worked fewer extra shifts.</p><p>With ¥132,000 in expenses, pay of ¥192,000 leaves ¥60,000. Pay of ¥172,000 leaves ¥40,000. Saving the full balance without interest means reaching an extra ¥800,000 takes 20 months instead of 14.</p></div><div hidden class="placement" data-position="overtime"></div><div class="guide"><h2>Guides</h2><div class="links"><a href="gaji-en.html">Take-home pay in Japan →</a><a href="potongan-en.html">Reading payslip deductions →</a><a href="biaya-hidup-jepang-en.html">Compare living costs in Japan →</a><a href="target-en.html">Saving IDR 500 million in five years →</a></div><p>Replace sample values with your own. Use zero for missing items. Copy net pay into Budget, then transfer the balance to Savings. Copy again after edits. Sharing sends only the site link.</p><a rel="noreferrer" target="_blank" href="https://wa.me/?text=https%3A%2F%2Fjapanlifetools.github.io%2F">WhatsApp ↗</a> · <a rel="noreferrer" target="_blank" href="https://social-plugins.line.me/lineit/share?url=https%3A%2F%2Fjapanlifetools.github.io%2F">LINE ↗</a></div></main><div class="fbbar"><b>What could we improve?</b><button id="give" aria-haspopup="dialog">Give feedback ↗</button></div>
 <dialog id="fb" aria-labelledby="fbname"><h2 id="fbname">Give feedback</h2><p class="warning">Feedback and your GitHub username will be public. Omit pay, phone numbers, email and personal details. Calculator entries are excluded.</p>
 <label>Feedback type<select id="kind"><option>Feature request</option><option>Bug report</option><option>Translation correction</option><option>Other feedback</option></select></label><label>Your message<textarea id="words" maxlength="350" placeholder="Example, please add Vietnamese dong."></textarea></label>
@@ -53,18 +66,27 @@ header select{width:auto;max-width:42%;margin:0 0 0 auto;font-size:15px;min-heig
  status.textContent='Draft opened in a new tab. Finish submitting on GitHub.'
  }
 })()
-</script><footer>JapanLife Tools · 3.2 · <span id="offline"></span><br><a href="tentang-en.html">About us</a> · <a href="privasi-en.html">Privacy</a><br><button id="prefs" hidden style="padding:10px">Analytics settings</button></footer><script>const picker=document.querySelector('#language')
-picker.onchange=()=>{try{localStorage.setItem('jl-page',picker.value.replace(/^[^.]+?(?=(-en|-vi)?[.]html$)/,'index'))}catch{};location.href=picker.value+location.search.replace('?launch=1','')+location.hash}
+</script><footer>JapanLife Tools · 3.2.2 · <span id="offline"></span><br><a href="tentang-en.html">About us</a> · <a href="privasi-en.html">Privacy</a><br><button id="prefs" hidden style="padding:10px">Analytics settings</button></footer><script>const picker=document.querySelector('#language')
+picker.onchange=()=>{try{localStorage.setItem('jl-page',picker.value.replace(/^[^.]+?(?=(-en|-vi)?[.]html$)/,'index'))}catch{};location.href=picker.value+location.search.replace('?launch=1','')+'#alat-'+[...nav.children].findIndex(b=>b.getAttribute('aria-pressed')==='true')}
 if(location.search==='?launch=1'){try{const u=localStorage.getItem('jl-page');if(['index-en.html','index-vi.html'].includes(u)&&!location.pathname.endsWith(u))location.replace(u)}catch{}}
 if('serviceWorker' in navigator && location.protocol!=='file:')navigator.serviceWorker.register('./sw.js').then(()=>navigator.serviceWorker.ready).then(()=>document.querySelector('#offline').textContent='Offline ready').catch(()=>{})
 
 const yen=n=>'¥'+Math.round(n).toLocaleString('ja-JP');const rp=n=>'Rp '+Math.round(n).toLocaleString('id-ID');
+const fxRates={IDR:105,USD:0.0065,VND:170}
+const initialFX='USD'
+let fx=initialFX
+const fxLocale=['id-ID','en-US','vi-VN'][Object.keys(fxRates).indexOf(initialFX)]
+const fxLabel=()=>fx+' per 1 yen'
+function convert([amount,rate]){
+const value=rate>0?new Intl.NumberFormat(fxLocale,{style:'currency',currency:fx,currencyDisplay:'code',minimumFractionDigits:fx==='USD'?2:0,maximumFractionDigits:fx==='USD'?2:0}).format(amount*rate):'Enter a rate above 0'
+return ['JPY → '+fx,value,'Transfer fees excluded.']
+}
 const tools=[
 {tab:'Pay',title:'Take-home pay',desc:'Enter your payslip amounts without grouping separators. Enter 0 for missing items. No automatic tax estimate.',fields:[['Base pay (¥)',230000],['Overtime and allowances (¥)',10000],['Income tax (¥)',5000],['Resident tax (¥)',8000],['Insurance and pension (¥)',35000],['Other deductions (¥)',0]],calc:([a,b,c,d,e,f])=>['Estimated take-home pay',yen(a+b-c-d-e-f),'Total deductions: '+yen(c+d+e+f)]},
 {tab:'Savings',title:'Savings goal',desc:'Assumes no interest or investment returns.',fields:[['Target (¥)',1000000],['Saved so far (¥)',200000],['Monthly deposit (¥)',50000]],calc:([a,b,c])=>['Time to goal',a<=b?'Goal reached':c===0?'No monthly deposit':Math.ceil((a-b)/c)+' months','Still needed: '+yen(Math.max(0,a-b))]},
 {tab:'Budget',title:'Living costs',desc:'Enter your monthly expenses.',fields:[['Net pay (¥)',190000],['Rent (¥)',60000],['Food (¥)',30000],['Utilities (¥)',12000],['Transport (¥)',10000],['Phone and internet (¥)',5000],['Other costs (¥)',15000]],calc:([a,...b])=>['Monthly balance',yen(a-b.reduce((s,n)=>s+n,0)),'Expenses: '+yen(b.reduce((s,n)=>s+n,0))]},
 {tab:'Car',title:'Monthly car costs',desc:'Include annual tax, inspection and maintenance in other yearly costs.',fields:[['Distance per month (km)',600],['Fuel economy (km/L)',20],['Petrol price (¥/L)',175],['Monthly parking (¥)',10000],['Monthly insurance (¥)',7000],['Other annual costs (¥)',60000],['Monthly loan payment (¥)',0]],calc:([a,b,c,d,e,f,g])=>b<=0?['Check input','Fuel economy must exceed 0','']:['Monthly car costs',yen(a/b*c+d+e+f/12+g),'Fuel: '+yen(a/b*c)+' · Annual: '+yen((a/b*c+d+e+f/12+g)*12)]},
-{tab:'FX',title:'Yen to Indonesian rupiah',desc:'Enter your own rate. The example is not live.',fields:[['Yen amount',50000],['IDR per yen',105]],calc:([a,b])=>['Amount in rupiah',b>0?rp(a*b):'Rate must exceed 0','Fees and exchange spreads excluded.']}
+{tab:'Exchange',title:'Convert Japanese yen',desc:'Sample rates only. Enter the amount your provider offers for 1 yen in the selected currency.',fields:[['Yen amount',50000],[fxLabel(),fxRates[fx]]],calc:convert}
 ];
 
 tools.splice(1,0,{tab:'Overtime',title:'Overtime pay',desc:'Use the hourly rate including the overtime premium from your payslip.',fields:[['Overtime rate (¥/h)',1500],['Whole hours',8],['Extra minutes (0–59)',30]],calc:([a,b,c])=>['Gross pay',yen(a*(b+c/60)),b+' h '+c+' min · '+yen(a)+'/h']})
@@ -93,6 +115,20 @@ notice.className='notice';notice.hidden=true;form.before(notice)
 
 const fields=[...form.querySelectorAll('input')]
 const untouched=new Set(fields)
+if(i===5){
+ const label=document.createElement('label'),pick=document.createElement('select')
+ label.textContent='Target currency'
+ Object.keys(fxRates).forEach(c=>pick.add(new Option(c+' · '+new Intl.DisplayNames([fxLocale],{type:'currency'}).of(c),c,c===initialFX,c===initialFX)))
+ label.append(pick);form.prepend(label);label.style.marginBottom='16px'
+ pick.onchange=()=>{
+ fx=pick.value
+ fields[1].parentElement.firstChild.textContent=fxLabel()
+ fields[1].value=fxRates[fx]
+ untouched.add(fields[1])
+ update()
+ }
+ form.addEventListener('reset',()=>{fx=initialFX;fields[1].parentElement.firstChild.textContent=fxLabel()})
+}
 const summary=document.createElement('button')
 summary.className='preview';summary.type='button'
 summary.innerHTML='<span></span><b></b>'
@@ -111,7 +147,7 @@ card.querySelector('small').textContent=t.tab.toUpperCase()+' · '+state
 fields.forEach((x,j)=>{
  const n=x.valueAsNumber
  const money=t.fields[j][0].includes('¥')||(i===5&&j===0)
- x.nextElementSibling.textContent=!x.validity.valid?(x.validity.rangeUnderflow?'Enter zero or more.':i===1&&j===2?'Enter 0–59 minutes.':i===1&&j===1?'Use whole hours.':'Enter a valid number.'):(untouched.has(x)?'Example · ':'')+(money?yen(n):n.toLocaleString('id-ID',{maximumFractionDigits:6}))
+ x.nextElementSibling.textContent=!x.validity.valid?(x.validity.rangeUnderflow?'Enter zero or more.':i===1&&j===2?'Enter 0–59 minutes.':i===1&&j===1?'Use whole hours.':'Enter a valid number.'):(untouched.has(x)?'Example · ':'')+(money?yen(n):n.toLocaleString(fxLocale,{maximumFractionDigits:6}))
 })
 
 go.hidden=true;info.replaceChildren()
