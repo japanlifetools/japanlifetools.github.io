@@ -64,7 +64,7 @@ nav button[aria-pressed=true],.ledger .save,.fbbar button,#fb .next{background:v
 .motif{display:none;pointer-events:none}
 [data-season=winter] .winter,[data-season=spring] .spring,[data-season=summer] .summer,[data-season=autumn] .autumn{display:block}
 @media(max-width:380px){#season{font-size:12px}.seasons{justify-content:space-between}}
-.dateLink{margin-right:auto;font-size:14px;text-decoration:none;color:var(--accent);padding:10px 0}.seasons{flex-wrap:wrap}#season{max-width:100%}</style><meta property="og:image" content="https://japanlifetools.github.io/512.png"><meta property="og:locale" content="en_US"><style>#language{max-width:49%}header{flex-wrap:wrap}nav button{overflow-wrap:anywhere}</style></head><body><header><svg width="36" height="36" viewBox="0 0 36 36"><rect width="36" height="36" rx="11" fill="#2357d9"/><circle cx="24" cy="11" r="5" fill="#ff9679"/><path d="M5 27L16 10 27 27H21L16 19 11 27Z" fill="white"/></svg><b>JapanLife <span>Tools</span></b><select aria-label="Language 🌐" id="language"><optgroup label="English & Japanese"><option data-code="en" value="calc-en.html" selected>🌐 English</option><option data-code="ja" value="calc-ja.html">🌐 日本語</option></optgroup><optgroup label="Worker languages"><option data-code="vi" value="calc-vi.html">🌐 Tiếng Việt</option><option data-code="zh" value="calc-zh.html">🌐 简体中文</option><option data-code="fil" value="calc-fil.html">🌐 Filipino (Tagalog)</option><option data-code="ne" value="calc-ne.html">🌐 नेपाली</option><option data-code="id" value="calc-id.html">🌐 Bahasa Indonesia</option><option data-code="my" value="calc-my.html">🌐 မြန်မာ</option><option data-code="pt-BR" value="calc-pt-BR.html">🌐 Português (Brasil)</option></optgroup></select></header><div class="seasons"><a class="dateLink" href="index.html">← Savings</a><a class="dateLink" href="kalender-en.html">▦ Calendar</a><label for="season">Theme</label><select id="season"><option value="auto">Auto</option><option value="winter">❄ Winter</option><option value="spring">🌸 Spring</option><option value="summer">☀ Summer</option><option value="autumn">🍁 Autumn</option></select></div><script>(()=>{
+.dateLink{margin-right:auto;font-size:14px;text-decoration:none;color:var(--accent);padding:10px 0}.seasons{flex-wrap:wrap}#season{max-width:100%}</style><meta property="og:image" content="https://japanlifetools.github.io/512.png"><meta property="og:locale" content="en_US"><style>#language{max-width:49%}header{flex-wrap:wrap}nav button{overflow-wrap:anywhere}</style><style>nav{grid-template-columns:repeat(5,minmax(0,1fr))!important}nav button[hidden],section[hidden]{display:none!important}nav button svg{display:block!important;margin:0 auto 5px!important}.route{margin-bottom:16px}.route select{width:100%;font:inherit;padding:12px;border-radius:12px;border:1px solid #b6cddd;background:white;color:#153451}@media(max-width:720px){nav{grid-template-columns:repeat(6,minmax(0,1fr))!important}nav button{grid-column:span 2;font-size:13px!important;padding:9px 3px!important}nav button:nth-child(n+5){grid-column:span 3}}</style></head><body><header><svg width="36" height="36" viewBox="0 0 36 36"><rect width="36" height="36" rx="11" fill="#2357d9"/><circle cx="24" cy="11" r="5" fill="#ff9679"/><path d="M5 27L16 10 27 27H21L16 19 11 27Z" fill="white"/></svg><b>JapanLife <span>Tools</span></b><select aria-label="Language 🌐" id="language"><optgroup label="English & Japanese"><option data-code="en" value="calc-en.html" selected>🌐 English</option><option data-code="ja" value="calc-ja.html">🌐 日本語</option></optgroup><optgroup label="Worker languages"><option data-code="vi" value="calc-vi.html">🌐 Tiếng Việt</option><option data-code="zh" value="calc-zh.html">🌐 简体中文</option><option data-code="fil" value="calc-fil.html">🌐 Filipino (Tagalog)</option><option data-code="ne" value="calc-ne.html">🌐 नेपाली</option><option data-code="id" value="calc-id.html">🌐 Bahasa Indonesia</option><option data-code="my" value="calc-my.html">🌐 မြန်မာ</option><option data-code="pt-BR" value="calc-pt-BR.html">🌐 Português (Brasil)</option></optgroup></select></header><div class="seasons"><a class="dateLink" href="index.html">← Savings</a><a class="dateLink" href="kalender-en.html">▦ Calendar</a><label for="season">Theme</label><select id="season"><option value="auto">Auto</option><option value="winter">❄ Winter</option><option value="spring">🌸 Spring</option><option value="summer">☀ Summer</option><option value="autumn">🍁 Autumn</option></select></div><script>(()=>{
 const picker=document.querySelector('#season'),root=document.documentElement
 const fmt=new Intl.DateTimeFormat('en-US',{month:'numeric',timeZone:'Asia/Tokyo'})
 const key='jlt-season', auto=picker.options[0].textContent
@@ -218,10 +218,29 @@ function plan(i,v){
 }
 const jp=['基本給など','残業手当・各種手当','所得税','住民税','社会保険料・年金','その他の控除']
 const nav=document.querySelector('nav'),panels=document.querySelector('#panels')
+const [transport,train,bus,bike,fare,days,passTitle,monthly,regular,saved,help,useCost]=["Transport", "Train", "Bus", "Motorbike", "One way", "Round-trip days per month", "Monthly pass", "Monthly cost", "Regular fare", "Save", "Enter a pass price or 0 if unavailable. We use the cheaper option.", "Use in budget"]
+const modes=[6,7,8,4]
+let route=6
+const transit=([price,count,pass])=>{
+ const normal=price*2*count
+ return pass>0?Math.min(normal,pass):normal
+}
+for(const tab of [train,bus])tools.push({tab,title:tab,desc:help,fields:[[fare+' (¥)',250],[days,20],[passTitle+' (¥)',0]],calc:v=>{
+ const full=v[0]*2*v[1], cost=transit(v)
+ return [monthly+' · '+(cost<full?passTitle:regular),yen(cost),regular+' '+yen(full)+' · '+saved+' '+yen(full-cost)]
+}})
+const vehicle=([km,eff,price,park,insurance,annual,loan])=>km/eff*price+park+insurance+annual/12+loan
+tools.push({tab:bike,title:bike,desc:monthly,fields:tools[4].fields.map(([n],j)=>[n,[400,40,175,0,0,0,0][j]]),calc:v=>[monthly,yen(vehicle(v)),bike+' · '+v[0]+' km']})
+icons[4]='M5 16V6Q5 3 12 3T19 6V16Q19 18 17 18H7Q5 18 5 16 M5 11H19 M12 4V11 M8 14H9 M15 14H16 M9 18L6 21 M15 18L18 21'
+function switchPanel(k){
+ if(modes.includes(k))route=k
+ ;[...nav.children].forEach((b,j)=>{b.setAttribute('aria-pressed',j===(modes.includes(k)?4:k));panels.children[j].hidden=j!==k})
+ if(modes.includes(k))panels.children[k].querySelector('.route select').value=k
+}
 tools.forEach((t,i)=>{
 let btn=document.createElement('button'),el=document.createElement('section')
-btn.innerHTML=`<svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="${icons[i]}"/></svg>${t.tab}`
-nav.append(btn);panels.append(el)
+btn.innerHTML=`<svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="${icons[i]||icons[4]}"/></svg>${i===4?transport:t.tab}`
+btn.hidden=i===2||i>5;nav.append(btn);panels.append(el)
 el.innerHTML=`<article><h2>${t.title}</h2><p>${t.desc}</p><form><div class="fields">${t.fields.map(([n,v],j)=>`<label>${n}${i===0?"<small>"+jp[j]+"</small>":""}<input required type="number" inputmode="decimal" min="0" max="${i===1&&j===2?59:999999999999}" step="${i===1&&j>0?1:'any'}" value="${v}"></label>`).join('')}</div><button type="reset">Reset examples</button></form></article><aside aria-live="polite"><small>RESULT · ${t.tab.toUpperCase()}</small><div></div><strong></strong><p></p></aside>`
 let form=el.querySelector('form')
 const card=el.querySelector('aside'),info=document.createElement('output'),go=document.createElement('button'),notice=document.createElement('div')
@@ -230,6 +249,15 @@ notice.className='notice';notice.hidden=true;form.before(notice)
 
 const fields=[...form.querySelectorAll('input')]
 const untouched=new Set(fields)
+if(modes.includes(i)){
+ const label=document.createElement('label'),picker=document.createElement('select')
+ label.className='route';label.textContent=transport
+ modes.forEach(k=>picker.add(new Option(tools[k].tab,k)))
+ picker.onchange=()=>switchPanel(Number(picker.value))
+ label.append(picker);el.querySelector('h2').before(label)
+ if(i===6||i===7){fields[1].max=31;fields.forEach(x=>x.step=1)}
+ else fields[1].min=0.01
+}
 if(i===5){
  const label=document.createElement('label'),pick=document.createElement('select')
  label.textContent='Target currency'
@@ -276,7 +304,7 @@ if(form.checkValidity()){
  info.append(label+' · '+Number(data.percent.toFixed(1)).toLocaleString('id-ID')+'%',bar)
  }
  if(data.left<0)info.textContent='Shortfall '+yen(-data.left)+'. Review expenses or deductions.'
- if(data.left>0&&data.left<=999999999999){
+ if(i===0&&data.left>0&&data.left<=999999999999){
  go.hidden=false
  go.textContent=i===0?'Use in budget →':'Save the entire balance →'
  go.onclick=()=>{
@@ -288,13 +316,26 @@ if(form.checkValidity()){
  }
  }
 }
+if(modes.includes(i)&&form.checkValidity()){
+ const values=fields.map(x=>x.valueAsNumber)
+ const cost=Math.round((i===6||i===7?transit:vehicle)(values))
+ if(cost<=999999999999){
+ go.hidden=false;go.textContent=useCost+' →'
+ go.onclick=()=>{
+ const dest=panels.children[3],x=dest.querySelectorAll('form input')[4]
+ x.value=cost;x.dispatchEvent(new Event('input',{bubbles:true}))
+ const note=dest.querySelector('.notice');note.textContent=t.tab+' → '+yen(cost);note.hidden=false
+ switchPanel(3);nav.scrollIntoView()
+ }
+ }
+}
 let r=form.checkValidity()?t.calc([...form.querySelectorAll('input')].map(x=>x.valueAsNumber)):['Check inputs','—','Fill in every field.']
 summary.firstChild.textContent=state+' · View result ↑'
 summary.lastChild.textContent=r[1]
 el.querySelectorAll('aside div, strong, aside p').forEach((e,j)=>e.textContent=r[j])}
 form.oninput=e=>{untouched.delete(e.target);notice.hidden=true;update()};form.onreset=()=>{fields.forEach(x=>untouched.add(x));notice.hidden=true;setTimeout(update)};form.onsubmit=e=>e.preventDefault();update()
 addHistory(i,t,form,fields,untouched,notice,update)
-btn.onclick=()=>{[...nav.children].forEach((b,j)=>{b.setAttribute('aria-pressed',i===j);panels.children[j].hidden=i!==j})}
+btn.onclick=()=>switchPanel(i===4?route:i)
 })
 const start=Number(location.hash.match(/^#alat-([0-5])$/)?.[1]||0)
 nav.children[start].click()
