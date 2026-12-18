@@ -150,7 +150,114 @@ async function connectAccount(){
  }catch{stale();a('status').textContent=''}
  finally{saving=false;busy(false)}
  }
+ installBackup()
+ function installBackup(){
+ const id=document.documentElement.lang==='id'
+ const txt=(i,e)=>id?i:e
+ const box=document.createElement('details')
+ zone.append(box)
+ function add(tag,text=''){
+  const el=document.createElement(tag)
+  el.textContent=text
+  box.append(el)
+  return el
+ }
+ add('summary',txt('Cadangan & pemulihan','Backup & restore'))
+ add('p',txt('Unduh tabungan yang sudah tersimpan di akun. Untuk memulihkan, gunakan akun yang sama dan kata sandi cadangan. Jika lupa, file tidak bisa dibuka.','Download saved account savings. Restore with the same account and backup password. Lost passwords cannot be recovered.'))
+ function field(type,title){
+  const label=add('label',title)
+  const input=document.createElement('input')
+  input.type=type
+  if(type==='password')input.autocomplete='new-password'
+  label.append(input)
+  return input
+ }
+ const pass=field('password',txt('Kata sandi khusus cadangan • minimal 12 karakter, berbeda dari Google','Separate backup password • 12+ characters, different from Google'))
+ const repeat=field('password',txt('Ulangi kata sandi untuk mengunduh','Repeat password for download'))
+ const download=add('button',txt('Unduh cadangan','Download backup'))
+ const file=field('file',txt('Pilih file untuk pemulihan','Choose backup to restore'))
+ file.accept='.jlt'
+ const restore=add('button',txt('Tinjau pemulihan','Review restore'))
+ restore.type=download.type='button'
+ const msg=add('p')
+ msg.setAttribute('role','status')
+ function clear(){pass.value=repeat.value=''}
+ box.addEventListener('toggle',()=>{if(!box.open)clear()})
+ const ready=()=>check()&&!zone.hidden&&!masked&&auth.currentUser?.uid===user.uid
+ async function run(read){
+  if(saving||!ready())return
+  const key=pass.value,src=file.files[0]
+  if(key.trim().length<12||(!read&&key!==repeat.value)){
+   msg.textContent=txt('Periksa panjang kata sandi dan ulangi dengan tepat saat mengunduh.','Check password length and repeat it exactly for download.');return
+  }
+  if(read&&(!src||src.size>2000000)){msg.textContent=txt('Pilih file .jlt hingga 2 MB.','Select a .jlt file up to 2 MB.');return}
+  clear();saving=true;busy(true);msg.textContent='…'
+  let writing=false
+  try{
+   const snap=await fs.getDocFromServer(ref)
+   const current=snap.data()
+   if(!ready())return
+   if((current?.revision??0)!==revision){stale();return}
+   if(!read){
+    if(!current){msg.textContent=txt('Simpan rencana dahulu.','Save your plan first.');return}
+    const bytes=await jlSeal(user.uid,key,current.plan)
+    if(!ready())return
+    const link=document.createElement('a')
+    link.href=URL.createObjectURL(new Blob([bytes],{type:'application/octet-stream'}))
+    link.download='JapanLife-'+Date.now()+'.jlt'
+    box.append(link);link.click();link.remove()
+    setTimeout(()=>URL.revokeObjectURL(link.href),60000)
+    msg.textContent=txt('Periksa folder Unduhan. Simpan kata sandi secara terpisah.','Check Downloads. Keep the password separately.')
+    return
+   }
+   const data=await jlUnseal(user.uid,key,new Uint8Array(await src.arrayBuffer()))
+   const describe=p=>{
+    const all=[p,...(p.months.goals||[])]
+    return money(all.reduce((v,g)=>v+balance(g),0))+' • '+all.length+txt(' tujuan',' goals')
+   }
+   const preview=[txt('Cadangan ','Backup ')+new Date(data.date).toLocaleString(),
+    txt('Sekarang → ','Current → ')+(current?describe(cleanPlan(current.plan)):'—'),
+    txt('Setelah pemulihan → ','After restore → ')+describe(data.plan),
+    txt('Ganti seluruh rencana, setoran dan pengeluaran akun ini? Perubahan setelah tanggal cadangan akan hilang. Batalkan untuk mengunduh data saat ini dahulu.','Replace all savings plans, deposits and spending? Later changes will be lost. Cancel to back up current savings first.')].join('\n')
+   msg.textContent=''
+   if(!ready()||!confirm(preview)||!ready())return
+   writing=true
+   await fs.runTransaction(db,async tx=>{
+    const remote=await tx.get(ref)
+    if(!ready())throw Error()
+    tx.set(ref,nextRevision(remote.data(),revision,data.plan))
+   })
+   location.reload()
+  }catch{
+   if(writing)stale()
+   else msg.textContent=txt('Gagal. Periksa koneksi, akun, file dan kata sandi. Data belum diubah.','Check network, account, file and password. No changes made.')
+  }finally{saving=false;busy(false)}
+ }
+ download.onclick=()=>run(false)
+ restore.onclick=()=>run(true)
+}
  copy.onclick=()=>{if(!revision&&confirm(words[8])){state=cleanPlan(guest);render(true);window.saveMember()}}
  render(true);curtain.hidden=false;cover(masked||!!document.hidden);busy(false);info(revision?5:9)
  }catch{if(user)stale();else{showGuest();info(6);btn.disabled=true;a('reloadAccount').hidden=false}}
+}
+
+async function jlCipher(uid,password,header){
+ const enc=new TextEncoder(),api=crypto.subtle
+ const base=await api.importKey('raw',enc.encode(password),'PBKDF2',false,['deriveKey'])
+ const key=await api.deriveKey({name:'PBKDF2',hash:'SHA-256',iterations:600000,salt:header.slice(0,16)},base,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])
+ return [{name:'AES-GCM',iv:header.slice(16),additionalData:enc.encode('JapanLife/1/'+uid)},key]
+}
+async function jlSeal(uid,password,plan){
+ const header=crypto.getRandomValues(new Uint8Array(28))
+ const data=new TextEncoder().encode(JSON.stringify({date:Date.now(),plan:cleanPlan(plan)}))
+ const body=await crypto.subtle.encrypt(...await jlCipher(uid,password,header),data)
+ const bytes=new Uint8Array(28+body.byteLength)
+ if(bytes.length>2000000)throw Error()
+ bytes.set(header);bytes.set(new Uint8Array(body),28)
+ return bytes
+}
+async function jlUnseal(uid,password,bytes){
+ const plain=await crypto.subtle.decrypt(...await jlCipher(uid,password,bytes.slice(0,28)),bytes.slice(28))
+ const data=JSON.parse(new TextDecoder().decode(plain))
+ return {date:data.date,plan:cleanPlan(data.plan)}
 }
