@@ -64,7 +64,19 @@ nav button[aria-pressed=true],.ledger .save,.fbbar button,#fb .next{background:v
 .motif{display:none;pointer-events:none}
 [data-season=winter] .winter,[data-season=spring] .spring,[data-season=summer] .summer,[data-season=autumn] .autumn{display:block}
 @media(max-width:380px){#season{font-size:12px}.seasons{justify-content:space-between}}
-.dateLink{margin-right:auto;font-size:14px;text-decoration:none;color:var(--accent);padding:10px 0}.seasons{flex-wrap:wrap}#season{max-width:100%}</style><meta property="og:image" content="https://japanlifetools.github.io/512.png"><meta property="og:locale" content="en_US"><style>#language{max-width:49%}header{flex-wrap:wrap}nav button{overflow-wrap:anywhere}</style><style>nav{grid-template-columns:repeat(5,minmax(0,1fr))!important}nav button[hidden],section[hidden]{display:none!important}nav button svg{display:block!important;margin:0 auto 5px!important}.route{margin-bottom:16px}.route select{width:100%;font:inherit;padding:12px;border-radius:12px;border:1px solid #b6cddd;background:white;color:#153451}@media(max-width:720px){nav{grid-template-columns:repeat(6,minmax(0,1fr))!important}nav button{grid-column:span 2;font-size:13px!important;padding:9px 3px!important}nav button:nth-child(n+5){grid-column:span 3}}</style></head><body><header><svg width="36" height="36" viewBox="0 0 36 36"><rect width="36" height="36" rx="11" fill="#2357d9"/><circle cx="24" cy="11" r="5" fill="#ff9679"/><path d="M5 27L16 10 27 27H21L16 19 11 27Z" fill="white"/></svg><b>JapanLife <span>Tools</span></b><select aria-label="Language 🌐" id="language"><optgroup label="အင်္ဂလိပ်နှင့် ဂျပန်"><option data-code="en" value="calc-en.html">🌐 English</option><option data-code="ja" value="calc-ja.html">🌐 日本語</option></optgroup><optgroup label="အလုပ်သမားဘာသာများ"><option data-code="vi" value="calc-vi.html">🌐 Tiếng Việt</option><option data-code="zh" value="calc-zh.html">🌐 简体中文</option><option data-code="fil" value="calc-fil.html">🌐 Filipino (Tagalog)</option><option data-code="ne" value="calc-ne.html">🌐 नेपाली</option><option data-code="id" value="calc-id.html">🌐 Bahasa Indonesia</option><option data-code="my" value="calc-my.html" selected>🌐 မြန်မာ</option><option data-code="pt-BR" value="calc-pt-BR.html">🌐 Português (Brasil)</option></optgroup></select></header><div class="seasons"><a class="dateLink" href="index-my.html">← စုငွေ</a><a class="dateLink" href="kalender-my.html">▦ ပြက္ခဒိန်</a><label for="season">အပြင်အဆင်</label><select id="season"><option value="auto">အလိုအလျောက်</option><option value="winter">❄ ဆောင်း</option><option value="spring">🌸 နွေဦး</option><option value="summer">☀ နွေ</option><option value="autumn">🍁 ဆောင်းဦး</option></select></div><script>(()=>{
+.dateLink{margin-right:auto;font-size:14px;text-decoration:none;color:var(--accent);padding:10px 0}.seasons{flex-wrap:wrap}#season{max-width:100%}</style><meta property="og:image" content="https://japanlifetools.github.io/512.png"><meta property="og:locale" content="en_US"><style>#language{max-width:49%}header{flex-wrap:wrap}nav button{overflow-wrap:anywhere}</style><style>nav{grid-template-columns:repeat(5,minmax(0,1fr))!important}nav button[hidden],section[hidden]{display:none!important}nav button svg{display:block!important;margin:0 auto 5px!important}.route{margin-bottom:16px}.route select{width:100%;font:inherit;padding:12px;border-radius:12px;border:1px solid #b6cddd;background:white;color:#153451}@media(max-width:720px){nav{grid-template-columns:repeat(6,minmax(0,1fr))!important}nav button{grid-column:span 2;font-size:13px!important;padding:9px 3px!important}nav button:nth-child(n+5){grid-column:span 3}}</style><script src="commute.js"></script><style>
+ .commute label[hidden]{display:none!important}
+ .commute .fields{align-items:start}
+ .commute label small{margin-top:5px;line-height:1.5}
+ .commute select{width:100%;min-width:0;max-width:100%;padding:13px 8px;margin-top:6px;border:1px solid #aec4da;border-radius:12px;font:inherit;font-size:16px;color:#163657;background:white;white-space:normal}
+ .commute label:has(select),.commute label:last-child{grid-column:1/-1}
+ .costRow{display:flex;gap:8px;align-items:baseline;justify-content:space-between;padding:8px 0;border-top:1px solid #ffffff30;font-size:14px;line-height:1.45}
+ .costRow b{color:white;text-align:right}.costRow:last-child b{color:#a0efdc}
+ .travelHelp{border-radius:14px;background:#eff7fd;color:#153451;padding:14px;margin:14px 0}
+ .travelHelp summary{font-weight:700;cursor:pointer}.travelHelp p{line-height:1.55;margin:12px 0;color:#304c65}
+ aside output p{font-size:13px;line-height:1.45;margin:6px 0}
+ @media(max-width:650px){.commute .fields{grid-template-columns:minmax(0,1fr)!important}}
+ </style></head><body><header><svg width="36" height="36" viewBox="0 0 36 36"><rect width="36" height="36" rx="11" fill="#2357d9"/><circle cx="24" cy="11" r="5" fill="#ff9679"/><path d="M5 27L16 10 27 27H21L16 19 11 27Z" fill="white"/></svg><b>JapanLife <span>Tools</span></b><select aria-label="Language 🌐" id="language"><optgroup label="အင်္ဂလိပ်နှင့် ဂျပန်"><option data-code="en" value="calc-en.html">🌐 English</option><option data-code="ja" value="calc-ja.html">🌐 日本語</option></optgroup><optgroup label="အလုပ်သမားဘာသာများ"><option data-code="vi" value="calc-vi.html">🌐 Tiếng Việt</option><option data-code="zh" value="calc-zh.html">🌐 简体中文</option><option data-code="fil" value="calc-fil.html">🌐 Filipino (Tagalog)</option><option data-code="ne" value="calc-ne.html">🌐 नेपाली</option><option data-code="id" value="calc-id.html">🌐 Bahasa Indonesia</option><option data-code="my" value="calc-my.html" selected>🌐 မြန်မာ</option><option data-code="pt-BR" value="calc-pt-BR.html">🌐 Português (Brasil)</option></optgroup></select></header><div class="seasons"><a class="dateLink" href="index-my.html">← စုငွေ</a><a class="dateLink" href="kalender-my.html">▦ ပြက္ခဒိန်</a><label for="season">အပြင်အဆင်</label><select id="season"><option value="auto">အလိုအလျောက်</option><option value="winter">❄ ဆောင်း</option><option value="spring">🌸 နွေဦး</option><option value="summer">☀ နွေ</option><option value="autumn">🍁 ဆောင်းဦး</option></select></div><script>(()=>{
 const picker=document.querySelector('#season'),root=document.documentElement
 const fmt=new Intl.DateTimeFormat('en-US',{month:'numeric',timeZone:'Asia/Tokyo'})
 const key='jlt-season', auto=picker.options[0].textContent
@@ -107,7 +119,7 @@ setInterval(draw,60000)
  status.textContent='GitHub တွင် ပို့ပါ။'
  }
 })()
-</script><footer>JapanLife Tools · 3.9.0 · <span id="offline"></span><br><a href="tentang-en.html">အကြောင်း (EN)</a> · <a href="privasi-en.html">ကိုယ်ရေးလုံခြုံမှု (EN)</a><br><button id="prefs" hidden style="padding:10px">စာရင်းအင်းဆက်တင်</button></footer><script>const picker=document.querySelector('#language')
+</script><footer>JapanLife Tools · 4.0.0-beta7.4 · <span id="offline"></span><br><a href="tentang-en.html">အကြောင်း (EN)</a> · <a href="privasi-en.html">ကိုယ်ရေးလုံခြုံမှု (EN)</a><br><button id="prefs" hidden style="padding:10px">စာရင်းအင်းဆက်တင်</button></footer><script>const picker=document.querySelector('#language')
 picker.onchange=()=>{try{localStorage.setItem('jl-page',({"en": "index.html", "vi": "index-vi.html", "zh": "index-zh.html", "fil": "index-fil.html", "ne": "index-ne.html", "id": "index-id.html", "my": "index-my.html", "pt-BR": "index-pt-BR.html", "ja": "index-ja.html"})[picker.selectedOptions[0].dataset.code])}catch{};location.href=picker.value+location.search.replace('?launch=1','')+'#alat-'+[...nav.children].findIndex(b=>b.getAttribute('aria-pressed')==='true')}
 if(location.search==='?launch=1'){try{const u=localStorage.getItem('jl-page');if(['index-id.html','index-vi.html'].includes(u))location.replace(u)}catch{}}
 if('serviceWorker' in navigator && location.protocol!=='file:')navigator.serviceWorker.register('./sw.js').then(()=>navigator.serviceWorker.ready).then(()=>document.querySelector('#offline').textContent='အော့ဖ်လိုင်းအသင့်').catch(()=>{})
@@ -122,7 +134,7 @@ function convert([amount,rate]){
 const value=rate>0?new Intl.NumberFormat(fxLocale,{style:'currency',currency:fx,currencyDisplay:'code',minimumFractionDigits:fx==='USD'?2:0,maximumFractionDigits:fx==='USD'?2:0}).format(amount*rate):'0 ထက်ပိုထည့်ပါ'
 return ['JPY → '+fx,value,'ငွေလွှဲခ မပါပါ။']
 }
-function addHistory(i,t,form,fields,untouched,notice,update){
+function addHistory(i,t,form,fields,untouched,notice,update,trip){
  const lang=document.documentElement.lang
  const tx=s=>s.split('|')[1]
  const now=new Date(), current=now.getFullYear()*12+now.getMonth()
@@ -164,12 +176,12 @@ function addHistory(i,t,form,fields,untouched,notice,update){
  node('b',monthName(r.month)+' · '+r.result)
  node('small',new Date(r.time).toLocaleString(lang)+' · '+(r.currency?'JPY → '+r.currency:t.tab))
  const info=node('details',''),head=document.createElement('summary')
- head.textContent=tx('Rincian|အသေးစိတ်|Chi tiết');info.append(head)
- r.values.forEach((v,j)=>{const n=document.createElement('div');n.textContent=(i===5&&j===1?r.currency+' / JPY':t.fields[j][0])+' · '+v.toLocaleString(lang,{maximumFractionDigits:12});info.append(n)})
+ head.textContent=tx('Rincian|အသေးစိတ်|Chi tiết');info.append(head);if(trip&&r.trip){const line=document.createElement('p');line.textContent=trip.describe(r.trip);info.append(line)}
+ r.values.forEach((v,j)=>{const n=document.createElement('div');if((i===6||i===7)&&j===2&&!v)return;n.textContent=(i===5&&j===1?r.currency+' / JPY':t.fields[j][0])+' · '+v.toLocaleString(lang,{maximumFractionDigits:12});info.append(n)})
  node('button',tx('Pakai ulang|ပြန်သုံးရန်|Dùng lại')).onclick=()=>{
  if(i===5){const pick=form.querySelector('select');pick.value=r.currency;pick.onchange()}
  fields.forEach((x,j)=>x.value=r.values[j])
- untouched.clear();month.value=String(current);update()
+ trip?.restore(r);untouched.clear();month.value=String(current);update()
  notice.hidden=false;notice.textContent=tx('Disalin dari |ကူးယူရာ |Đã sao chép từ ')+monthName(r.month)+tx('. Ubah angka lalu simpan untuk bulan ini. Catatan lama tetap ada.|။ ယခုလအတွက် ပြင်ပါ။ မူလမပြောင်းပါ။|. Chỉnh sửa rồi lưu cho tháng này. Bản cũ vẫn còn.')
  status.textContent='';details.open=false;fields[0].focus({preventScroll:true});form.closest('section').scrollIntoView({block:'start'})
  }
@@ -183,10 +195,10 @@ function addHistory(i,t,form,fields,untouched,notice,update){
  }
  box.querySelector('.save').onclick=()=>{
  if(!form.reportValidity())return
- const values=fields.map(x=>x.valueAsNumber)
+ const values=fields.map(x=>x.disabled?0:x.valueAsNumber)
  if((i===4||i===5)&&values[1]<=0){fields[1].focus();status.textContent=tx('Nilai harus lebih dari 0.|သုညထက်ကြီးရမည်။|Giá trị phải lớn hơn 0.');return}
  if(untouched.size&&!confirm(tx('Sebagian angka masih contoh. Simpan juga?|နမူနာများကျန်သည်။ သိမ်းမလား။|Một số giá trị vẫn là ví dụ. Vẫn lưu?')))return
- const time=Date.now(),record={month:Number(month.value),time,values,result:t.calc(values)[1],currency:i===5?fx:null}
+ const time=Date.now(),record={month:Number(month.value),time,values,trip:trip?.read(),result:trip?yen(commuteTotal(values,i===6||i===7,trip.read()).net):t.calc(values)[1],currency:i===5?fx:null}
  try{
  localStorage.setItem(prefix+time,JSON.stringify(record))
  status.textContent=tx('Tersimpan · |သိမ်းပြီး · |Đã lưu · ')+monthName(record.month)+' · '+record.result
@@ -258,6 +270,7 @@ if(modes.includes(i)){
  if(i===6||i===7){fields[1].max=31;fields.forEach(x=>x.step=1)}
  else fields[1].min=0.01
 }
+const trip=modes.includes(i)?installCommute(i,t,form,fields,untouched,card,info,go,update):null
 if(i===5){
  const label=document.createElement('label'),pick=document.createElement('select')
  label.textContent='လဲလိုသောငွေကြေး'
@@ -284,10 +297,12 @@ fields.forEach((x,j)=>{
  x.onchange=()=>{untouched.delete(x);update()}
 })
 function update(){
+trip?.sync()
 const count=untouched.size
-const state=count===fields.length?'နမူနာ':count?count+' နမူနာ':'ရလဒ်'
+const state=count===fields.filter(x=>!x.disabled).length?'နမူနာ':count?count+' နမူနာ':'ရလဒ်'
 card.querySelector('small').textContent=t.tab.toUpperCase()+' · '+state
 fields.forEach((x,j)=>{
+ if(x.disabled)return
  const n=x.valueAsNumber
  const money=t.fields[j][0].includes('¥')||(i===5&&j===0)
  x.nextElementSibling.textContent=!x.validity.valid?(x.validity.rangeUnderflow?'0 သို့မဟုတ် ပိုထည့်ပါ။':i===1&&j===2?'0–59 မိနစ် ဖြည့်ပါ။':i===1&&j===1?'နာရီအပြည့်ထည့်ပါ။':'မှန်ကန်သောဂဏန်း ထည့်ပါ။'):(untouched.has(x)?'နမူနာ · ':'')+(money?yen(n):n.toLocaleString(fxLocale,{maximumFractionDigits:6}))
@@ -316,25 +331,12 @@ if(form.checkValidity()){
  }
  }
 }
-if(modes.includes(i)&&form.checkValidity()){
- const values=fields.map(x=>x.valueAsNumber)
- const cost=Math.round((i===6||i===7?transit:vehicle)(values))
- if(cost<=999999999999){
- go.hidden=false;go.textContent=useCost+' →'
- go.onclick=()=>{
- const dest=panels.children[3],x=dest.querySelectorAll('form input')[4]
- x.value=cost;x.dispatchEvent(new Event('input',{bubbles:true}))
- const note=dest.querySelector('.notice');note.textContent=t.tab+' → '+yen(cost);note.hidden=false
- switchPanel(3);nav.scrollIntoView()
- }
- }
-}
-let r=form.checkValidity()?t.calc([...form.querySelectorAll('input')].map(x=>x.valueAsNumber)):['ဖြည့်ထားသည်ကိုစစ်ပါ','—','အားလုံးဖြည့်ပါ။']
+let r=form.checkValidity()?trip?trip.result(fields.map(x=>x.disabled?0:x.valueAsNumber)):t.calc([...form.querySelectorAll('input')].map(x=>x.valueAsNumber)):['ဖြည့်ထားသည်ကိုစစ်ပါ','—','အားလုံးဖြည့်ပါ။']
 summary.firstChild.textContent=state+' · ရလဒ် ↑'
 summary.lastChild.textContent=r[1]
-el.querySelectorAll('aside div, strong, aside p').forEach((e,j)=>e.textContent=r[j])}
+card.querySelectorAll(':scope > div, :scope > strong, :scope > p').forEach((e,j)=>e.textContent=r[j])}
 form.oninput=e=>{untouched.delete(e.target);notice.hidden=true;update()};form.onreset=()=>{fields.forEach(x=>untouched.add(x));notice.hidden=true;setTimeout(update)};form.onsubmit=e=>e.preventDefault();update()
-addHistory(i,t,form,fields,untouched,notice,update)
+addHistory(i,t,form,fields,untouched,notice,update,trip)
 btn.onclick=()=>switchPanel(i===4?route:i)
 })
 const start=Number(location.hash.match(/^#alat-([0-5])$/)?.[1]||0)
