@@ -64,7 +64,25 @@ nav button[aria-pressed=true],.ledger .save,.fbbar button,#fb .next{background:v
 .motif{display:none;pointer-events:none}
 [data-season=winter] .winter,[data-season=spring] .spring,[data-season=summer] .summer,[data-season=autumn] .autumn{display:block}
 @media(max-width:380px){#season{font-size:12px}.seasons{justify-content:space-between}}
-.dateLink{margin-right:auto;font-size:14px;text-decoration:none;color:var(--accent);padding:10px 0}.seasons{flex-wrap:wrap}#season{max-width:100%}#planner [hidden]{display:none!important}#planner h1{font-size:26px;margin:8px 0}#planner h2{font-size:19px}#planner button{padding:9px;min-height:44px;margin:0;overflow-wrap:anywhere}#planner p{font-size:14px;margin:10px 0}.layout{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:16px;align-items:start}.board,#editor{background:white;border-radius:20px;padding:18px;min-width:0}.lineup,#sums{display:flex;align-items:center;justify-content:space-between;gap:6px;text-align:center}.lineup{margin:10px 0}#sums{background:var(--deep);color:white;border-radius:14px;padding:14px 4px;margin:14px 0;font-size:13px;flex-wrap:wrap}#sums div{flex:1;overflow-wrap:anywhere}#sums b{display:block;font-size:clamp(14px,1.7vw,19px)}#sums div:last-child{color:#acffe4}.months,.years{display:grid;gap:4px;grid-template-columns:repeat(7,minmax(0,1fr));text-align:center}.years{grid-template-columns:repeat(2,1fr)}#planner .months button{padding:4px 0;border-radius:10px;background:var(--pale);color:var(--deep);font-size:16px}.months small{display:block;min-height:16px;font:600 11px system-ui}.months small:first-child,#planner button.red,#holiday,#error{color:#b12535}#planner button.now{box-shadow:inset 0 0 0 2px var(--accent)}#planner button[aria-pressed=true],#planner .submit{background:var(--accent);color:white}#editor label{margin:10px 0}#editor .check{display:flex;flex-direction:row;align-items:center;gap:8px;justify-content:start}#payday{width:20px;min-height:22px;margin:0}textarea{font:16px system-ui;padding:10px;border-radius:10px;border:1px solid #bdcbe0;width:100%;margin-top:5px}#saved{color:var(--accent)}@media(max-width:799px){.layout{display:block}.board,#editor{padding:12px;margin-bottom:12px}.seasons{gap:4px}.dateLink{font-size:13px}#season{max-width:58%}}</style><style>#language{max-width:49%}header{flex-wrap:wrap}nav button{overflow-wrap:anywhere}</style></head><body><header><svg width="36" height="36" viewBox="0 0 36 36"><rect width="36" height="36" rx="11" fill="#2357d9"/><circle cx="24" cy="11" r="5" fill="#ff9679"/><path d="M5 27L16 10 27 27H21L16 19 11 27Z" fill="white"/></svg><b>JapanLife <span>Tools</span></b><select aria-label="Language 🌐" id="language"><optgroup label="English & Japanese"><option data-code="en" value="kalender-en.html" selected>🌐 English</option><option data-code="ja" value="kalender-ja.html">🌐 日本語</option></optgroup><optgroup label="Worker languages"><option data-code="vi" value="kalender-vi.html">🌐 Tiếng Việt</option><option data-code="zh" value="kalender-zh.html">🌐 简体中文</option><option data-code="fil" value="kalender-fil.html">🌐 Filipino (Tagalog)</option><option data-code="ne" value="kalender-ne.html">🌐 नेपाली</option><option data-code="id" value="kalender.html">🌐 Bahasa Indonesia</option><option data-code="my" value="kalender-my.html">🌐 မြန်မာ</option><option data-code="pt-BR" value="kalender-pt-BR.html">🌐 Português (Brasil)</option></optgroup></select></header><div class="seasons"><a class="dateLink" href="index.html">← Home</a><label for="season">Theme</label><select id="season"><option value="auto">Auto</option><option value="winter">❄ Winter</option><option value="spring">🌸 Spring</option><option value="summer">☀ Summer</option><option value="autumn">🍁 Autumn</option></select></div><script>(()=>{
+.dateLink{margin-right:auto;font-size:14px;text-decoration:none;color:var(--accent);padding:10px 0}.seasons{flex-wrap:wrap}#season{max-width:100%}#planner [hidden]{display:none!important}#planner h1{font-size:26px;margin:8px 0}#planner h2{font-size:19px}#planner button{padding:9px;min-height:44px;margin:0;overflow-wrap:anywhere}#planner p{font-size:14px;margin:10px 0}.layout{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:16px;align-items:start}.board,#editor{background:white;border-radius:20px;padding:18px;min-width:0}.lineup,#sums{display:flex;align-items:center;justify-content:space-between;gap:6px;text-align:center}.lineup{margin:10px 0}#sums{background:var(--deep);color:white;border-radius:14px;padding:14px 4px;margin:14px 0;font-size:13px;flex-wrap:wrap}#sums div{flex:1;overflow-wrap:anywhere}#sums b{display:block;font-size:clamp(14px,1.7vw,19px)}#sums div:last-child{color:#acffe4}.months,.years{display:grid;gap:4px;grid-template-columns:repeat(7,minmax(0,1fr));text-align:center}.years{grid-template-columns:repeat(2,1fr)}#planner .months button{padding:4px 0;border-radius:10px;background:var(--pale);color:var(--deep);font-size:16px}.months small{display:block;min-height:16px;font:600 11px system-ui}.months small:first-child,#planner button.red,#holiday,#error{color:#b12535}#planner button.now{box-shadow:inset 0 0 0 2px var(--accent)}#planner button[aria-pressed=true],#planner .submit{background:var(--accent);color:white}#editor label{margin:10px 0}#editor .check{display:flex;flex-direction:row;align-items:center;gap:8px;justify-content:start}#payday{width:20px;min-height:22px;margin:0}textarea{font:16px system-ui;padding:10px;border-radius:10px;border:1px solid #bdcbe0;width:100%;margin-top:5px}#saved{color:var(--accent)}@media(max-width:799px){.layout{display:block}.board,#editor{padding:12px;margin-bottom:12px}.seasons{gap:4px}.dateLink{font-size:13px}#season{max-width:58%}}</style><style>#language{max-width:49%}header{flex-wrap:wrap}nav button{overflow-wrap:anywhere}</style><script src="shifts.js"></script><style>
+ .shiftBar{background:var(--pale);padding:14px;border-radius:16px;margin:12px 0;font-size:14px;line-height:1.6}
+ .shiftActions,#batch:not([hidden]){display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+ #batch p{width:100%;margin:0}#batch select{flex:1;min-width:110px}
+ #planner .shiftBar button,.shiftBar a{background:var(--accent);color:white;padding:10px 12px;border-radius:12px;font-weight:650;text-decoration:none;font-size:14px}
+ #planner .months button.rest{background:#ffe8dc;color:#843411}
+ #planner .months button.work{background:#cbf2e8;color:#09574a}
+ #planner .months button.picked{background:#174680;color:white;outline:2px solid #174680}
+ #planner [hidden]{display:none!important}
+ </style><style>
+ .shiftHours{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;width:100%;padding:12px;border-radius:14px;background:#edf5fd;color:#153451;margin:8px 0;font-size:14px}
+ .shiftHours p,.shiftHours b,.shiftHours .postChoice{grid-column:1/-1;margin:0}
+ .shiftHours label{margin:0;min-width:0}.shiftHours input[type=time]{width:100%;min-width:0;padding:8px;font-size:16px}
+ #planner .postChoice{display:flex;align-items:center;gap:10px;flex-direction:row-reverse;justify-content:start}
+ #planner .postChoice input{width:20px;min-height:20px;flex-shrink:0}
+ #planner .months button.night{background:#263765;color:white}
+ #planner .months button.afterNight{background:#e8ddfb;color:#4d257a}
+ #planner .months button.picked{background:#174680;color:white}
+ </style></head><body><header><svg width="36" height="36" viewBox="0 0 36 36"><rect width="36" height="36" rx="11" fill="#2357d9"/><circle cx="24" cy="11" r="5" fill="#ff9679"/><path d="M5 27L16 10 27 27H21L16 19 11 27Z" fill="white"/></svg><b>JapanLife <span>Tools</span></b><select aria-label="Language 🌐" id="language"><optgroup label="English & Japanese"><option data-code="en" value="kalender-en.html" selected>🌐 English</option><option data-code="ja" value="kalender-ja.html">🌐 日本語</option></optgroup><optgroup label="Worker languages"><option data-code="vi" value="kalender-vi.html">🌐 Tiếng Việt</option><option data-code="zh" value="kalender-zh.html">🌐 简体中文</option><option data-code="fil" value="kalender-fil.html">🌐 Filipino (Tagalog)</option><option data-code="ne" value="kalender-ne.html">🌐 नेपाली</option><option data-code="id" value="kalender.html">🌐 Bahasa Indonesia</option><option data-code="my" value="kalender-my.html">🌐 မြန်မာ</option><option data-code="pt-BR" value="kalender-pt-BR.html">🌐 Português (Brasil)</option></optgroup></select></header><div class="seasons"><a class="dateLink" href="index.html">← Home</a><label for="season">Theme</label><select id="season"><option value="auto">Auto</option><option value="winter">❄ Winter</option><option value="spring">🌸 Spring</option><option value="summer">☀ Summer</option><option value="autumn">🍁 Autumn</option></select></div><script>(()=>{
 const picker=document.querySelector('#season'),root=document.documentElement
 const fmt=new Intl.DateTimeFormat('en-US',{month:'numeric',timeZone:'Asia/Tokyo'})
 const key='jlt-season', auto=picker.options[0].textContent
@@ -134,6 +152,116 @@ function store(next){
  localStorage.setItem(storage,JSON.stringify(next));data=next;dirty=false;return true
  }catch{$('error').textContent=warning+' '+T('Jika tab lain berubah, muat ulang.|Reload if another tab changed.|Tải lại nếu thẻ khác đã thay đổi.');return false}
 }
+const {L,count}=jlSchedule,picked=new Set()
+let multi=false
+if(jlSchedule.requested)selected=jlSchedule.month+'-01'
+const bar=document.createElement('div')
+bar.className='shiftBar'
+bar.innerHTML='<b>'+L[0]+'</b><div id="shiftStats" aria-live="polite"></div><div class="shiftActions"><button id="many">'+L[1]+'</button><a id="travel">'+L[8]+' →</a></div><div id="batch" hidden><p>'+L[2]+'</p><select id="groupShift" aria-label="'+L[0]+'"></select><button id="applyDays"></button></div>'
+$('dates').before(bar)
+shifts.forEach((s,j)=>{if(j)$('groupShift').add(new Option(s,j))})
+if(lang==='id'){
+ $('legend').textContent='Pg pagi · Si siang · Sr sore · Ml malam · LM lepas malam · L libur · C cuti · K kerja. Merah menandai Minggu atau hari libur nasional. ¥ gajian · • catatan atau transaksi.'
+ $('legend').after(Object.assign(document.createElement('p'),{textContent:'Shift malam dihitung sekali saat berangkat. Lepas malam, libur, cuti dan tanggal kosong tidak menambah perjalanan. Jika bekerja pada tanggal merah, tetap masukkan shift.'}))
+}
+const timing={
+ id:['Mulai','Selesai','besok','Jam contoh bisa diubah sesuai jadwal kerja.','Tandai besok sebagai lepas malam jika jadwalnya kosong','Periksa jam mulai dan selesai','Lepas malam ditambahkan','Jadwal berikutnya dipertahankan'],
+ en:['Start','End','next day','Adjust sample hours to your roster.','Mark the next day as post-night if unassigned','Check start and end times','Post-night added','Existing shift kept'],
+ vi:['Bắt đầu','Kết thúc','hôm sau','Chỉnh giờ theo lịch làm việc.','Tự thêm sau ca đêm nếu ngày sau trống','Kiểm tra giờ','Đã thêm','Giữ ca cũ'],
+ zh:['开始','结束','次日','请按班表调整时间','次日未排班时添加夜班后','请检查时间','已添加','保留原班次'],
+ ja:['開始','終了','翌日','勤務表に合わせて変更できます','翌日が未設定なら夜勤明けを追加','時刻を確認してください','明けを追加','登録済みの勤務を維持'],
+ fil:['Simula','Tapos','kinabukasan','Iayon ang oras sa iskedyul.','Idagdag ang pahinga pagkatapos ng gabi kung walang iskedyul','Suriin ang oras','Naidagdag','Hindi pinalitan'],
+ 'pt-BR':['Início','Fim','dia seguinte','Ajuste os horários à escala.','Marcar pós-noite se o dia seguinte estiver livre','Confira os horários','Pós-noite adicionado','Turno mantido'],
+ ne:['सुरु','अन्त','भोलि','समय मिलाउनुहोस्','भोलि खाली भए रातपछिको दिन राख्ने','समय जाँच्नुहोस्','थपियो','पुरानै राखियो'],
+ my:['စတင်','ပြီးဆုံး','နောက်နေ့','အချိန်ပြင်နိုင်သည်','နောက်ရက်လွတ်ပါက ညဆိုင်းအပြီး ထည့်ရန်','အချိန်စစ်ပါ','ထည့်ပြီး','မပြောင်းပါ']
+}[lang]
+const defaults={1:['07:00','16:00'],2:['09:00','18:00'],3:['11:00','20:00'],4:['16:00','09:00'],8:['08:30','17:30']}
+const validHour=x=>typeof x==='string'&&/^([01]\d|2[0-3]):[0-5]\d$/.test(x)
+const timed=r=>defaults[r?.shift]&&validHour(r.start)&&validHour(r.end)
+function createHours(group){
+ const select=$(group?'groupShift':'shift'),box=document.createElement('div')
+ box.className='shiftHours'
+ box.innerHTML='<p>'+timing[3]+'</p>'
+ function input(text,type){
+  const label=document.createElement('label'),x=document.createElement('input')
+  x.type=type;label.textContent=text;label.append(x);box.append(label);return x
+ }
+ const from=input(timing[0],'time'),to=input(timing[1],'time'),hint=document.createElement('b')
+ box.append(hint)
+ const post=input(timing[4],'checkbox')
+ post.parentElement.className='postChoice'
+ if(group)$('applyDays').before(box)
+ else select.parentElement.after(box)
+ function preview(){
+  const cross=from.value>to.value
+  hint.textContent=cross?' +1 · '+timing[2]:''
+  post.parentElement.hidden=!(cross&&+select.value===4)
+ }
+ function load(r){
+  const pair=defaults[+select.value]
+  box.hidden=!pair
+  from.disabled=to.disabled=!pair
+  from.value=timed(r)?r.start:pair?.[0]||''
+  to.value=timed(r)?r.end:pair?.[1]||''
+  post.checked=false;preview()
+ }
+ select.onchange=()=>load(null)
+ from.oninput=to.oninput=preview
+ load(null)
+ return {load,apply(next,keys,shift){
+  const work=!!defaults[shift]
+  if(work&&(!validHour(from.value)||!validHour(to.value)||from.value===to.value)){
+   alert(timing[5]);return null
+  }
+  const added=[],kept=[]
+  for(const k of keys){
+   const r=next[k]
+   delete r.start;delete r.end
+   if(work){r.start=from.value;r.end=to.value}
+   if(shift!==4||!post.checked||from.value<=to.value)continue
+   const d=new Date(k+'T00:00:00Z')
+   d.setUTCDate(d.getUTCDate()+1)
+   const after=d.toISOString().slice(0,10)
+   if(next[after]?.shift||after>'2100-12-31'){kept.push(after);continue}
+   next[after]={income:0,cost:0,payday:false,note:'',...next[after],shift:5}
+   added.push(after)
+  }
+  return (added.length?' · '+timing[6]+' '+added.join(', '):'')+(kept.length?' · '+timing[7]+' '+kept.join(', '):'')
+ }
+ }
+}
+
+const batchHours=createHours(true)
+function refreshBar(){
+ bar.hidden=annual
+ const m=selected.slice(0,7),c=count(data,m)
+ const nights=Object.entries(data).filter(([k,r])=>k.startsWith(m+'-')&&r.shift===4).length
+ $('shiftStats').textContent=L[5]+' '+c.work+' · '+shifts[4]+' '+nights+' · '+L[6]+' '+c.off+' · '+shifts[5]+' '+c.post+' · '+L[7]+' '+c.empty
+ $('travel').href='calc-'+lang+'.html?schedule='+m+'#alat-4'
+ $('travel').hidden=multi||blocked
+ $('many').textContent=multi?L[3]:L[1]
+ $('batch').hidden=!multi
+ $('editor').hidden=multi||annual
+ $('today').disabled=$('mode').disabled=multi;for(const x of ['prev','next'])if(multi)$(x).disabled=true
+ $('applyDays').disabled=!picked.size
+ $('applyDays').textContent=L[4]+' ('+picked.size+')'
+}
+$('many').onclick=()=>{
+ if(!protect())return
+ multi=!multi;picked.clear();dirty=false;selectDay(selected)
+}
+$('applyDays').onclick=()=>{
+ if(!picked.size)return
+ const next={...data},shift=+$('groupShift').value
+ const changed=[...picked].filter(k=>data[k]?.shift&&(data[k].shift!==shift||timed(data[k])))
+ if(changed.length&&!confirm((lang==='id'?'Ganti shift yang sudah ada? ':L[4]+'? ')+changed.join(', ')+' → '+shifts[shift]))return
+ for(const k of picked)next[k]={income:0,cost:0,payday:false,note:'',...data[k],shift}
+ const msg=batchHours.apply(next,picked,shift);if(msg===null||!store(next))return
+ const n=picked.size;multi=false;picked.clear();selectDay(selected)
+ $('shiftStats').textContent+=' · ✓ '+shifts[shift]+' × '+n+msg
+}
+$('travel').onclick=e=>{if(!protect())e.preventDefault()}
+
 function protect(){return !dirty||confirm(T('Buang perubahan yang belum disimpan?|Discard unsaved changes?|Bỏ thay đổi chưa lưu?'))}
 function selectDay(k){
  if(!protect())return
@@ -142,7 +270,7 @@ function selectDay(k){
  const r=data[k]||{}
  $('dayTitle').textContent=dateFormat(new Date(y,month,d),{dateStyle:'full'})
  $('holiday').textContent=holidays[k]||''
- $('shift').value=r.shift||0;$('payday').checked=!!r.payday;$('income').value=r.income||'';$('cost').value=r.cost||'';$('note').value=r.note||''
+ $('shift').value=r.shift||0;dayHours.load(r);$('payday').checked=!!r.payday;$('income').value=r.income||'';$('cost').value=r.cost||'';$('note').value=r.note||''
  $('removeDay').hidden=!data[k];$('saved').textContent=''
  draw()
 }
@@ -154,7 +282,7 @@ function draw(){
  $('source').hidden=![2026,2027].includes(year);$('missing').hidden=!$('source').hidden
  $('prev').disabled=year===1900&&(annual||month===0)
  $('next').disabled=year===2100&&(annual||month===11)
- const sum=totals(data,annual?String(year):selected.slice(0,7))
+ refreshBar();const sum=totals(data,annual?String(year):selected.slice(0,7))
  $('sums').innerHTML=sum.map((v,j)=>'<div>'+labels[j]+'<b>'+yen(v)+'</b></div>').join('')
  const grid=$('dates');grid.replaceChildren();grid.className=annual?'years':'months'
  if(annual){
@@ -175,18 +303,32 @@ function draw(){
  const badge=r?(marks[r.shift]+(r.payday?' ¥':'')+(r.income||r.cost||r.note?' •':'')):''
  b.innerHTML=j+'<small>'+badge+'</small>'
  b.title=[k,holidays[k],r&&shifts[r.shift],r?.payday&&$('paytext').textContent].filter(Boolean).join(' · ')
+ if(timed(r)){
+ const hours=r.start+'–'+r.end+(r.end<r.start?' +1':'')
+ b.title+=' · '+hours
+ 
+ }
+ b.classList.toggle('night',r?.shift===4)
+ b.classList.toggle('afterNight',r?.shift===5)
  b.setAttribute('aria-label',b.title)
- b.onclick=()=>{selectDay(k);if(selected===k&&innerWidth<800)$('editor').scrollIntoView({block:'nearest'})}
+ b.classList.toggle('rest',[6,7].includes(r?.shift))
+ b.classList.toggle('work',[1,2,3,4,8].includes(r?.shift))
+ if(multi)b.setAttribute('aria-pressed','false')
+ b.onclick=()=>{if(multi){
+ if(picked.has(k))picked.delete(k);else picked.add(k)
+ b.classList.toggle('picked',picked.has(k));b.setAttribute('aria-pressed',String(picked.has(k)));refreshBar();return}
+ selectDay(k);if(selected===k&&innerWidth<800)$('editor').scrollIntoView({block:'nearest'})}
  grid.append(b)
  }
 }
 shifts.forEach((x,j)=>$('shift').add(new Option((marks[j]+' '+x).trim(),j)))
+const dayHours=createHours(false)
 $('editor').oninput=()=>{dirty=true;$('saved').textContent=''}
 $('editor').onsubmit=e=>{
  e.preventDefault()
  const r={shift:+$('shift').value,payday:$('payday').checked,income:+$('income').value,cost:+$('cost').value,note:$('note').value.trim()}
  if(!Object.values(r).some(Boolean)){$('saved').textContent=T('Isi minimal satu kolom.|Enter at least one item.|Nhập ít nhất một mục.');return}
- if(store({...data,[selected]:r})){selectDay(selected);$('saved').textContent=T('Tersimpan|Saved|Đã lưu')+' · '+selected}
+ const next={...data,[selected]:r},msg=dayHours.apply(next,[selected],r.shift);if(msg!==null&&store(next)){selectDay(selected);$('saved').textContent=T('Tersimpan|Saved|Đã lưu')+' · '+selected+msg}
 }
 $('removeDay').onclick=()=>{if(confirm(T('Hapus data tanggal ini? |Delete this day? |Xóa ngày này? ')+selected)){const rows={...data};delete rows[selected];if(store(rows))selectDay(selected)}}
 $('mode').onclick=()=>{if(!protect())return;dirty=false;if(annual)selectDay(key(year,month,1));else{annual=true;draw()}}
