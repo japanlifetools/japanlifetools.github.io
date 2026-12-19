@@ -260,9 +260,13 @@ $('applyDays').onclick=()=>{
  const n=picked.size;multi=false;picked.clear();selectDay(selected)
  $('shiftStats').textContent+=' · ✓ '+shifts[shift]+' × '+n+msg
 }
-$('travel').onclick=e=>{if(!protect())e.preventDefault()}
+window.addEventListener('beforeunload',e=>{
+ if(!dirty&&!picked.size)return
+ e.preventDefault()
+ e.returnValue=true
+})
 
-function protect(){return !dirty||confirm(T('Buang perubahan yang belum disimpan?|未保存の変更を破棄しますか？|Bỏ thay đổi chưa lưu?'))}
+function protect(){return (!dirty&&!picked.size)||confirm(T('Buang perubahan yang belum disimpan?|未保存の変更を破棄しますか？|Bỏ thay đổi chưa lưu?'))}
 function selectDay(k){
  if(!protect())return
  dirty=false;annual=false;selected=k
@@ -361,7 +365,7 @@ read();selectDay(selected)
  status.textContent='新しいタブのGitHubで送信してください。'
  }
 })()
-</script><footer>JapanLife Tools · 3.9.0 · <span id="offline"></span><br><a href="tentang-en.html">運営情報 (EN)</a> · <a href="privasi-en.html">プライバシー (EN)</a><br><button id="prefs" hidden style="padding:10px">解析設定</button></footer><script>const picker=document.querySelector('#language')
+</script><footer>JapanLife Tools · 4.0.0-beta7.7 · <span id="offline"></span><br><a href="tentang-en.html">運営情報 (EN)</a> · <a href="privasi-en.html">プライバシー (EN)</a><br><button id="prefs" hidden style="padding:10px">解析設定</button></footer><script>const picker=document.querySelector('#language')
 picker.onchange=()=>{try{localStorage.setItem('jl-page',({"en": "index.html", "vi": "index-vi.html", "zh": "index-zh.html", "fil": "index-fil.html", "ne": "index-ne.html", "id": "index-id.html", "my": "index-my.html", "pt-BR": "index-pt-BR.html", "ja": "index-ja.html"})[picker.selectedOptions[0].dataset.code])}catch{};location.href=picker.value+location.search.replace('?launch=1','')+location.hash}
 if(location.search==='?launch=1'){try{const u=localStorage.getItem('jl-page');if(['index-id.html','index-vi.html'].includes(u))location.replace(u)}catch{}}
 if('serviceWorker' in navigator && location.protocol!=='file:')navigator.serviceWorker.register('./sw.js').then(()=>navigator.serviceWorker.ready).then(()=>document.querySelector('#offline').textContent='オフライン対応').catch(()=>{})
